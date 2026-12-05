@@ -49,23 +49,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .brand .ar{font-size:24px;font-weight:700;color:var(--gold)}
 nav{display:flex;gap:6px;flex-wrap:wrap}
 nav a .ar{font-size:18px}
-nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;text-decoration:none;color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.3)}
+nav a{min-height:44px;display:inline-flex;align-items:center;gap:4px;padding:0 14px;border-radius:999px;text-decoration:none;color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.3)}
 nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+@media(max-width:760px){.top .wrap{padding-block:8px}.brand{font-size:18px}nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}nav a{flex-direction:column;justify-content:center;gap:0;padding:4px 2px;min-height:50px;border-radius:12px;font-size:12px;line-height:1.15;text-align:center}nav a .ar{font-size:15px;line-height:1.3}nav a .sep{display:none}}
 .view{display:none}.view.on{display:block}
 .gate{display:flex;flex-direction:column;gap:14px;background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:20px}
 .gate label{display:flex;flex-direction:column;gap:6px;font-weight:700}
 .gate input{font:inherit;font-size:18px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px}
-.prof-only,.prof-link{display:none!important}
+.prof-only{display:none!important}
 body.teacher .prof-only{display:block!important}
-html.isprof .prof-link{display:inline-flex!important}
 </style>
 <header class="top"><div class="wrap">
 <div class="brand"><span>Kalima</span><span class="ar">كَلِمَة</span></div>
 <nav aria-label="Espaces">
-<a href="#idee" data-v="idee"><span class="ar">الفِكْرَة</span>&nbsp;· L'idée</a>
-<a href="#exercices" data-v="exercices"><span class="ar">التَّمَارِين</span>&nbsp;· Exercices</a>
-<a href="#roles" data-v="roles"><span class="ar">الوَظَائِف</span>&nbsp;· Les rôles</a>
-<a href="#professeur" data-v="professeur" class="prof-link"><span class="ar">الأُسْتَاذ</span>&nbsp;· Professeur</a>
+<a href="#idee" data-v="idee"><span class="ar">الفِكْرَة</span><span class="sep"> · </span><span>L'idée</span></a>
+<a href="#exercices" data-v="exercices"><span class="ar">التَّمَارِين</span><span class="sep"> · </span><span>Exercices</span></a>
+<a href="#roles" data-v="roles"><span class="ar">الوَظَائِف</span><span class="sep"> · </span><span>Les rôles</span></a>
+<a href="#professeur" data-v="professeur"><span class="ar">الأُسْتَاذ</span><span class="sep"> · </span><span>Professeur</span></a>
 </nav>
 </div></header>
 
