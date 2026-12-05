@@ -1,10 +1,12 @@
-// Serveur de Kalima : vérifie le code professeur, puis sert l'application (dossier public).
-// Le code se règle dans Cloudflare : Paramètres > Variables et secrets > TEACHER_CODE (type Secret).
+// Serveur de Kalima.
+// - /api/prof     : vérifie le code professeur (secret TEACHER_CODE).
+// - /api/corrige  : Claude prépare le corrigé complet d'une phrase (espace professeur).
+// - /api/tableau  : Claude lit l'écriture au stylet et corrige l'analyse (espace professeur).
+// Secrets à régler dans Cloudflare : TEACHER_CODE, ANTHROPIC_API_KEY. Facultatif : CLAUDE_MODEL.
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
-// Compare deux textes sans révéler, par le temps de réponse, où ils diffèrent.
 async function same(a, b) {
   const enc = new TextEncoder();
   const [x, y] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(a)), crypto.subtle.digest("SHA-256", enc.encode(b))]);
@@ -13,19 +15,151 @@ async function same(a, b) {
   for (let i = 0; i < u.length; i++) diff |= u[i] ^ v[i];
   return diff === 0;
 }
+const isProf = async (code, env) => !!env.TEACHER_CODE && String(code || "").trim() !== "" && (await same(String(code).trim(), String(env.TEACHER_CODE).trim()));
+
+const ROLES = "fail (فاعل), maf (مفعول به), mub (مبتدأ), kha (خبر), maj (اسم مجرور بحرف جر), mud (مضاف إليه), nat (نعت), nf (نائب فاعل), ik (اسم كان), kk (خبر كان), ii (اسم إنّ), ki (خبر إنّ), atf (معطوف), hal (حال), zarf (ظرف / مفعول فيه), tam (تمييز), bad (بدل), taw (توكيد), mutl (مفعول مطلق), ajl (مفعول لأجله), mun (منادى), must (مستثنى), isml (اسم لا النافية للجنس), autre (autre rôle), non (aucun rôle : verbe ou ḥarf)";
+
+const METHODE = `Tu es un professeur de grammaire arabe (naḥw) très rigoureux. Tu travailles pour l'application Kalima, qui enseigne l'iʿrāb avec l'image des trônes :
+- Trône R = Rafʿ (marfūʿ), N = Naṣb (manṣūb), J = Jarr (majrūr), Z = Jazm (majzūm), O = trône neutre.
+- Sur le trône neutre (O) : les ḥurūf et les verbes qui n'ont pas de place dans l'iʿrāb (verbe au passé, verbe à l'impératif). Ils sont mabnī.
+- Un nom mabnī qui a une fonction (démonstratif, pronom, relatif, ism lā…) s'assoit sur le trône de sa place (fī maḥalli rafʿ → R, fī maḥalli naṣb → N, fī maḥalli jarr → J) ; sa couronne est « x » (aucune : mot figé).
+- Le verbe au présent s'assoit sur R, N ou Z selon son cas.
+- Couronnes : d ḍamma, f fatḥa, k kasra, s sukūn, w wāw, a alif, y yāʾ, nt thubūt an-nūn, nh ḥadhf an-nūn, hl ḥadhf ḥarf al-ʿilla, x aucune (mot figé). Le tanwīn compte comme sa voyelle.
+- Rôles possibles (codes) : ${ROLES}.
+- L'analyse complète (iʿrāb) suit TOUJOURS cet ordre : nature, trône, rôle, couronne, entièrement vocalisée. Exemples du style attendu :
+  « اسْمٌ مَرْفُوعٌ، فَاعِلٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ »
+  « اسْمٌ مَجْرُورٌ بِـ«إِلَى»، وَعَلَامَةُ جَرِّهِ الكَسْرَةُ الظَّاهِرَةُ »
+  « فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الفَتْحِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ »
+  « فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ»، وَعَلَامَةُ جَزْمِهِ السُّكُونُ »
+  « حَرْفُ جَرٍّ، مَبْنِيٌّ عَلَى السُّكُونِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ »
+  « اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ، مُبْتَدَأٌ »
+Sois exact : en cas de doute grammatical réel, choisis l'analyse la plus courante chez les grammairiens et signale-le dans l'explication.`;
+
+async function claude(env, body) {
+  const res = await fetch(env.ANTHROPIC_URL || "https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    body: JSON.stringify({ model: env.CLAUDE_MODEL || "claude-sonnet-5-5", max_tokens: 4000, ...body }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error((data.error && data.error.message) || "Erreur Claude " + res.status);
+  const tool = (data.content || []).find((c) => c.type === "tool_use");
+  if (!tool) throw new Error("Réponse inattendue de Claude");
+  return tool.input;
+}
+
+const CORRIGE_TOOL = {
+  name: "corrige",
+  description: "Le corrigé complet de la phrase, un élément par mot, dans l'ordre des mots donnés.",
+  input_schema: {
+    type: "object",
+    properties: {
+      mots: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            mot: { type: "string" },
+            trone: { type: "string", enum: ["R", "N", "J", "Z", "O"] },
+            nature: { type: "string", enum: ["i", "f", "h"], description: "i nom, f verbe, h ḥarf" },
+            role: { type: "string", enum: ["fail", "maf", "mub", "kha", "maj", "mud", "nat", "nf", "ik", "kk", "ii", "ki", "atf", "hal", "zarf", "tam", "bad", "taw", "mutl", "ajl", "mun", "must", "isml", "autre", "non"] },
+            couronne: { type: "string", enum: ["d", "f", "k", "s", "w", "a", "y", "nt", "nh", "hl", "x"] },
+            harf: { type: "string", description: "Pour un ḥarf seulement : son nom complet vocalisé, ex. حَرْفُ جَزْمٍ. Sinon chaîne vide." },
+            irab: { type: "string", description: "L'iʿrāb complet vocalisé, dans l'ordre nature, trône, rôle, couronne." },
+            explication: { type: "string", description: "Une phrase simple en français pour un élève." },
+          },
+          required: ["mot", "trone", "nature", "role", "couronne", "harf", "irab", "explication"],
+        },
+      },
+    },
+    required: ["mots"],
+  },
+};
+
+const TABLEAU_TOOL = {
+  name: "correction_tableau",
+  description: "Lecture de l'écriture manuscrite du tableau et correction de l'analyse.",
+  input_schema: {
+    type: "object",
+    properties: {
+      transcription: { type: "string", description: "Tout le texte lu sur le tableau, tel qu'il est écrit." },
+      mots: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            mot: { type: "string" },
+            ecrit: { type: "string", description: "L'analyse écrite pour ce mot sur le tableau, ou chaîne vide." },
+            verdict: { type: "string", enum: ["juste", "partiel", "faux", "absent"] },
+            remarque: { type: "string", description: "En français, court : ce qui est juste ou ce qui manque/est faux, avec la bonne formule si besoin." },
+          },
+          required: ["mot", "ecrit", "verdict", "remarque"],
+        },
+      },
+      bilan: { type: "string", description: "Une ou deux phrases en français." },
+    },
+    required: ["transcription", "mots", "bilan"],
+  },
+};
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    if (request.method !== "POST") return json({ ok: false }, 405);
+    const body = await request.json().catch(() => ({}));
+
     if (url.pathname === "/api/prof") {
-      if (request.method !== "POST") return json({ ok: false }, 405);
       if (!env.TEACHER_CODE) return json({ ok: false, error: "no-code" }, 500);
-      const body = await request.json().catch(() => ({}));
-      const code = String(body.code || "").trim();
-      const ok = code !== "" && (await same(code, String(env.TEACHER_CODE).trim()));
-      if (!ok) await new Promise((r) => setTimeout(r, 800)); // freine les essais au hasard
+      const ok = await isProf(body.code, env);
+      if (!ok) await new Promise((r) => setTimeout(r, 800));
       return json({ ok });
     }
-    return env.ASSETS.fetch(request);
+
+    // Les adresses suivantes sont réservées au professeur.
+    if (!(await isProf(request.headers.get("x-prof-code"), env))) {
+      await new Promise((r) => setTimeout(r, 800));
+      return json({ ok: false, error: "code" }, 401);
+    }
+    if (!env.ANTHROPIC_API_KEY) return json({ ok: false, error: "no-key" }, 500);
+
+    try {
+      if (url.pathname === "/api/corrige") {
+        const words = (Array.isArray(body.words) ? body.words : []).map(String).slice(0, 40);
+        if (!words.length) return json({ ok: false, error: "vide" }, 400);
+        const out = await claude(env, {
+          system: METHODE,
+          tools: [CORRIGE_TOOL],
+          tool_choice: { type: "tool", name: "corrige" },
+          messages: [{ role: "user", content: `Phrase : ${words.join(" ")}\nMots, dans l'ordre (un élément par mot, garde-les tels quels) :\n${words.map((w, i) => `${i + 1}. ${w}`).join("\n")}\n${body.fr ? "Traduction donnée par le professeur : " + String(body.fr).slice(0, 300) : ""}` }],
+        });
+        return json({ ok: true, mots: out.mots || [] });
+      }
+
+      if (url.pathname === "/api/tableau") {
+        const img = String(body.image || "");
+        const m = img.match(/^data:(image\/(?:png|jpeg));base64,(.+)$/);
+        if (!m) return json({ ok: false, error: "image" }, 400);
+        if (m[2].length > 6_000_000) return json({ ok: false, error: "trop-grand" }, 413);
+        const words = (Array.isArray(body.words) ? body.words : []).map(String).slice(0, 40);
+        const cor = (Array.isArray(body.corriges) ? body.corriges : []).map(String).slice(0, 40);
+        const ctx = words.length
+          ? `Phrase étudiée : ${words.join(" ")}\n` + words.map((w, i) => `${i + 1}. ${w}${cor[i] ? " — corrigé de référence : " + cor[i] : ""}`).join("\n")
+          : "Aucune phrase n'est affichée : lis le tableau et corrige l'analyse qui y est écrite.";
+        const out = await claude(env, {
+          system: METHODE + "\n\nOn te montre l'image d'un tableau où le professeur et ses élèves ont écrit à la main, en arabe, l'analyse grammaticale. Lis-la très attentivement (écriture manuscrite au stylet), puis corrige-la. Si un passage est illisible, dis-le plutôt que de deviner.",
+          tools: [TABLEAU_TOOL],
+          tool_choice: { type: "tool", name: "correction_tableau" },
+          messages: [{ role: "user", content: [
+            { type: "image", source: { type: "base64", media_type: m[1], data: m[2] } },
+            { type: "text", text: ctx },
+          ] }],
+        });
+        return json({ ok: true, ...out });
+      }
+    } catch (e) {
+      return json({ ok: false, error: "claude", message: String(e.message || e) }, 502);
+    }
+    return json({ ok: false }, 404);
   },
 };
