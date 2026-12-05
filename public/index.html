@@ -48,6 +48,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .brand{display:flex;align-items:baseline;gap:12px;font-weight:800;font-size:20px}
 .brand .ar{font-size:24px;font-weight:700;color:var(--gold)}
 nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a .ar{font-size:18px}
 nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;text-decoration:none;color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.3)}
 nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
 .view{display:none}.view.on{display:block}
@@ -55,9 +56,9 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 <header class="top"><div class="wrap">
 <div class="brand"><span>Kalima</span><span class="ar">كَلِمَة</span></div>
 <nav aria-label="Espaces">
-<a href="#idee" data-v="idee">L'idée</a>
-<a href="#exercices" data-v="exercices">Exercices</a>
-<a href="#roles" data-v="roles">Les rôles</a>
+<a href="#idee" data-v="idee"><span class="ar">الفِكْرَة</span>&nbsp;· L'idée</a>
+<a href="#exercices" data-v="exercices"><span class="ar">التَّمَارِين</span>&nbsp;· Exercices</a>
+<a href="#roles" data-v="roles"><span class="ar">الأَدْوَار</span>&nbsp;· Les rôles</a>
 </nav>
 </div></header>
 
@@ -81,11 +82,12 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 <main>
 <section class="view" id="v-idee">
 <div class="wrap sec">
-<h2>Chaque mot s'assoit sur un trône</h2>
-<p class="lead">Dans une phrase arabe, chaque mot est un petit prince. Il a un <b>travail</b> à faire, et ce travail le fait s'asseoir sur un <b>trône</b>. La <b>fin du mot</b> est sa couronne : elle montre sur quel trône il est assis. <span class="muted">Touche un mot pour savoir pourquoi il est là.</span></p>
+<h2 class="bi"><span class="ar">كُلُّ كَلِمَةٍ تَجْلِسُ عَلَى عَرْش</span>Chaque mot s'assoit sur un trône</h2>
+<p class="lead">Dans une phrase arabe, chaque mot est un petit prince. Il a un <b>travail</b> à faire, et ce travail le fait s'asseoir sur un <b>trône</b>. La <b>fin du mot</b> est sa couronne : elle montre sur quel trône il est assis. <span class="muted"><span class="ar">اضْغَطْ عَلَى كَلِمَة</span> · Touche un mot pour savoir pourquoi il est là.</span></p>
 <div class="hall">
 <div class="chips" id="lessonPick" aria-label="Choisir une phrase"></div>
 <div class="seats" id="lessonSeats"></div>
+<p class="muted" id="lessonFr" style="text-align:center"></p>
 <div class="why" id="lessonWhy" aria-live="polite"></div>
 </div>
 </div>
@@ -101,9 +103,9 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 @media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="wrap sec">
-<h2>Comment ça marche ?</h2>
-<div class="video" role="img" aria-label="Emplacement de la vidéo de présentation"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><p class="muted">La vidéo de présentation du professeur se placera ici.</p></div></div>
-<p class="lead">Pour savoir sur quel trône va un mot, on se pose <b>4 questions</b>, toujours dans cet ordre :</p>
+<h2 class="bi"><span class="ar">كَيْفَ يَعْمَلُ؟</span>Comment ça marche ?</h2>
+<div class="video" role="img" aria-label="Emplacement de la vidéo de présentation"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><p class="muted"><span class="ar">فِيدْيُو الأُسْتَاذ</span><br>La vidéo de présentation du professeur se placera ici.</p></div></div>
+<p class="lead"><span class="ar">أَرْبَعَةُ أَسْئِلَة</span> · Pour savoir sur quel trône va un mot, on se pose <b>4 questions</b>, toujours dans cet ordre :</p>
 <div class="steps">
 <div class="step"><span class="n">1</span><h3>Sa nature</h3><span class="ar">نَوْعُ الكَلِمَة</span><p>Est-ce un nom (ism), un verbe (fiʿl) ou un petit mot (ḥarf) ?</p></div>
 <div class="step"><span class="n">2</span><h3>Son rôle</h3><span class="ar">المَوْقِعُ الإِعْرَابِيّ</span><p>Quel travail fait-il ? Celui qui agit, celui qui reçoit l'action…</p></div>
@@ -126,7 +128,7 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 @media(max-width:520px){.thrones{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="wrap sec">
-<h2>Les 5 trônes et leurs couronnes</h2>
+<h2 class="bi"><span class="ar">العُرُوشُ الخَمْسَةُ وَعَلَامَاتُهَا</span>Les 5 trônes et leurs couronnes</h2>
 <div class="thrones" id="thrones"></div>
 </div>
 
@@ -137,11 +139,11 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 @media(max-width:700px){.king{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="wrap sec" style="padding-bottom:48px">
-<h2>Les rois sans couronne</h2>
+<h2 class="bi"><span class="ar">مُلُوكٌ بِلَا تَاج</span>Les rois sans couronne</h2>
 <p class="lead">Certains mots sont <b>figés</b> (mabnī) : leur fin ne change jamais. Il y en a de deux sortes.</p>
 <div class="king">
-<div><h3>Ils ont un rôle : ils s'assoient sur un vrai trône, sans couronne</h3><p>Les pronoms, les démonstratifs, les relatifs… On dit « fī maḥalli rafʿ » : il est bien sur le trône du Rafʿ, mais rien ne le montre. C'est son rôle qui nous le dit.</p><p class="ar ex">هٰذَا : اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ</p></div>
-<div><h3>Ils n'ont pas de rôle : ils vont sur le trône neutre</h3><p>Les ḥurūf (petits mots outils) et le verbe au passé. On dit « lā maḥalla lahu min al-iʿrāb ».</p><p class="ar ex">فِي : حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ</p></div>
+<div><span class="ar" style="font-size:18px;color:var(--goldt)">لَهُ مَحَلّ</span><h3>Ils ont un rôle : ils s'assoient sur un vrai trône, sans couronne</h3><p>Les pronoms, les démonstratifs, les relatifs… On dit « fī maḥalli rafʿ » : il est bien sur le trône du Rafʿ, mais rien ne le montre. C'est son rôle qui nous le dit.</p><p class="ar ex">هٰذَا : اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ</p><p class="muted">Hādhā : nom démonstratif, figé sur le sukūn, à la place d'un rafʿ ; c'est le mubtadaʾ.</p></div>
+<div><span class="ar" style="font-size:18px;color:var(--goldt)">لَا مَحَلَّ لَهُ</span><h3>Ils n'ont pas de rôle : ils vont sur le trône neutre</h3><p>Les ḥurūf (petits mots outils) et le verbe au passé. On dit « lā maḥalla lahu min al-iʿrāb ».</p><p class="ar ex">فِي : حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ</p><p class="muted">Fī : ḥarf jarr, figé sur le sukūn ; il n'a aucune place dans l'iʿrāb.</p></div>
 </div>
 </div>
 </section>
@@ -175,36 +177,48 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 .prof label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}
 .prof textarea,.prof input,.prof select{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:8px 12px;min-height:44px}
 .prof textarea{font-family:Amiri,serif;font-size:24px;min-height:70px;resize:vertical}
-.prow{display:grid;grid-template-columns:minmax(80px,auto) 150px minmax(0,1fr);gap:8px;align-items:center}
+.prow{display:grid;grid-template-columns:minmax(70px,auto) repeat(4,minmax(0,1fr));gap:8px;align-items:center;background:var(--bg);border-radius:12px;padding:8px}
+.prow input{grid-column:2/-1}
 .prow .pw{font-size:24px;font-weight:700;text-align:center}
 .plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .plist li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:6px 10px}
 .plist .ar{font-size:22px;flex:1 1 200px}
 .sm{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700}
-@media(max-width:560px){.prow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.prow input{grid-column:1/-1}}
+@media(max-width:700px){.prow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.prow .pw,.prow input{grid-column:1/-1}}
+.anas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.an{--c:var(--line);border:2px solid var(--c);border-radius:16px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.anw{font-size:30px;font-weight:700;text-align:center;color:var(--c);line-height:1.3}
+.an label,.an .tr{display:flex;flex-direction:column;gap:3px;font-size:14px;font-weight:700}
+.an .ar{font-size:17px}
+.an select{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 8px;font-weight:600}
+.an .tr b{min-height:44px;display:flex;align-items:center;padding:0 8px;border:1px dashed var(--line);border-radius:10px;color:var(--c)}
+.rs{font-size:14px;font-weight:800}.rs.ok{color:var(--ok)}.rs.ko{color:var(--ko)}
+.bi .ar{display:block;font-size:.85em;color:var(--goldt);font-weight:700;margin-bottom:2px}
 @media(max-width:820px){.grid5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="view" id="v-exercices">
 <div class="wrap sec" style="padding-bottom:48px">
-<h2>Assieds chaque mot sur son trône</h2>
-<details class="prof" id="prof"><summary><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Espace professeur : écrire mes phrases</summary><div class="pb">
-<p class="muted">Écris une phrase en séparant les mots par des espaces. Choisis le bon trône de chaque mot si tu veux que l'appli corrige ; sinon, vous corrigez ensemble en direct. Les phrases restent enregistrées sur cet appareil.</p>
-<label for="pText">Phrase en arabe<textarea id="pText" dir="rtl" placeholder="ذَهَبَ الوَلَدُ إِلَى المَدْرَسَةِ"></textarea></label>
-<label for="pFr">Traduction (facultatif)<input id="pFr" type="text" autocomplete="off"></label>
+<h2 class="bi"><span class="ar">أَجْلِسْ كُلَّ كَلِمَةٍ عَلَى عَرْشِهَا</span>Assieds chaque mot sur son trône</h2>
+<details class="prof" id="prof"><summary><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span><span class="ar">مَسَاحَةُ الأُسْتَاذ</span> · Espace professeur : écrire mes phrases</span></summary><div class="pb">
+<p class="muted">Écris une phrase en séparant les mots par des espaces. Pour chaque mot, donne le trône, la nature, le rôle et la couronne si tu veux que l'appli corrige ; ce que tu laisses vide, vous le corrigez ensemble en direct. Les phrases restent enregistrées sur cet appareil.</p>
+<label for="pText"><span><span class="ar">الجُمْلَة</span> · Phrase en arabe</span><textarea id="pText" dir="rtl" placeholder="ذَهَبَ الوَلَدُ إِلَى المَدْرَسَةِ"></textarea></label>
+<label for="pFr"><span><span class="ar">التَّرْجَمَة</span> · Traduction (facultatif)</span><input id="pFr" type="text" autocomplete="off"></label>
 <div id="pWords" class="fb"></div>
-<div class="acts"><button class="btn main" id="pShow">Afficher la phrase aux élèves</button></div>
+<div class="acts"><button class="btn main" id="pShow"><span class="ar">اعْرِضِ الجُمْلَة</span> · Afficher la phrase aux élèves</button></div>
 <p class="msg" id="pMsg" aria-live="polite"></p>
-<h3>Mes phrases</h3><ul class="plist" id="pList"></ul>
+<h3><span class="ar">جُمَلِي</span> · Mes phrases</h3><ul class="plist" id="pList"></ul>
 </div></details>
 <div class="bar"><div class="chips" id="lvl" aria-label="Niveau"></div><p class="muted" id="score"></p></div>
 <div class="bar"><p><b id="count"></b> <span class="muted" id="trad"></span></p></div>
 <div class="sent ar" id="sent" aria-label="La phrase"></div>
-<p class="muted">Touche un mot, puis touche le trône où il doit s'asseoir.</p>
+<p class="muted"><span class="ar">اضْغَطْ عَلَى كَلِمَةٍ ثُمَّ عَلَى عَرْشِهَا</span> · Touche un mot, puis touche le trône où il doit s'asseoir.</p>
 <div class="grid5" id="drops"></div>
+<h3 class="bi" style="margin-top:8px"><span class="ar">التَّحْلِيلُ النَّحْوِيّ</span>L'analyse grammaticale de chaque mot</h3>
+<p class="muted">Pour chaque mot : sa nature, son rôle, son trône et sa couronne. Le tanwīn compte comme sa voyelle : ـٌ = ḍamma, ـً = fatḥa, ـٍ = kasra.</p>
+<div class="anas" id="ana"></div>
 <p class="msg" id="msg" aria-live="polite"></p>
-<div class="acts"><button class="btn main" id="check">Vérifier</button><button class="btn" id="reset">Effacer</button><button class="btn" id="next">Phrase suivante</button></div>
-<div class="fb" id="fb"></div>
+<div class="acts"><button class="btn main" id="check"><span class="ar">تَحَقَّقْ</span> · Vérifier</button><button class="btn" id="reset"><span class="ar">امْسَحْ</span> · Effacer</button><button class="btn" id="next"><span class="ar">الجُمْلَةُ التَّالِيَة</span> · Phrase suivante</button></div>
 </div>
 </section>
 
@@ -230,8 +244,8 @@ details.role summary::-webkit-details-marker{display:none}
 </style>
 <section class="view" id="v-roles">
 <div class="wrap sec" style="padding-bottom:48px">
-<h2>Tous les rôles, du plus simple au plus avancé</h2>
-<div class="tools"><div class="chips" id="rlvl" aria-label="Filtrer par niveau"></div><label><span class="muted" style="font-size:14px">Chercher un rôle</span><br><input id="q" type="search" placeholder="fāʿil, ḥāl, تمييز…" autocomplete="off"></label></div>
+<h2 class="bi"><span class="ar">جَمِيعُ الأَدْوَار</span>Tous les rôles, du plus simple au plus avancé</h2>
+<div class="tools"><div class="chips" id="rlvl" aria-label="Filtrer par niveau"></div><label><span class="muted" style="font-size:14px"><span class="ar">ابْحَثْ</span> · Chercher un rôle</span><br><input id="q" type="search" placeholder="fāʿil, ḥāl, تمييز…" autocomplete="off"></label></div>
 <div id="rlist"></div>
 </div>
 </section>
@@ -241,7 +255,7 @@ details.role summary::-webkit-details-marker{display:none}
 {
 const T={R:{ar:"الرَّفْع",fr:"Rafʿ",c:"var(--R)"},N:{ar:"النَّصْب",fr:"Naṣb",c:"var(--N)"},J:{ar:"الجَرّ",fr:"Jarr",c:"var(--J)"},Z:{ar:"الجَزْم",fr:"Jazm",c:"var(--Z)"},O:{ar:"المُحَايِد",fr:"Neutre",c:"var(--O)"},S:{ar:"تَابِع",fr:"Même trône que le mot d'avant",c:"var(--ink)"},M:{ar:"فِي مَحَلّ",fr:"Selon son rôle, sans couronne",c:"var(--O)"}};
 const ORDER=["R","N","J","Z","O"];
-const LV=["Débutant","Intermédiaire","Avancé"];
+const LV=["مُبْتَدِئ · Débutant","مُتَوَسِّط · Intermédiaire","مُتَقَدِّم · Avancé"];
 let store={};try{store=JSON.parse(localStorage.getItem("kalima")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("kalima",JSON.stringify(store))}catch(e){}};
 const $=s=>document.querySelector(s);
@@ -269,9 +283,10 @@ let li=0,lw=1;
 function drawLesson(){
 $("#lessonPick").innerHTML=LESSON.map((s,i)=>`<button class="chip ar" aria-pressed="${i===li}" data-i="${i}">${s.t}</button>`).join("");
 const s=LESSON[li];
-$("#lessonSeats").innerHTML=s.w.map((w,i)=>`<button class="seat" style="--c:${T[w[1]].c}" aria-pressed="${i===lw}" data-i="${i}"><span class="w ar">${w[0]}</span><svg aria-hidden="true"><use href="#th"/></svg><span class="lab">${T[w[1]].fr}</span></button>`).join("");
+$("#lessonSeats").innerHTML=s.w.map((w,i)=>`<button class="seat" style="--c:${T[w[1]].c}" aria-pressed="${i===lw}" data-i="${i}"><span class="w ar">${w[0]}</span><svg aria-hidden="true"><use href="#th"/></svg><span class="lab"><span class="ar">${T[w[1]].ar}</span> · ${T[w[1]].fr}</span></button>`).join("");
 const w=s.w[lw];
-$("#lessonWhy").innerHTML=`<div><b>1. Nature</b>${w[2]}</div><div><b>2. Rôle</b>${w[3]}</div><div style="border-color:${T[w[1]].c}"><b>3. Trône</b><span style="color:${T[w[1]].c};font-weight:800">${T[w[1]].fr}</span></div><div><b>4. Couronne</b>${w[4]}</div>`;
+$("#lessonFr").textContent=s.fr;
+$("#lessonWhy").innerHTML=`<div><b>1. <span class="ar">نَوْعُ الكَلِمَة</span> · Nature</b>${w[2]}</div><div><b>2. <span class="ar">الدَّوْر</span> · Rôle</b>${w[3]}</div><div style="border-color:${T[w[1]].c}"><b>3. <span class="ar">العَرْش</span> · Trône</b><span style="color:${T[w[1]].c};font-weight:800">${T[w[1]].ar} · ${T[w[1]].fr}</span></div><div><b>4. <span class="ar">العَلَامَة</span> · Couronne</b>${w[4]}</div>`;
 }
 $("#lessonPick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;li=+b.dataset.i;lw=Math.min(1,LESSON[li].w.length-1);drawLesson()});
 $("#lessonSeats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lw=+b.dataset.i;drawLesson()});
@@ -283,77 +298,103 @@ const TH=[
 ["J","Noms seulement",[["Kasra ـِ","المَسْجِدِ"],["Tanwīn kasra ـٍ","بَيْتٍ"],["Yāʾ + nūn","المُسْلِمِينَ"],["Yāʾ (5 noms)","أَبِيكَ"],["Fatḥa (diptote, piège)","فِي مَسَاجِدَ"]],"Le nom après مِنْ، إِلَى، فِي، عَلَى… et le muḍāf ilayh."],
 ["Z","Verbes seulement",[["Sukūn ـْ","لَمْ يَذْهَبْ"],["Nūn enlevé (5 verbes)","لَمْ يَكْتُبُوا"],["Lettre faible enlevée","لَمْ يَدْعُ"]],"Le verbe au présent après لَمْ، لَمَّا، لَا (interdiction)."],
 ["O","Les mots figés sans rôle",[["Ḥurūf al-jarr","مِنْ · إِلَى · فِي"],["Ḥurūf an-naṣb","أَنْ · لَنْ · إِنَّ"],["Ḥurūf al-jazm","لَمْ · لَمَّا"],["Ḥurūf al-ʿaṭf","وَ · فَـ · ثُمَّ"],["Verbe au passé","كَتَبَ"]],"Les petits mots outils et le verbe au passé : ils ne bougent jamais."]];
-$("#thrones").innerHTML=TH.map(([k,who,marks,sit])=>`<div class="tc" style="--c:${T[k].c}"><div class="hd"><svg aria-hidden="true"><use href="#th"/></svg><span class="ar big">${k==="O"?"العَرْشُ المُحَايِد":"عَرْشُ "+T[k].ar}</span><span class="fr">${k==="O"?"Trône neutre":"Trône du "+T[k].fr}</span><span class="muted" style="font-size:14px">${who}</span></div><div class="bd"><b>${k==="O"?"Qui ?":"Ses couronnes"}</b><ul>${marks.map(m=>`<li>${m[0]} <span class="ar">${m[1]}</span></li>`).join("")}</ul><p><b>Qui s'assoit ici ?</b> ${sit}</p></div></div>`).join("");
+$("#thrones").innerHTML=TH.map(([k,who,marks,sit])=>`<div class="tc" style="--c:${T[k].c}"><div class="hd"><svg aria-hidden="true"><use href="#th"/></svg><span class="ar big">${k==="O"?"العَرْشُ المُحَايِد":"عَرْشُ "+T[k].ar}</span><span class="fr">${k==="O"?"Trône neutre":"Trône du "+T[k].fr}</span><span class="muted" style="font-size:14px">${who}</span></div><div class="bd"><b>${k==="O"?"<span class='ar'>مَنْ هُمْ؟</span> · Qui ?":"<span class='ar'>عَلَامَاتُهُ</span> · Ses couronnes"}</b><ul>${marks.map(m=>`<li>${m[0]} <span class="ar">${m[1]}</span></li>`).join("")}</ul><p><b><span class='ar'>مَنْ يَجْلِسُ هُنَا؟</span> · Qui s'assoit ici ?</b> ${sit}</p></div></div>`).join("");
 
 /* ---- Exercices ---- */
+/* Chaque mot : [mot, trône, explication, nature, rôle, couronne] */
+const NAT={i:["اسْم","Nom"],f:["فِعْل","Verbe"],h:["حَرْف","Ḥarf (petit mot)"]};
+const ROLES=[["Sans rôle",[["non","لَا مَحَلَّ لَهُ","Aucun rôle"]]],["Débutant",[["fail","الفَاعِل","Fāʿil"],["maf","المَفْعُولُ بِهِ","Mafʿūl bih"],["mub","المُبْتَدَأ","Mubtadaʾ"],["kha","الخَبَر","Khabar"],["maj","المَجْرُورُ بِحَرْفِ الجَرّ","Majrūr"],["mud","المُضَافُ إِلَيْهِ","Muḍāf ilayh"],["nat","النَّعْت","Naʿt"]]],["Intermédiaire",[["nf","نَائِبُ الفَاعِل","Nāʾib al-fāʿil"],["ik","اسْمُ كَانَ","Ism kāna"],["kk","خَبَرُ كَانَ","Khabar kāna"],["ii","اسْمُ إِنَّ","Ism inna"],["ki","خَبَرُ إِنَّ","Khabar inna"],["atf","المَعْطُوف","Maʿṭūf"],["hal","الحَال","Ḥāl"],["zarf","المَفْعُولُ فِيهِ","Mafʿūl fīh"]]],["Avancé",[["tam","التَّمْيِيز","Tamyīz"],["bad","البَدَل","Badal"],["taw","التَّوْكِيد","Tawkīd"],["mutl","المَفْعُولُ المُطْلَق","Mafʿūl muṭlaq"],["ajl","المَفْعُولُ لِأَجْلِهِ","Mafʿūl li-ajlih"],["mun","المُنَادَى","Munādā"],["must","المُسْتَثْنَى","Mustathnā"],["isml","اسْمُ لَا","Ism lā"]]]];
+const RL={};ROLES.forEach(g=>g[1].forEach(r=>RL[r[0]]=r));
+const MK={d:["الضَّمَّة","Ḍamma"],f:["الفَتْحَة","Fatḥa"],k:["الكَسْرَة","Kasra"],s:["السُّكُون","Sukūn"],w:["الوَاو","Wāw"],a:["الأَلِف","Alif"],y:["اليَاء","Yāʾ"],nt:["ثُبُوتُ النُّون","Nūn gardé"],nh:["حَذْفُ النُّون","Nūn enlevé"],hl:["حَذْفُ حَرْفِ العِلَّة","Lettre faible enlevée"],x:["لَا عَلَامَة","Aucune : mot figé"]};
+const opt=(v,list)=>`<option value="">Choisir…</option>`+list.map(([k,t])=>`<option value="${k}"${v===k?" selected":""}>${t}</option>`).join("");
+const optsN=v=>opt(v,Object.keys(NAT).map(k=>[k,NAT[k][0]+" · "+NAT[k][1]]));
+const optsM=v=>opt(v,Object.keys(MK).map(k=>[k,MK[k][0]+" · "+MK[k][1]]));
+const optsT=v=>opt(v,ORDER.map(k=>[k,T[k].ar+" · "+T[k].fr]));
+const optsR=v=>`<option value="">Choisir…</option>`+ROLES.map(g=>`<optgroup label="${g[0]}">${g[1].map(r=>`<option value="${r[0]}"${v===r[0]?" selected":""}>${r[1]} · ${r[2]}</option>`).join("")}</optgroup>`).join("");
+const LBL={n:"1. <span class='ar'>نَوْعُ الكَلِمَة</span> · Nature",r:"2. <span class='ar'>الدَّوْر</span> · Rôle",t:"3. <span class='ar'>العَرْش</span> · Trône",m:"4. <span class='ar'>العَلَامَة</span> · Couronne"};
 const EX=[[
-{fr:"Le garçon est allé à l'école.",w:[["ذَهَبَ","O","Verbe au passé : figé, sans rôle."],["الوَلَدُ","R","Nom · fāʿil · couronne : ḍamma."],["إِلَى","O","Ḥarf jarr : il ne change jamais."],["المَدْرَسَةِ","J","Nom après إِلَى · couronne : kasra."]]},
-{fr:"L'élève a lu le livre.",w:[["قَرَأَ","O","Verbe au passé : figé, sans rôle."],["الطَّالِبُ","R","Nom · fāʿil · couronne : ḍamma."],["الكِتَابَ","N","Nom · mafʿūl bih · couronne : fatḥa."]]},
-{fr:"La maison est grande.",w:[["البَيْتُ","R","Nom · mubtadaʾ · couronne : ḍamma."],["كَبِيرٌ","R","Nom · khabar · couronne : tanwīn ḍamma."]]},
-{fr:"Le livre du maître est beau.",w:[["كِتَابُ","R","Nom · mubtadaʾ · couronne : ḍamma."],["المُعَلِّمِ","J","Nom · muḍāf ilayh · couronne : kasra."],["جَمِيلٌ","R","Nom · khabar · couronne : tanwīn ḍamma."]]},
-{fr:"L'enfant a bu le lait.",w:[["شَرِبَ","O","Verbe au passé : figé, sans rôle."],["الطِّفْلُ","R","Nom · fāʿil · couronne : ḍamma."],["الحَلِيبَ","N","Nom · mafʿūl bih · couronne : fatḥa."]]},
-{fr:"L'homme s'est assis sur la chaise.",w:[["جَلَسَ","O","Verbe au passé : figé, sans rôle."],["الرَّجُلُ","R","Nom · fāʿil · couronne : ḍamma."],["عَلَى","O","Ḥarf jarr : il ne change jamais."],["الكُرْسِيِّ","J","Nom après عَلَى · couronne : kasra."]]},
-{fr:"L'élève écrit la leçon.",w:[["يَكْتُبُ","R","Verbe au présent sans huissier devant lui : Rafʿ · couronne : ḍamma."],["التِّلْمِيذُ","R","Nom · fāʿil · couronne : ḍamma."],["الدَّرْسَ","N","Nom · mafʿūl bih · couronne : fatḥa."]]},
-{fr:"L'élève travailleur est venu.",w:[["جَاءَ","O","Verbe au passé : figé, sans rôle."],["الطَّالِبُ","R","Nom · fāʿil · couronne : ḍamma."],["المُجْتَهِدُ","R","Nom · naʿt : il suit le mot qu'il décrit · couronne : ḍamma."]]}
+{fr:"Le garçon est allé à l'école.",w:[["ذَهَبَ","O","Verbe au passé : figé, sans rôle.","f","non","x"],["الوَلَدُ","R","Celui qui fait l'action.","i","fail","d"],["إِلَى","O","Ḥarf jarr : il ne change jamais.","h","non","x"],["المَدْرَسَةِ","J","Il vient après إِلَى.","i","maj","k"]]},
+{fr:"L'élève a lu le livre.",w:[["قَرَأَ","O","Verbe au passé : figé, sans rôle.","f","non","x"],["الطَّالِبُ","R","Celui qui fait l'action.","i","fail","d"],["الكِتَابَ","N","Celui qui reçoit l'action.","i","maf","f"]]},
+{fr:"La maison est grande.",w:[["البَيْتُ","R","La phrase commence par lui : on parle de lui.","i","mub","d"],["كَبِيرٌ","R","Ce qu'on dit sur la maison.","i","kha","d"]]},
+{fr:"Le livre du maître est beau.",w:[["كِتَابُ","R","La phrase commence par lui.","i","mub","d"],["المُعَلِّمِ","J","Il complète كِتَابُ : le livre de qui ?","i","mud","k"],["جَمِيلٌ","R","Ce qu'on dit sur le livre.","i","kha","d"]]},
+{fr:"L'enfant a bu le lait.",w:[["شَرِبَ","O","Verbe au passé : figé, sans rôle.","f","non","x"],["الطِّفْلُ","R","Celui qui fait l'action.","i","fail","d"],["الحَلِيبَ","N","Celui qui reçoit l'action.","i","maf","f"]]},
+{fr:"L'homme s'est assis sur la chaise.",w:[["جَلَسَ","O","Verbe au passé : figé, sans rôle.","f","non","x"],["الرَّجُلُ","R","Celui qui fait l'action.","i","fail","d"],["عَلَى","O","Ḥarf jarr : il ne change jamais.","h","non","x"],["الكُرْسِيِّ","J","Il vient après عَلَى.","i","maj","k"]]},
+{fr:"L'élève écrit la leçon.",w:[["يَكْتُبُ","R","Verbe au présent sans huissier devant lui : il va sur le Rafʿ.","f","non","d"],["التِّلْمِيذُ","R","Celui qui fait l'action.","i","fail","d"],["الدَّرْسَ","N","Celui qui reçoit l'action.","i","maf","f"]]},
+{fr:"L'élève travailleur est venu.",w:[["جَاءَ","O","Verbe au passé : figé, sans rôle.","f","non","x"],["الطَّالِبُ","R","Celui qui fait l'action.","i","fail","d"],["المُجْتَهِدُ","R","Il décrit الطَّالِبُ et le suit.","i","nat","d"]]}
 ],[
-{fr:"Zayd n'est pas allé au marché.",w:[["لَمْ","O","Ḥarf de jazm : huissier figé."],["يَذْهَبْ","Z","Verbe au présent après لَمْ · couronne : sukūn."],["زَيْدٌ","R","Nom · fāʿil · couronne : tanwīn ḍamma."],["إِلَى","O","Ḥarf jarr : figé."],["السُّوقِ","J","Nom après إِلَى · couronne : kasra."]]},
-{fr:"Le musulman ne délaissera pas la prière.",w:[["لَنْ","O","Ḥarf de naṣb : huissier figé."],["يَتْرُكَ","N","Verbe au présent après لَنْ · couronne : fatḥa."],["المُسْلِمُ","R","Nom · fāʿil · couronne : ḍamma."],["الصَّلَاةَ","N","Nom · mafʿūl bih · couronne : fatḥa."]]},
-{fr:"Le temps était beau.",w:[["كَانَ","O","Verbe au passé (kāna) : figé."],["الجَوُّ","R","Nom · ism kāna · couronne : ḍamma."],["جَمِيلًا","N","Nom · khabar kāna · couronne : tanwīn fatḥa."]]},
-{fr:"Certes, Allah est Très Pardonneur.",w:[["إِنَّ","O","Ḥarf de naṣb : figé."],["اللهَ","N","Nom · ism inna · couronne : fatḥa."],["غَفُورٌ","R","Nom · khabar inna · couronne : tanwīn ḍamma."]]},
-{fr:"L'élève est venu en souriant.",w:[["جَاءَ","O","Verbe au passé : figé."],["الطَّالِبُ","R","Nom · fāʿil · couronne : ḍamma."],["مُبْتَسِمًا","N","Nom · ḥāl (comment ?) · couronne : tanwīn fatḥa."]]},
-{fr:"La leçon a été écrite.",w:[["كُتِبَ","O","Verbe au passé (passif) : figé."],["الدَّرْسُ","R","Nom · nāʾib al-fāʿil · couronne : ḍamma."]]},
-{fr:"Muḥammad et ʿAlī sont venus.",w:[["جَاءَ","O","Verbe au passé : figé."],["مُحَمَّدٌ","R","Nom · fāʿil · couronne : tanwīn ḍamma."],["وَ","O","Ḥarf ʿaṭf : figé."],["عَلِيٌّ","R","Nom · maʿṭūf : il suit مُحَمَّدٌ · couronne : tanwīn ḍamma."]]},
-{fr:"Ceci est un livre.",w:[["هٰذَا","R","Démonstratif figé · mubtadaʾ : roi sans couronne, fī maḥalli rafʿ."],["كِتَابٌ","R","Nom · khabar · couronne : tanwīn ḍamma."]]},
-{fr:"Ne mens pas.",w:[["لَا","O","Lā de l'interdiction : huissier figé."],["تَكْذِبْ","Z","Verbe au présent après لَا · couronne : sukūn."]]},
-{fr:"Le père a voyagé de nuit.",w:[["سَافَرَ","O","Verbe au passé : figé."],["الأَبُ","R","Nom · fāʿil · couronne : ḍamma."],["لَيْلًا","N","Nom · mafʿūl fīh (quand ?) · couronne : tanwīn fatḥa."]]}
+{fr:"Zayd n'est pas allé au marché.",w:[["لَمْ","O","Ḥarf de jazm : huissier figé.","h","non","x"],["يَذْهَبْ","Z","Verbe au présent après لَمْ.","f","non","s"],["زَيْدٌ","R","Celui qui fait l'action.","i","fail","d"],["إِلَى","O","Ḥarf jarr : figé.","h","non","x"],["السُّوقِ","J","Il vient après إِلَى.","i","maj","k"]]},
+{fr:"Le musulman ne délaissera pas la prière.",w:[["لَنْ","O","Ḥarf de naṣb : huissier figé.","h","non","x"],["يَتْرُكَ","N","Verbe au présent après لَنْ.","f","non","f"],["المُسْلِمُ","R","Celui qui fait l'action.","i","fail","d"],["الصَّلَاةَ","N","Celle qui reçoit l'action.","i","maf","f"]]},
+{fr:"Le temps était beau.",w:[["كَانَ","O","Verbe au passé (kāna) : figé.","f","non","x"],["الجَوُّ","R","Le nom de kāna reste sur le Rafʿ.","i","ik","d"],["جَمِيلًا","N","Le khabar de kāna descend sur le Naṣb.","i","kk","f"]]},
+{fr:"Certes, Allah est Très Pardonneur.",w:[["إِنَّ","O","Ḥarf de naṣb : figé.","h","non","x"],["اللهَ","N","Le nom de inna passe sur le Naṣb.","i","ii","f"],["غَفُورٌ","R","Le khabar de inna reste sur le Rafʿ.","i","ki","d"]]},
+{fr:"L'élève est venu en souriant.",w:[["جَاءَ","O","Verbe au passé : figé.","f","non","x"],["الطَّالِبُ","R","Celui qui fait l'action.","i","fail","d"],["مُبْتَسِمًا","N","Comment est-il venu ? C'est son état.","i","hal","f"]]},
+{fr:"La leçon a été écrite.",w:[["كُتِبَ","O","Verbe au passé (passif) : figé.","f","non","x"],["الدَّرْسُ","R","On ne dit pas qui a écrit : il remplace le fāʿil.","i","nf","d"]]},
+{fr:"Muḥammad et ʿAlī sont venus.",w:[["جَاءَ","O","Verbe au passé : figé.","f","non","x"],["مُحَمَّدٌ","R","Celui qui fait l'action.","i","fail","d"],["وَ","O","Ḥarf ʿaṭf : figé.","h","non","x"],["عَلِيٌّ","R","Relié à مُحَمَّدٌ par وَ : il le suit.","i","atf","d"]]},
+{fr:"Ceci est un livre.",w:[["هٰذَا","R","Démonstratif figé : roi sans couronne, fī maḥalli rafʿ.","i","mub","x"],["كِتَابٌ","R","Ce qu'on dit sur هٰذَا.","i","kha","d"]]},
+{fr:"Ne mens pas.",w:[["لَا","O","Lā de l'interdiction : huissier figé.","h","non","x"],["تَكْذِبْ","Z","Verbe au présent après لَا de l'interdiction.","f","non","s"]]},
+{fr:"Le père a voyagé de nuit.",w:[["سَافَرَ","O","Verbe au passé : figé.","f","non","x"],["الأَبُ","R","Celui qui fait l'action.","i","fail","d"],["لَيْلًا","N","Quand ? C'est le moment de l'action.","i","zarf","f"]]}
 ],[
-{fr:"L'homme a acheté vingt livres.",w:[["اشْتَرَى","O","Verbe au passé : figé."],["الرَّجُلُ","R","Nom · fāʿil · couronne : ḍamma."],["عِشْرِينَ","N","Nom · mafʿūl bih · couronne : yāʾ + nūn."],["كِتَابًا","N","Nom · tamyīz du nombre · couronne : tanwīn fatḥa."]]},
-{fr:"Les élèves sont tous venus.",w:[["جَاءَ","O","Verbe au passé : figé."],["الطُّلَّابُ","R","Nom · fāʿil · couronne : ḍamma."],["كُلُّهُمْ","R","Nom · tawkīd : il suit الطُّلَّابُ · couronne : ḍamma."]]},
-{fr:"L'élève a lu le livre, la moitié.",w:[["قَرَأَ","O","Verbe au passé : figé."],["الطَّالِبُ","R","Nom · fāʿil · couronne : ḍamma."],["الكِتَابَ","N","Nom · mafʿūl bih · couronne : fatḥa."],["نِصْفَهُ","N","Nom · badal : il suit الكِتَابَ · couronne : fatḥa."]]},
-{fr:"Ô ʿAbdallāh !",w:[["يَا","O","Ḥarf de l'appel : figé."],["عَبْدَ","N","Nom · munādā muḍāf · couronne : fatḥa."],["اللهِ","J","Nom · muḍāf ilayh · couronne : kasra."]]},
-{fr:"Les élèves ont réussi, sauf Khālid.",w:[["نَجَحَ","O","Verbe au passé : figé."],["الطُّلَّابُ","R","Nom · fāʿil · couronne : ḍamma."],["إِلَّا","O","Ḥarf d'exception : figé."],["خَالِدًا","N","Nom · mustathnā · couronne : tanwīn fatḥa."]]},
-{fr:"Il n'y a aucun homme dans la maison.",w:[["لَا","O","Lā qui nie toute l'espèce : figé."],["رَجُلَ","N","Ism lā : figé sur la fatḥa, fī maḥalli naṣb."],["فِي","O","Ḥarf jarr : figé."],["البَيْتِ","J","Nom après فِي · couronne : kasra."]]},
-{fr:"Les soldats se sont levés par respect.",w:[["وَقَفَ","O","Verbe au passé : figé."],["الجُنُودُ","R","Nom · fāʿil · couronne : ḍamma."],["احْتِرَامًا","N","Nom · mafʿūl li-ajlih (pourquoi ?) · couronne : tanwīn fatḥa."]]},
-{fr:"Le garçon s'est beaucoup réjoui.",w:[["فَرِحَ","O","Verbe au passé : figé."],["الوَلَدُ","R","Nom · fāʿil · couronne : ḍamma."],["فَرَحًا","N","Nom · mafʿūl muṭlaq · couronne : tanwīn fatḥa."],["شَدِيدًا","N","Nom · naʿt : il suit فَرَحًا · couronne : tanwīn fatḥa."]]},
-{fr:"L'homme a pensé que le temps était froid.",w:[["ظَنَّ","O","Verbe au passé : figé."],["الرَّجُلُ","R","Nom · fāʿil · couronne : ḍamma."],["الجَوَّ","N","Nom · 1er mafʿūl de ẓanna · couronne : fatḥa."],["بَارِدًا","N","Nom · 2e mafʿūl de ẓanna · couronne : tanwīn fatḥa."]]}
+{fr:"L'homme a acheté vingt livres.",w:[["اشْتَرَى","O","Verbe au passé : figé.","f","non","x"],["الرَّجُلُ","R","Celui qui fait l'action.","i","fail","d"],["عِشْرِينَ","N","Ce qui a été acheté ; les dizaines prennent yāʾ + nūn.","i","maf","y"],["كِتَابًا","N","Vingt quoi ? Il précise le nombre.","i","tam","f"]]},
+{fr:"Les élèves sont tous venus.",w:[["جَاءَ","O","Verbe au passé : figé.","f","non","x"],["الطُّلَّابُ","R","Celui qui fait l'action.","i","fail","d"],["كُلُّهُمْ","R","Il renforce الطُّلَّابُ et le suit.","i","taw","d"]]},
+{fr:"L'élève a lu le livre, la moitié.",w:[["قَرَأَ","O","Verbe au passé : figé.","f","non","x"],["الطَّالِبُ","R","Celui qui fait l'action.","i","fail","d"],["الكِتَابَ","N","Celui qui reçoit l'action.","i","maf","f"],["نِصْفَهُ","N","Il précise une partie du livre et le suit.","i","bad","f"]]},
+{fr:"Ô ʿAbdallāh !",w:[["يَا","O","Ḥarf de l'appel : figé.","h","non","x"],["عَبْدَ","N","Celui qu'on appelle, suivi d'un autre nom.","i","mun","f"],["اللهِ","J","Il complète عَبْدَ.","i","mud","k"]]},
+{fr:"Les élèves ont réussi, sauf Khālid.",w:[["نَجَحَ","O","Verbe au passé : figé.","f","non","x"],["الطُّلَّابُ","R","Celui qui fait l'action.","i","fail","d"],["إِلَّا","O","Ḥarf d'exception : figé.","h","non","x"],["خَالِدًا","N","L'exception, après إِلَّا.","i","must","f"]]},
+{fr:"Il n'y a aucun homme dans la maison.",w:[["لَا","O","Lā qui nie toute l'espèce : figé.","h","non","x"],["رَجُلَ","N","Figé sur la fatḥa, fī maḥalli naṣb.","i","isml","x"],["فِي","O","Ḥarf jarr : figé.","h","non","x"],["البَيْتِ","J","Il vient après فِي.","i","maj","k"]]},
+{fr:"Les soldats se sont levés par respect.",w:[["وَقَفَ","O","Verbe au passé : figé.","f","non","x"],["الجُنُودُ","R","Celui qui fait l'action.","i","fail","d"],["احْتِرَامًا","N","Pourquoi ? C'est la raison de l'action.","i","ajl","f"]]},
+{fr:"Le garçon s'est beaucoup réjoui.",w:[["فَرِحَ","O","Verbe au passé : figé.","f","non","x"],["الوَلَدُ","R","Celui qui fait l'action.","i","fail","d"],["فَرَحًا","N","Le maṣdar du verbe, pour renforcer l'action.","i","mutl","f"],["شَدِيدًا","N","Il décrit فَرَحًا et le suit.","i","nat","f"]]},
+{fr:"L'homme a pensé que le temps était froid.",w:[["ظَنَّ","O","Verbe au passé : figé.","f","non","x"],["الرَّجُلُ","R","Celui qui fait l'action.","i","fail","d"],["الجَوَّ","N","1er mafʿūl de ẓanna.","i","maf","f"],["بَارِدًا","N","2e mafʿūl de ẓanna.","i","maf","f"]]}
 ]];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const LVE=[...LV,"Mes phrases"];
+const LVE=[...LV,"جُمَلِي · Mes phrases"];
 if(!Array.isArray(store.mine))store.mine=[];
 EX[3]=store.mine;
-let lv=Math.min(3,+(store.lv||0)),ix=0,pl={},sel=null,done=false;
-function drawLv(){$("#lvl").innerHTML=LVE.map((n,i)=>`<button class="chip" aria-pressed="${i===lv}" data-i="${i}">${n}</button>`).join("");const ok=(store["ok"+lv]||[]).length;$("#score").textContent=lv===3?`${EX[3].length} phrase${EX[3].length>1?"s":""} du professeur`:`Phrases réussies : ${ok} / ${EX[lv].length}`}
+let lv=Math.min(3,+(store.lv||0)),ix=0,pl={},an={},sel=null,done=false;
+function drawLv(){$("#lvl").innerHTML=LVE.map((n,i)=>`<button class="chip" aria-pressed="${i===lv}" data-i="${i}">${n}</button>`).join("");const ok=(store["ok"+lv]||[]).length;$("#score").textContent=lv===3?`${EX[3].length} phrase${EX[3].length>1?"s":""} du professeur`:`النَّجَاح · Phrases réussies : ${ok} / ${EX[lv].length}`}
 function drawEx(){
 const empty=!EX[lv].length;["#check","#reset","#next"].forEach(b=>$(b).disabled=empty);
-if(empty){$("#count").textContent="Aucune phrase pour l'instant.";$("#trad").textContent="Ouvre l'espace professeur ci-dessus pour en écrire une.";$("#sent").innerHTML="";$("#drops").innerHTML="";$("#fb").innerHTML="";return}
+if(empty){$("#count").textContent="Aucune phrase pour l'instant.";$("#trad").textContent="Ouvre l'espace professeur ci-dessus pour en écrire une.";["#sent","#drops","#ana"].forEach(x=>$(x).innerHTML="");return}
 if(ix>=EX[lv].length)ix=0;
 const s=EX[lv][ix];
-$("#count").textContent=`Phrase ${ix+1} / ${EX[lv].length}`;
+$("#count").textContent=`الجُمْلَة ${ix+1} / ${EX[lv].length} · Phrase ${ix+1} / ${EX[lv].length}`;
 $("#trad").textContent=s.fr?"· "+s.fr:"";
 const chip=(w,i)=>{const k=pl[i];const cls=["wb",k?"set":"",sel===i?"sel":"",done&&w[1]?(k===w[1]?"ok":"ko"):""].join(" ");return `<button class="${cls}" style="--c:${k?T[k].c:"var(--line)"}" data-w="${i}" aria-pressed="${sel===i}">${esc(w[0])}</button>`};
 $("#sent").innerHTML=s.w.map(chip).join("");
-$("#drops").innerHTML=ORDER.map(k=>`<div class="drop" style="--c:${T[k].c}"><button class="thb" data-t="${k}"><svg aria-hidden="true"><use href="#th"/></svg><span class="ar">${k==="O"?"المُحَايِد":T[k].ar}</span><span>${T[k].fr}</span></button><div class="in">${s.w.map((w,i)=>pl[i]===k?chip(w,i):"").join("")}</div></div>`).join("");
-$("#fb").innerHTML=done?s.w.map((w,i)=>w[1]?`<div style="--c:${T[w[1]].c}"><span class="ar">${esc(w[0])}</span><span>${pl[i]===w[1]?"<b style='color:var(--ok)'>Juste.</b>":"<b style='color:var(--ko)'>Trône "+T[w[1]].fr+".</b>"} ${esc(w[2])}</span></div>`:`<div style="--c:var(--line)"><span class="ar">${esc(w[0])}</span><span>Placé sur : <b>${T[pl[i]].fr}</b>. À corriger ensemble. ${esc(w[2])}</span></div>`).join(""):"";
+$("#drops").innerHTML=ORDER.map(k=>`<div class="drop" style="--c:${T[k].c}"><button class="thb" data-t="${k}"><svg aria-hidden="true"><use href="#th"/></svg><span class="ar">${T[k].ar}</span><span>${T[k].fr}</span></button><div class="in">${s.w.map((w,i)=>pl[i]===k?chip(w,i):"").join("")}</div></div>`).join("");
+const res=(ans,val,name)=>!done||!ans?"":ans===val?`<span class="rs ok">✓</span>`:`<span class="rs ko">✗ ${name}</span>`;
+$("#ana").innerHTML=s.w.map((w,i)=>{const a=an[i]||{},k=pl[i],dis=done?" disabled":"";
+return `<div class="an" style="--c:${k?T[k].c:"var(--line)"}"><div class="anw ar">${esc(w[0])}</div>
+<label>${LBL.n}<select data-a="${i}" data-f="n"${dis}>${optsN(a.n)}</select>${res(w[3],a.n,NAT[w[3]]?NAT[w[3]][0]+" · "+NAT[w[3]][1]:"")}</label>
+<label>${LBL.r}<select data-a="${i}" data-f="r"${dis}>${optsR(a.r)}</select>${res(w[4],a.r,RL[w[4]]?RL[w[4]][1]+" · "+RL[w[4]][2]:"")}</label>
+<div class="tr">${LBL.t}<b>${k?T[k].ar+" · "+T[k].fr:"Pas encore placé"}</b>${res(w[1],k,T[w[1]]?T[w[1]].ar+" · "+T[w[1]].fr:"")}</div>
+<label>${LBL.m}<select data-a="${i}" data-f="m"${dis}>${optsM(a.m)}</select>${res(w[5],a.m,MK[w[5]]?MK[w[5]][0]+" · "+MK[w[5]][1]:"")}</label>
+${done&&w[2]?`<p class="muted">${esc(w[2])}</p>`:""}</div>`}).join("");
 }
-function pick(i){if(done)return;sel=sel===i?null:i;$("#msg").textContent="";drawEx()}
+$("#ana").addEventListener("change",e=>{const t=e.target;if(t.dataset.a===undefined)return;const i=+t.dataset.a;an[i]={...(an[i]||{}),[t.dataset.f]:t.value}});
+function pick(i){if(done)return;sel=sel===i&&pl[i]?null:i;$("#msg").textContent="";drawEx()}
 function seatOn(k){if(done)return;if(sel===null){$("#msg").textContent="Choisis d'abord un mot de la phrase.";return}pl[sel]=k;const s=EX[lv][ix];const nx=s.w.findIndex((w,i)=>!pl[i]);sel=nx<0?null:nx;$("#msg").textContent="";drawEx()}
 document.addEventListener("click",e=>{const w=e.target.closest("[data-w]");if(w&&w.closest("#v-exercices")){pick(+w.dataset.w);return}const t=e.target.closest("[data-t]");if(t)seatOn(t.dataset.t)});
 $("#lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lv=+b.dataset.i;store.lv=lv;save();ix=0;fresh()});
-$("#check").addEventListener("click",()=>{const s=EX[lv][ix];if(s.w.some((w,i)=>!pl[i])){$("#msg").textContent="Assieds tous les mots avant de vérifier.";return}done=true;sel=null;const graded=s.w.filter(w=>w[1]).length;const good=s.w.filter((w,i)=>w[1]&&pl[i]===w[1]).length;if(!graded){$("#msg").textContent="Phrase libre : corrigez ensemble en direct."}else if(good===graded){if(lv<3){const a=store["ok"+lv]||[];if(!a.includes(ix))a.push(ix);store["ok"+lv]=a;save()}$("#msg").textContent="Bravo, tous les princes sont sur le bon trône !"}else{$("#msg").textContent=`${good} mot${good>1?"s":""} sur ${graded} bien placé${good>1?"s":""}. Lis les explications puis réessaie.`}drawLv();drawEx()});
-$("#reset").addEventListener("click",()=>{pl={};sel=0;done=false;$("#msg").textContent="";drawEx()});
+$("#check").addEventListener("click",()=>{const s=EX[lv][ix];
+if(s.w.some((w,i)=>!pl[i])){$("#msg").textContent="Assieds tous les mots sur un trône avant de vérifier.";return}
+if(s.w.some((w,i)=>{const a=an[i]||{};return !a.n||!a.r||!a.m})){$("#msg").textContent="Fais l'analyse de chaque mot (nature, rôle, couronne) avant de vérifier.";$("#ana").scrollIntoView({behavior:"smooth",block:"start"});return}
+done=true;sel=null;let tot=0,good=0;
+s.w.forEach((w,i)=>{const a=an[i];[[w[1],pl[i]],[w[3],a.n],[w[4],a.r],[w[5],a.m]].forEach(([ans,v])=>{if(ans){tot++;if(ans===v)good++}})});
+if(!tot){$("#msg").textContent="Phrase libre : corrigez ensemble en direct."}
+else if(good===tot){if(lv<3){const a=store["ok"+lv]||[];if(!a.includes(ix))a.push(ix);store["ok"+lv]=a;save()}$("#msg").textContent="مُمْتَاز ! Bravo, l'analyse est parfaite."}
+else{$("#msg").textContent=`${good} réponse${good>1?"s":""} juste${good>1?"s":""} sur ${tot}. Lis les corrections puis recommence.`}
+drawLv();drawEx()});
+$("#reset").addEventListener("click",()=>{pl={};an={};sel=0;done=false;$("#msg").textContent="";drawEx()});
+function fresh(){pl={};an={};sel=0;done=false;$("#msg").textContent="";drawLv();drawEx()}
 $("#next").addEventListener("click",()=>{if(EX[lv].length)ix=(ix+1)%EX[lv].length;fresh()});
 /* ---- Espace professeur ---- */
 let draft=[];
-function drawDraft(){$("#pWords").innerHTML=draft.map((d,i)=>`<div class="prow"><span class="ar pw">${esc(d[0])}</span><select data-ps="${i}" aria-label="Trône du mot ${i+1}"><option value="">Trône ?</option>${ORDER.map(k=>`<option value="${k}"${d[1]===k?" selected":""}>${T[k].fr}</option>`).join("")}</select><input data-pe="${i}" type="text" placeholder="Explication (facultatif)" value="${esc(d[2])}" aria-label="Explication du mot ${i+1}"></div>`).join("")}
-function drawMine(){$("#pList").innerHTML=EX[3].length?EX[3].map((s,i)=>`<li><span class="ar">${esc(s.w.map(w=>w[0]).join(" "))}</span><button class="sm" data-show="${i}">Afficher</button><button class="sm" data-del="${i}">Supprimer</button></li>`).join(""):`<li class="muted">Aucune phrase enregistrée.</li>`}
-$("#pText").addEventListener("input",()=>{const words=$("#pText").value.trim().split(/\s+/).filter(Boolean);draft=words.map((w,i)=>draft[i]&&draft[i][0]===w?draft[i]:[w,"",""]);drawDraft()});
-$("#pWords").addEventListener("change",e=>{const t=e.target;if(t.dataset.ps!==undefined)draft[+t.dataset.ps][1]=t.value});
-$("#pWords").addEventListener("input",e=>{const t=e.target;if(t.dataset.pe!==undefined)draft[+t.dataset.pe][2]=t.value});
+function drawDraft(){$("#pWords").innerHTML=draft.map((d,i)=>`<div class="prow"><span class="ar pw">${esc(d[0])}</span><select data-pi="${i}" data-pk="1" aria-label="Trône du mot ${i+1}">${optsT(d[1]).replace("Choisir…","Trône ?")}</select><select data-pi="${i}" data-pk="3" aria-label="Nature du mot ${i+1}">${optsN(d[3]).replace("Choisir…","Nature ?")}</select><select data-pi="${i}" data-pk="4" aria-label="Rôle du mot ${i+1}">${optsR(d[4]).replace("Choisir…","Rôle ?")}</select><select data-pi="${i}" data-pk="5" aria-label="Couronne du mot ${i+1}">${optsM(d[5]).replace("Choisir…","Couronne ?")}</select><input data-pi="${i}" data-pk="2" type="text" placeholder="Explication (facultatif)" value="${esc(d[2])}" aria-label="Explication du mot ${i+1}"></div>`).join("")}
+function drawMine(){$("#pList").innerHTML=EX[3].length?EX[3].map((s,i)=>`<li><span class="ar">${esc(s.w.map(w=>w[0]).join(" "))}</span><button class="sm" data-show="${i}"><span class="ar">اعْرِضْ</span> · Afficher</button><button class="sm" data-del="${i}"><span class="ar">احْذِفْ</span> · Supprimer</button></li>`).join(""):`<li class="muted">Aucune phrase enregistrée.</li>`}
+$("#pText").addEventListener("input",()=>{const words=$("#pText").value.trim().split(/\s+/).filter(Boolean);draft=words.map((w,i)=>draft[i]&&draft[i][0]===w?draft[i]:[w,"","","","",""]);drawDraft()});
+const upd=e=>{const t=e.target;if(t.dataset.pi!==undefined)draft[+t.dataset.pi][+t.dataset.pk]=t.value};
+$("#pWords").addEventListener("change",upd);$("#pWords").addEventListener("input",upd);
 $("#pShow").addEventListener("click",()=>{if(!draft.length){$("#pMsg").textContent="Écris d'abord une phrase.";return}EX[3].push({fr:$("#pFr").value.trim(),w:draft.map(d=>[...d])});save();lv=3;store.lv=3;ix=EX[3].length-1;draft=[];$("#pText").value="";$("#pFr").value="";drawDraft();drawMine();$("#pMsg").textContent="Phrase ajoutée.";fresh();$("#sent").scrollIntoView({behavior:"smooth",block:"center"})});
 $("#pList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.show!==undefined){lv=3;ix=+b.dataset.show;fresh();$("#sent").scrollIntoView({behavior:"smooth",block:"center"})}else{EX[3].splice(+b.dataset.del,1);save();if(lv===3&&ix>=EX[3].length)ix=Math.max(0,EX[3].length-1);drawMine();fresh()}});
 drawMine();
-function fresh(){pl={};sel=0;done=false;$("#msg").textContent="";drawLv();drawEx()}
-
 /* ---- Les rôles ---- */
 const RO=[
 [0,"الفَاعِل","Le fāʿil : celui qui fait l'action","R","C'est la personne ou la chose qui fait l'action du verbe. Demande-toi : qui a fait l'action ?","ذَهَبَ <b>الوَلَدُ</b> إِلَى المَدْرَسَةِ","فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ عَلَى آخِرِهِ"],
@@ -387,15 +428,16 @@ const RO=[
 [2,"اسْمُ لَا النَّافِيَةِ لِلْجِنْس","Le nom après lā qui nie toute l'espèce","N","« Il n'y a aucun… ». Le nom est figé sur la fatḥa, fī maḥalli naṣb.","لَا <b>رَجُلَ</b> فِي البَيْتِ","اسْمُ لَا مَبْنِيٌّ عَلَى الفَتْحِ فِي مَحَلِّ نَصْبٍ"],
 [2,"مَفْعُولَا ظَنَّ","Les deux mafʿūl de ẓanna et ses sœurs","N","ظَنَّ، حَسِبَ، عَلِمَ، رَأَى… envoient le mubtadaʾ et le khabar tous les deux sur le Naṣb.","ظَنَّ الرَّجُلُ <b>الجَوَّ بَارِدًا</b>","مَفْعُولٌ بِهِ أَوَّلُ مَنْصُوبٌ · مَفْعُولٌ بِهِ ثَانٍ مَنْصُوبٌ"],
 [2,"الجُمْلَةُ فِي مَحَلّ","La phrase qui occupe un trône","M","Une phrase entière peut avoir un rôle (khabar, ḥāl, naʿt…). Elle s'assoit alors sur le trône de ce rôle, sans couronne.","الطَّالِبُ <b>يَكْتُبُ الدَّرْسَ</b>","الجُمْلَةُ الفِعْلِيَّةُ فِي مَحَلِّ رَفْعٍ خَبَرٌ"]];
+const TRF=["Fāʿil marfūʿ ; sa marque de rafʿ est la ḍamma visible sur sa dernière lettre.","Mafʿūl bih manṣūb ; sa marque de naṣb est la fatḥa visible.","Mubtadaʾ marfūʿ ; sa marque de rafʿ est la ḍamma visible.","Khabar marfūʿ ; sa marque de rafʿ est la ḍamma visible.","Nom majrūr par « ʿalā » ; sa marque de jarr est la kasra visible.","Muḍāf ilayh majrūr ; sa marque de jarr est la kasra visible.","Naʿt marfūʿ ; sa marque de rafʿ est la ḍamma visible.","Verbe au présent marfūʿ, car rien ne le met au naṣb ni au jazm ; sa marque est la ḍamma.","Verbe passé figé sur la fatḥa · Ḥarf jarr figé sur le sukūn, sans place dans l'iʿrāb.","Nāʾib al-fāʿil marfūʿ ; sa marque de rafʿ est la ḍamma visible.","Ism kāna marfūʿ ; sa marque de rafʿ est la ḍamma visible.","Khabar kāna manṣūb ; sa marque de naṣb est la fatḥa visible.","Ism inna manṣūb ; sa marque de naṣb est la fatḥa visible.","Khabar inna marfūʿ ; sa marque de rafʿ est la ḍamma visible.","Nom maʿṭūf marfūʿ ; sa marque de rafʿ est la ḍamma visible.","Ḥāl manṣūb ; sa marque de naṣb est la fatḥa visible.","Complément de temps manṣūb ; sa marque de naṣb est la fatḥa visible.","Verbe au présent manṣūb par « lan » ; sa marque de naṣb est la fatḥa.","Verbe au présent majzūm par « lam » ; sa marque de jazm est le sukūn.","Nom démonstratif figé sur le sukūn, à la place d'un rafʿ ; c'est le mubtadaʾ.","Tamyīz manṣūb ; sa marque de naṣb est la fatḥa visible.","Badal manṣūb ; sa marque de naṣb est la fatḥa visible.","Tawkīd marfūʿ ; sa marque de rafʿ est la ḍamma visible.","Mafʿūl muṭlaq manṣūb ; sa marque de naṣb est la fatḥa visible.","Mafʿūl li-ajlih manṣūb ; sa marque de naṣb est la fatḥa visible.","Mafʿūl maʿahu manṣūb ; sa marque de naṣb est la fatḥa visible.","Munādā manṣūb ; sa marque de naṣb est la fatḥa visible.","Mustathnā par illā, manṣūb ; sa marque de naṣb est la fatḥa visible.","Ism lā figé sur la fatḥa, à la place d'un naṣb.","1er mafʿūl bih manṣūb · 2e mafʿūl bih manṣūb.","La phrase verbale est à la place d'un rafʿ ; c'est le khabar."];
 let rl=-1;
 const norm=s=>s.normalize("NFD").replace(/[̀-ًͯ-ْٰ]/g,"").toLowerCase();
 function drawRoles(){
-$("#rlvl").innerHTML=["Tous",...LV].map((n,i)=>`<button class="chip" aria-pressed="${i-1===rl}" data-i="${i-1}">${n}</button>`).join("");
+$("#rlvl").innerHTML=["الكُلّ · Tous",...LV].map((n,i)=>`<button class="chip" aria-pressed="${i-1===rl}" data-i="${i-1}">${n}</button>`).join("");
 const q=norm($("#q").value.trim());
 let html="";
 LV.forEach((n,l)=>{if(rl>=0&&rl!==l)return;const items=RO.filter(r=>r[0]===l&&(!q||norm(r[1]+" "+r[2]).includes(q)));if(!items.length)return;
-html+=`<h3 class="lvlh">${n} <span>${items.length} rôle${items.length>1?"s":""}</span></h3><div class="roles">`+items.map(r=>{const t=T[r[3]];return `<details class="role" style="--c:${t.c}"><summary><span class="nm"><span class="ar">${r[1]}</span><span class="fr">${r[2]}</span></span><span class="badge">${["S","M"].includes(r[3])?t.fr:"Trône "+t.fr}</span></summary><div class="body"><p>${r[4]}</p><p class="ar exa">${r[5]}</p><p class="ar ir">${r[6]}</p>${r[7]?`<p class="note">${r[7]}</p>`:""}</div></details>`}).join("")+`</div>`});
-$("#rlist").innerHTML=html||`<p class="muted">Aucun rôle ne correspond à cette recherche.</p>`;
+html+=`<h3 class="lvlh">${n} <span>${items.length} rôle${items.length>1?"s":""}</span></h3><div class="roles">`+items.map(r=>{const t=T[r[3]];return `<details class="role" style="--c:${t.c}"><summary><span class="nm"><span class="ar">${r[1]}</span><span class="fr">${r[2]}</span></span><span class="badge">${["S","M"].includes(r[3])?t.ar+" · "+t.fr:"عَرْشُ "+t.ar+" · Trône "+t.fr}</span></summary><div class="body"><p>${r[4]}</p><p class="ar exa">${r[5]}</p><p class="ar ir">${r[6]}</p><p class="note">${TRF[RO.indexOf(r)]||""}</p>${r[7]?`<p class="note">${r[7]}</p>`:""}</div></details>`}).join("")+`</div>`});
+$("#rlist").innerHTML=html||`<p class="muted"><span class="ar">لَا نَتَائِج</span> · Aucun rôle ne correspond à cette recherche.</p>`;
 }
 $("#rlvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;rl=+b.dataset.i;drawRoles()});
 $("#q").addEventListener("input",drawRoles);
