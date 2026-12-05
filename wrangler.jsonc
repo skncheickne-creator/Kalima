@@ -1,0 +1,8 @@
+{
+  // Configuration Cloudflare Workers de Kalima.
+  // Site statique : tout le contenu est dans le dossier « public ».
+  "name": "kalima",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "assets": { "directory": "./public" }
+}
