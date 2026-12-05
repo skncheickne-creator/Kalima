@@ -160,6 +160,7 @@ body.teacher .prof-only{display:block!important}
 .sent{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl;padding:18px 10px;background:var(--card);border-radius:18px}
 .wb{--c:var(--line);font-family:Amiri,serif;font-size:clamp(26px,4vw,34px);line-height:1.2;min-height:56px;padding:4px 16px 8px;border-radius:14px;border:2px solid var(--c);background:var(--bg);font-weight:700}
 .wb.set{background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--c)}
+.wb.att{border-style:dashed}
 .wb.sel{outline:3px solid var(--ink);outline-offset:3px}
 .wb.ok::after{content:" ✓";color:var(--ok);font-family:Nunito,sans-serif;font-size:20px}
 .wb.ko::after{content:" ✗";color:var(--ko);font-family:Nunito,sans-serif;font-size:20px}
@@ -194,7 +195,7 @@ body.teacher .prof-only{display:block!important}
 @media(max-width:700px){.prow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.prow .pw,.prow input{grid-column:1/-1}}
 .anas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .an{--c:var(--line);border:2px solid var(--c);border-radius:16px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
-.anw{font-size:30px;font-weight:700;text-align:center;color:var(--c);line-height:1.3}
+.an .anw{font-size:clamp(44px,9vw,60px);font-weight:700;text-align:center;color:var(--c);line-height:1.3}
 .an label,.an .tr{display:flex;flex-direction:column;gap:3px;font-size:14px;font-weight:700}
 .an .ar{font-size:17px}
 .an input{font:inherit;font-size:18px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;font-weight:600}
@@ -287,7 +288,7 @@ body.teacher .prof-only{display:block!important}
 <p class="muted">Pour chaque mot, écris son analyse complète en une phrase, dans l'ordre des 4 étapes : <b>nature, trône, rôle, couronne</b>. Par exemple : <span class="ar" style="font-size:19px">اسْمٌ مَرْفُوعٌ، فَاعِلٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ</span>. Après « Vérifier », l'appli corrige chaque élément (nature, trône, rôle, couronne) et affiche le corrigé sous ta réponse.</p>
 <div class="anas" id="ana"></div>
 <p class="msg" id="msg" aria-live="polite"></p>
-<div class="acts"><button class="btn main" id="check"><span class="ar">تَحَقَّقْ</span> · Vérifier</button><button class="btn" id="reset"><span class="ar">امْسَحْ</span> · Effacer</button><button class="btn" id="next"><span class="ar">الجُمْلَةُ التَّالِيَة</span> · Phrase suivante</button><button class="btn" id="gen"><span class="ar">جُمْلَةٌ جَدِيدَة</span> · Nouvelle phrase automatique</button></div>
+<div class="acts"><button class="btn main" id="check"><span class="ar">تَحَقَّقْ</span> · Vérifier</button><button class="btn" id="reset"><span class="ar">امْسَحْ</span> · Effacer</button><button class="btn" id="dl" hidden><span class="ar">حَمِّلِ المُلَخَّص</span> · Télécharger le résumé</button><button class="btn" id="next"><span class="ar">الجُمْلَةُ التَّالِيَة</span> · Phrase suivante</button><button class="btn" id="gen"><span class="ar">جُمْلَةٌ جَدِيدَة</span> · Nouvelle phrase automatique</button></div>
 
 </div>
 </section>
@@ -442,8 +443,8 @@ const EX=[[
 {fr:"Le père a voyagé de nuit.",w:[["سَافَرَ","O","Verbe au passé : figé.","f","non","x"],["الأَبُ","R","Celui qui fait l'action.","i","fail","d"],["لَيْلًا","N","Quand ? C'est le moment de l'action.","i","zarf","f"]]}
 ],[
 {fr:"L'homme a acheté vingt livres.",w:[["اشْتَرَى","O","Verbe au passé : figé.","f","non","x"],["الرَّجُلُ","R","Celui qui fait l'action.","i","fail","d"],["عِشْرِينَ","N","Ce qui a été acheté ; les dizaines prennent yāʾ + nūn.","i","maf","y"],["كِتَابًا","N","Vingt quoi ? Il précise le nombre.","i","tam","f"]]},
-{fr:"Les élèves sont tous venus.",w:[["جَاءَ","O","Verbe au passé : figé.","f","non","x"],["الطُّلَّابُ","R","Celui qui fait l'action.","i","fail","d"],["كُلُّهُمْ","R","Il renforce الطُّلَّابُ et le suit.","i","taw","d"]]},
-{fr:"L'élève a lu le livre, la moitié.",w:[["قَرَأَ","O","Verbe au passé : figé.","f","non","x"],["الطَّالِبُ","R","Celui qui fait l'action.","i","fail","d"],["الكِتَابَ","N","Celui qui reçoit l'action.","i","maf","f"],["نِصْفَهُ","N","Il précise une partie du livre et le suit.","i","bad","f"]]},
+{fr:"Les élèves sont tous venus.",w:[["جَاءَ","O","Verbe au passé : figé.","f","non","x"],["الطُّلَّابُ","R","Celui qui fait l'action.","i","fail","d"],["كُلُّ","R","Il renforce le mot d'avant et le suit ; il est muḍāf.","i","taw","d","",""],["ـهُمْ","J","Pronom attaché : muḍāf ilayh, figé, fī maḥalli jarr.","i","mud","x","","ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ، مُضَافٌ إِلَيْهِ"]]},
+{fr:"L'élève a lu le livre, la moitié.",w:[["قَرَأَ","O","Verbe au passé : figé.","f","non","x"],["الطَّالِبُ","R","Celui qui fait l'action.","i","fail","d"],["الكِتَابَ","N","Celui qui reçoit l'action.","i","maf","f"],["نِصْفَ","N","Il précise une partie du livre et le suit ; il est muḍāf.","i","bad","f","",""],["ـهُ","J","Pronom attaché : muḍāf ilayh, figé, fī maḥalli jarr.","i","mud","x","","ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ جَرٍّ، مُضَافٌ إِلَيْهِ"]]},
 {fr:"Ô ʿAbdallāh !",w:[["يَا","O","Ḥarf de l'appel : figé.","h","non","x","حَرْفُ نِدَاءٍ · Ḥarf d'appel"],["عَبْدَ","N","Celui qu'on appelle, suivi d'un autre nom.","i","mun","f"],["اللهِ","J","Il complète عَبْدَ.","i","mud","k"]]},
 {fr:"Les élèves ont réussi, sauf Khālid.",w:[["نَجَحَ","O","Verbe au passé : figé.","f","non","x"],["الطُّلَّابُ","R","Celui qui fait l'action.","i","fail","d"],["إِلَّا","O","Ḥarf d'exception : figé.","h","non","x","حَرْفُ اسْتِثْنَاءٍ · Ḥarf d'exception"],["خَالِدًا","N","L'exception, après إِلَّا.","i","must","f"]]},
 {fr:"Il n'y a aucun homme dans la maison.",w:[["لَا","O","Lā qui nie toute l'espèce : figé.","h","non","x","لَا النَّافِيَةُ لِلْجِنْس · Lā qui nie l'espèce"],["رَجُلَ","N","Figé sur la fatḥa, fī maḥalli naṣb.","i","isml","x"],["فِي","O","Ḥarf jarr : figé.","h","non","x","حَرْفُ جَرٍّ · Ḥarf de jarr"],["البَيْتِ","J","Il vient après فِي.","i","maj","k"]]},
@@ -464,10 +465,11 @@ function drawEx(){
 const empty=!EX[lv].length;["#check","#reset","#next","#gen"].forEach(b=>$(b).disabled=empty&&!(b==="#gen"&&lv<3));
 if(empty){$("#count").textContent="Aucune phrase pour l'instant.";$("#trad").textContent="Écris-en une dans l'espace professeur ci-dessus.";["#sent","#drops","#ana"].forEach(x=>$(x).innerHTML="");return}
 if(ix>=EX[lv].length)ix=0;
+$("#dl").hidden=!done;
 const s=EX[lv][ix];
 $("#count").textContent=`الجُمْلَة ${ix+1} / ${EX[lv].length} · Phrase ${ix+1} / ${EX[lv].length}`;
 $("#trad").textContent=(s.fr?"· "+s.fr:"")+(s.auto?"  (phrase automatique)":"");
-const chip=(w,i)=>{const k=pl[i];const cls=["wb",k?"set":"",sel===i?"sel":"",done&&w[1]?(k===w[1]?"ok":"ko"):""].join(" ");return `<button class="${cls}" style="--c:${k?T[k].c:"var(--line)"}" data-w="${i}" aria-pressed="${sel===i}">${esc(w[0])}</button>`};
+const chip=(w,i)=>{const k=pl[i];const cls=["wb",w[0].startsWith("ـ")?"att":"",k?"set":"",sel===i?"sel":"",done&&w[1]?(k===w[1]?"ok":"ko"):""].join(" ");return `<button class="${cls}" style="--c:${k?T[k].c:"var(--line)"}" data-w="${i}" aria-pressed="${sel===i}">${esc(w[0])}</button>`};
 $("#sent").innerHTML=s.w.map(chip).join("");
 $("#drops").innerHTML=ORDER.map(k=>`<div class="drop" style="--c:${T[k].c}"><button class="thb" data-t="${k}"><svg aria-hidden="true"><use href="#th"/></svg><span class="ar">${T[k].ar}</span><span>${T[k].fr}</span></button><div class="in">${s.w.map((w,i)=>pl[i]===k?chip(w,i):"").join("")}</div></div>`).join("");
 $("#ana").innerHTML=s.w.map((w,i)=>{const k=pl[i];const m=done?model(s,i):"";
@@ -490,7 +492,8 @@ if(w[1]==="R")return "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِت�
 return `فِعْلٌ مُضَارِعٌ ${CASE[w[1]][0]} بِـ«${p[0]}»${p[0]==="لَا"?" النَّاهِيَةِ":""}، وَعَلَامَةُ ${CASE[w[1]][1]} ${MKF[w[5]]||""}`}
 if(w[4]==="maj")return `اسْمٌ مَجْرُورٌ بِـ«${p[0]}»، وَعَلَامَةُ جَرِّهِ ${MKF[w[5]]}`;
 if(!CASE[w[1]]||!RN[w[4]]||!MKF[w[5]])return "";
-return `اسْمٌ ${CASE[w[1]][0]}، ${RN[w[4]]}، وَعَلَامَةُ ${CASE[w[1]][1]} ${MKF[w[5]]}`}
+const nx=s.w[i+1],md=nx&&nx[4]==="mud"?"، وَهُوَ مُضَافٌ":"";
+return `اسْمٌ ${CASE[w[1]][0]}، ${RN[w[4]]}، وَعَلَامَةُ ${CASE[w[1]][1]} ${MKF[w[5]]}${md}`}
 $("#ana").addEventListener("input",e=>{const t=e.target;if(t.dataset.a!==undefined)an[+t.dataset.a]=t.value});
 function pick(i){if(done)return;sel=sel===i&&pl[i]?null:i;$("#msg").textContent="";drawEx()}
 function seatOn(k){if(done)return;if(sel===null){$("#msg").textContent="Choisis d'abord un mot de la phrase.";return}pl[sel]=k;const s=EX[lv][ix];const nx=s.w.findIndex((w,i)=>!pl[i]);sel=nx<0?null:nx;$("#msg").textContent="";drawEx()}
@@ -503,6 +506,21 @@ if(!tot){$("#msg").textContent="Phrase libre : corrigez ensemble en direct."}
 else if(good===tot){if(lv<3){const a=store["done"+lv]||[],k=keyOf(s);if(!a.includes(k))a.push(k);store["done"+lv]=a.slice(-500);save()}$("#msg").textContent="مُمْتَاز ! Trônes et analyse : tout est juste."}
 else{$("#msg").textContent=`${good} réponse${good>1?"s":""} juste${good>1?"s":""} sur ${tot} (trônes et analyse). Regarde les ✗ et le corrigé, puis recommence.`}
 drawLv();drawEx()});
+function summary(){const s=EX[lv][ix];const d=new Date();const date=d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});let tot=0,good=0;
+const rows=s.w.map((w,i)=>{const k=pl[i],g=grade(s,i)||[];const tOK=w[1]?k===w[1]:null;if(w[1]){tot++;if(tOK)good++}g.forEach(([x,ok])=>{tot++;if(ok)good++});
+const ck=g.map(([x,ok])=>`<span class="${ok?"ok":"ko"}">${GL[x]} ${ok?"✓":"✗"}</span>`).join(" ");
+return `<tr><td class="w">${esc(w[0])}</td><td>${k?T[k].ar+"<br><small>"+T[k].fr+"</small>":"—"}${tOK===null?"":tOK?' <b class="ok">✓</b>':` <b class="ko">✗</b><br><small>Bon trône : ${T[w[1]].ar} · ${T[w[1]].fr}</small>`}</td><td class="a">${esc(an[i]||"—")}${ck?`<div class="ck">${ck}</div>`:""}</td><td class="a">${esc(model(s,i)||"—")}</td></tr>`}).join("");
+return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kalima – Mon analyse</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;700;800&display=swap"><style>
+body{margin:0;font:15px/1.5 Nunito,sans-serif;color:#0e1a3a;background:#fff}header{background:#0e1a3a;color:#fff;padding:16px 20px;border-bottom:4px solid #c9a45c}header b{font-size:22px}header span{font-family:Amiri,serif;color:#c9a45c;font-size:24px;margin-left:10px}
+main{padding:16px 20px;max-width:900px;margin:auto}.s{font-family:Amiri,serif;font-size:34px;direction:rtl;text-align:center;margin:10px 0 0}.fr{text-align:center;color:#4f5a73;margin:0 0 12px}.sc{text-align:center;font-weight:800;font-size:18px;margin:0 0 14px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{border:1px solid #e3ddcf;padding:8px;vertical-align:top;text-align:left}th{background:#f7f4ec;font-size:13px}td.w{font-family:Amiri,serif;font-size:30px;text-align:center;font-weight:700}td.a{font-family:Amiri,serif;font-size:18px;direction:rtl;text-align:right}
+.ok{color:#1e6b52}.ko{color:#b42318}.ck{font-family:Nunito,sans-serif;font-size:12px;direction:ltr;text-align:left;margin-top:4px}small{color:#4f5a73}button{font:inherit;font-weight:800;padding:10px 18px;border-radius:999px;border:2px solid #c9a45c;background:#c9a45c;color:#0e1a3a;cursor:pointer}footer{color:#4f5a73;font-size:12px;padding:12px 20px;text-align:center}@media print{button{display:none}}
+</style></head><body><header><b>Kalima</b><span>كَلِمَة</span><div style="font-size:13px;opacity:.8">Mon analyse grammaticale · ${date}${lv<3?" · "+LV[lv].split(" · ")[1]:""}</div></header><main>
+<p class="s">${esc(s.w.map(w=>w[0]).join(" ").replace(/ ـ/g,""))}</p><p class="fr">${esc(s.fr||"")}</p>${tot?`<p class="sc">Score : ${good} / ${tot}</p>`:""}
+<div class="tbl"><table><thead><tr><th>Mot</th><th>Mon trône</th><th>Mon analyse</th><th>Corrigé</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p style="text-align:center;margin-top:16px"><button onclick="print()">Imprimer ou enregistrer en PDF</button></p></main><footer>Kalima — la grammaire arabe simplifiée</footer></body></html>`}
+$("#dl").addEventListener("click",()=>{const html=summary();const d=new Date();const name=`kalima-analyse-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.html`;
+try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download=name;document.body.appendChild(a);a.click();a.remove();$("#msg").textContent="Résumé téléchargé : ouvre-le pour le garder, l'imprimer ou l'enregistrer en PDF."}catch(e){$("#msg").textContent="Le téléchargement n'a pas marché ici : utilise l'adresse de l'appli."}});
 $("#reset").addEventListener("click",()=>{pl={};an={};sel=0;done=false;$("#msg").textContent="";drawEx()});
 function fresh(){pl={};an={};sel=0;done=false;$("#msg").textContent="";drawLv();drawEx()}
 $("#next").addEventListener("click",()=>{if(!EX[lv].length)return;if(lv<3&&ix+1>=EX[lv].length)EX[lv].push(genS(lv));ix=lv<3?ix+1:(ix+1)%EX[lv].length;fresh()});
@@ -590,7 +608,7 @@ const GEN_T=[[
 ()=>{const v=pk([["سَافَرَ","a voyagé"],["رَجَعَ","est rentré"],["خَرَجَ","est sorti"]]),f=pk(P),z=pk([["لَيْلًا","de nuit"],["صَبَاحًا","le matin"],["مَسَاءً","le soir"]]);return {fr:`${cap(f[1])} ${v[1]} ${z[1]}.`,w:[VP(v[0]),N_(NOM(f[0]),"R","fail","d"),N_(z[0],"N","zarf","f")]}}
 ],[
 ()=>{const v=pk([["اشْتَرَى","a acheté","فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الفَتْحِ المُقَدَّرِ عَلَى الأَلِفِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ"],["قَرَأَ","a lu",""]]),f=pk(P),n=pk([["عِشْرِينَ","vingt"],["ثَلَاثِينَ","trente"],["أَرْبَعِينَ","quarante"]]),o=v[0]==="قَرَأَ"?["كِتَاب","livres"]:pk([["كِتَاب","livres"],["قَلَم","stylos"],["دِرْهَم","dirhams"]]);return {fr:`${cap(f[1])} ${v[1]} ${n[1]} ${o[1]}.`,w:[VP(v[0],v[2]),N_(NOM(f[0]),"R","fail","d"),N_(n[0],"N","maf","y"),N_(TA(o[0]),"N","tam","f")]}},
-()=>{const p=pk(PL),v=pk([["جَاءَ","sont tous venus"],["نَجَحَ","ont tous réussi"],["حَضَرَ","étaient tous présents"]]);return {fr:`${cap(p[1])} ${v[1]}.`,w:[VP(v[0]),N_(NOM(p[0]),"R","fail","d"),N_("كُلُّهُمْ","R","taw","d")]}},
+()=>{const p=pk(PL),v=pk([["جَاءَ","sont tous venus"],["نَجَحَ","ont tous réussi"],["حَضَرَ","étaient tous présents"]]);return {fr:`${cap(p[1])} ${v[1]}.`,w:[VP(v[0]),N_(NOM(p[0]),"R","fail","d"),N_("كُلُّ","R","taw","d"),["ـهُمْ","J","Pronom attaché : muḍāf ilayh, figé, fī maḥalli jarr.","i","mud","x","","ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ، مُضَافٌ إِلَيْهِ"]]}},
 ()=>{const f=pk(P),x=pk([["فَرِحَ","فَرَح","شَدِيد","s'est beaucoup réjoui"],["نَامَ","نَوْم","عَمِيق","a dormi profondément"],["ضَحِكَ","ضَحِك","كَثِير","a beaucoup ri"],["جَلَسَ","جُلُوس","طَوِيل","s'est assis longuement"]]);return {fr:`${cap(f[1])} ${x[3]}.`,w:[VP(x[0]),N_(NOM(f[0]),"R","fail","d"),N_(TA(x[1]),"N","mutl","f"),N_(TA(x[2]),"N","nat","f")]}},
 ()=>{const f=pk(P),v=pk([["وَقَفَ","s'est levé"],["سَكَتَ","s'est tu"]]),a=pk([["احْتِرَام","par respect"],["أَدَب","par politesse"]]);return {fr:`${cap(f[1])} ${v[1]} ${a[1]}.`,w:[VP(v[0]),N_(NOM(f[0]),"R","fail","d"),N_(TA(a[0]),"N","ajl","f")]}},
 ()=>{const x=pk([["عَبْدَ","اللهِ","Ô ʿAbdallāh !"],["طَالِبَ","العِلْمِ","Ô chercheur de science !"],["صَاحِبَ","البَيْتِ","Ô maître de maison !"]]);return {fr:x[2],w:[H("يَا","حَرْفُ نِدَاءٍ","Ḥarf de l'appel : figé."),N_(x[0],"N","mun","f"),N_(x[1],"J","mud","k")]}},
@@ -607,10 +625,10 @@ const RR={fail:/(^|[^ب])فاعل/,maf:/مفعول به/,mub:/مبتدا/,kha:/�
 const MR={d:/ضم/,f:/فتح/,k:/كسر/,s:/سكون/,y:/ياء/};
 const HR=[[/شرط/,/شرط/],[/جزم|ناهيه/,/جزم|ناهيه/],[/نافيه/,/نافيه/],[/جر/,/جر/],[/نصب/,/نصب/],[/عطف/,/عطف/],[/نداء/,/نداء/],[/استثناء/,/استثناء/]];
 function grade(s,i){const w=s.w[i];if(!w[3])return null;const t=nz(an[i]||""),m=nz(model(s,i));const out=[];
-let nat;if(w[3]==="i")nat=/اسم/.test(t);else if(w[3]==="f")nat=(w[1]==="O"?/ماض/:/مضارع/).test(t)&&/فعل/.test(t);else{const k=nz(w[6]||"");const h=HR.find(x=>x[0].test(k));nat=(h?h[1].test(t):true)&&(/حرف/.test(t)||/ناهيه|نافيه/.test(t))}
+let nat;if(w[3]==="i")nat=/اسم|ضمير/.test(t);else if(w[3]==="f")nat=(w[1]==="O"?/ماض/:/مضارع/).test(t)&&/فعل/.test(t);else{const k=nz(w[6]||"");const h=HR.find(x=>x[0].test(k));nat=(h?h[1].test(t):true)&&(/حرف/.test(t)||/ناهيه|نافيه/.test(t))}
 out.push(["n",nat]);
 const fixed=w[1]==="O"||w[5]==="x";
-const tr=fixed?(/مبني/.test(t)&&(w[1]==="O"||(/محل/.test(t)&&(w[1]==="R"?/رفع/:/نصب/).test(t)))):({R:/مرفوع/,N:/منصوب/,J:/مجرور/,Z:/مجزوم/})[w[1]].test(t);
+const tr=fixed?(/مبني/.test(t)&&(w[1]==="O"||(/محل/.test(t)&&({R:/رفع/,N:/نصب/,J:/جر/})[w[1]].test(t)))):({R:/مرفوع/,N:/منصوب/,J:/مجرور/,Z:/مجزوم/})[w[1]].test(t);
 out.push(["t",tr]);
 if(w[3]==="i"||(w[3]==="f"&&RR[w[4]])){let r;if(w[4]==="maj")r=/حرف (ال)?جر|بحرف/.test(t)||t.includes(nz(s.w[i-1]?s.w[i-1][0]:"@@"));else r=RR[w[4]]?RR[w[4]].test(t):true;if(w[4]==="fail"&&/نائب/.test(t))r=false;out.push(["r",r])}
 const b=(m.match(/مبني علي (ال)?(\S+)/)||[])[2];const mk=b?new RegExp(b.slice(0,3)):MR[w[5]];out.push(["m",mk?mk.test(t):true]);
