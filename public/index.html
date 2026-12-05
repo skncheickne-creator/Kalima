@@ -108,8 +108,8 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 <p class="lead"><span class="ar">أَرْبَعَةُ أَسْئِلَة</span> · Pour savoir sur quel trône va un mot, on se pose <b>4 questions</b>, toujours dans cet ordre :</p>
 <div class="steps">
 <div class="step"><span class="n">1</span><h3>Sa nature</h3><span class="ar">نَوْعُ الكَلِمَة</span><p>Est-ce un nom (ism), un verbe (fiʿl) ou un petit mot (ḥarf) ?</p></div>
-<div class="step"><span class="n">2</span><h3>Son rôle</h3><span class="ar">المَوْقِعُ الإِعْرَابِيّ</span><p>Quel travail fait-il ? Celui qui agit, celui qui reçoit l'action…</p></div>
-<div class="step"><span class="n">3</span><h3>Son trône</h3><span class="ar">الحُكْمُ الإِعْرَابِيّ</span><p>Son rôle l'envoie sur un trône : Rafʿ, Naṣb, Jarr, Jazm ou neutre.</p></div>
+<div class="step"><span class="n">2</span><h3>Son trône</h3><span class="ar">الوَظِيفَة</span><p>Sur quel trône est-il assis : Rafʿ, Naṣb, Jarr, Jazm ou neutre ?</p></div>
+<div class="step"><span class="n">3</span><h3>Son rôle</h3><span class="ar">الدَّوْر</span><p>Quel travail fait-il ? C'est lui qui explique pourquoi le mot est sur ce trône.</p></div>
 <div class="step"><span class="n">4</span><h3>Sa couronne</h3><span class="ar">العَلَامَة</span><p>La fin du mot qui prouve son trône : ḍamma, fatḥa, kasra, sukūn…</p></div>
 </div>
 </div>
@@ -218,7 +218,7 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 <p class="muted"><span class="ar">اضْغَطْ عَلَى كَلِمَةٍ ثُمَّ عَلَى عَرْشِهَا</span> · Touche un mot, puis touche le trône où il doit s'asseoir.</p>
 <div class="grid5" id="drops"></div>
 <h3 class="bi" style="margin-top:8px"><span class="ar">التَّحْلِيلُ النَّحْوِيّ</span>L'analyse grammaticale de chaque mot</h3>
-<p class="muted">Écris toi-même, en arabe ou en français, la nature, le rôle, le trône et la couronne de chaque mot. Après « Vérifier », le corrigé s'affiche sous chaque case pour comparer. Le tanwīn compte comme sa voyelle : ـٌ = ḍamma, ـً = fatḥa, ـٍ = kasra.</p>
+<p class="muted">Écris toi-même, en arabe ou en français, la nature, le trône, le rôle et la couronne de chaque mot. Après « Vérifier », le corrigé s'affiche sous chaque case pour comparer. Le tanwīn compte comme sa voyelle : ـٌ = ḍamma, ـً = fatḥa, ـٍ = kasra.</p>
 <div class="anas" id="ana"></div>
 <p class="msg" id="msg" aria-live="polite"></p>
 <div class="acts"><button class="btn main" id="check"><span class="ar">تَحَقَّقْ</span> · Vérifier</button><button class="btn" id="reset"><span class="ar">امْسَحْ</span> · Effacer</button><button class="btn" id="next"><span class="ar">الجُمْلَةُ التَّالِيَة</span> · Phrase suivante</button></div>
@@ -289,7 +289,7 @@ const s=LESSON[li];
 $("#lessonSeats").innerHTML=s.w.map((w,i)=>`<button class="seat" style="--c:${T[w[1]].c}" aria-pressed="${i===lw}" data-i="${i}"><span class="w ar">${w[0]}</span><svg aria-hidden="true"><use href="#th"/></svg><span class="lab"><span class="ar">${T[w[1]].ar}</span> · ${T[w[1]].fr}</span></button>`).join("");
 const w=s.w[lw];
 $("#lessonFr").textContent=s.fr;
-$("#lessonWhy").innerHTML=`<div><b>1. <span class="ar">نَوْعُ الكَلِمَة</span> · Nature</b>${w[2]}</div><div><b>2. <span class="ar">الدَّوْر</span> · Rôle</b>${w[3]}</div><div style="border-color:${T[w[1]].c}"><b>3. <span class="ar">العَرْش</span> · Trône</b><span style="color:${T[w[1]].c};font-weight:800">${T[w[1]].ar} · ${T[w[1]].fr}</span></div><div><b>4. <span class="ar">العَلَامَة</span> · Couronne</b>${w[4]}</div>`;
+$("#lessonWhy").innerHTML=`<div><b>1. <span class="ar">نَوْعُ الكَلِمَة</span> · Nature</b>${w[2]}</div><div style="border-color:${T[w[1]].c}"><b>2. <span class="ar">الوَظِيفَة</span> · Trône</b><span style="color:${T[w[1]].c};font-weight:800">${T[w[1]].ar} · ${T[w[1]].fr}</span></div><div><b>3. <span class="ar">الدَّوْر</span> · Rôle</b>${w[3]}</div><div><b>4. <span class="ar">العَلَامَة</span> · Couronne</b>${w[4]}</div>`;
 }
 $("#lessonPick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;li=+b.dataset.i;lw=Math.min(1,LESSON[li].w.length-1);drawLesson()});
 $("#lessonSeats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lw=+b.dataset.i;drawLesson()});
@@ -314,7 +314,7 @@ const optsN=v=>opt(v,Object.keys(NAT).map(k=>[k,NAT[k][0]+" · "+NAT[k][1]]));
 const optsM=v=>opt(v,Object.keys(MK).map(k=>[k,MK[k][0]+" · "+MK[k][1]]));
 const optsT=v=>opt(v,ORDER.map(k=>[k,T[k].ar+" · "+T[k].fr]));
 const optsR=v=>`<option value="">Choisir…</option>`+ROLES.map(g=>`<optgroup label="${g[0]}">${g[1].map(r=>`<option value="${r[0]}"${v===r[0]?" selected":""}>${r[1]} · ${r[2]}</option>`).join("")}</optgroup>`).join("");
-const LBL={n:"1. <span class='ar'>نَوْعُ الكَلِمَة</span> · Nature",r:"2. <span class='ar'>الدَّوْر</span> · Rôle",t:"3. <span class='ar'>العَرْش (الحُكْم)</span> · Trône",m:"4. <span class='ar'>العَلَامَة</span> · Couronne"};
+const LBL={n:"1. <span class='ar'>نَوْعُ الكَلِمَة</span> · Nature",t:"2. <span class='ar'>الوَظِيفَة</span> · Trône",r:"3. <span class='ar'>الدَّوْر</span> · Rôle",m:"4. <span class='ar'>العَلَامَة</span> · Couronne"};
 const EX=[[
 {fr:"Le garçon est allé à l'école.",w:[["ذَهَبَ","O","Verbe au passé : figé, sans rôle.","f","non","x"],["الوَلَدُ","R","Celui qui fait l'action.","i","fail","d"],["إِلَى","O","Ḥarf jarr : il ne change jamais.","h","non","x"],["المَدْرَسَةِ","J","Il vient après إِلَى.","i","maj","k"]]},
 {fr:"L'élève a lu le livre.",w:[["قَرَأَ","O","Verbe au passé : figé, sans rôle.","f","non","x"],["الطَّالِبُ","R","Celui qui fait l'action.","i","fail","d"],["الكِتَابَ","N","Celui qui reçoit l'action.","i","maf","f"]]},
@@ -369,7 +369,7 @@ const cor=(w,f)=>{if(f==="n")return NAT[w[3]]?NAT[w[3]][0]+" · "+NAT[w[3]][1]:"
 const fld=(w,i,f,ph)=>{const a=an[i]||{};const c=done?cor(w,f):"";return `<label><span>${LBL[f]}</span><input type="text" dir="auto" data-a="${i}" data-f="${f}" value="${esc(a[f])}" placeholder="${ph}" autocomplete="off"${done?" readonly":""}>${c?`<span class="rs cor">Corrigé : ${c}</span>`:""}</label>`};
 $("#ana").innerHTML=s.w.map((w,i)=>{const k=pl[i];
 return `<div class="an" style="--c:${k?T[k].c:"var(--line)"}"><div class="anw ar">${esc(w[0])}</div>
-${fld(w,i,"n","ex. : اسْم")}${fld(w,i,"r","ex. : فَاعِل")}${fld(w,i,"t","ex. : مَرْفُوع")}${fld(w,i,"m","ex. : الضَّمَّة")}
+${fld(w,i,"n","ex. : اسْم")}${fld(w,i,"t","ex. : مَرْفُوع")}${fld(w,i,"r","ex. : فَاعِل")}${fld(w,i,"m","ex. : الضَّمَّة")}
 <p class="tr"><span>Placé sur : <b>${k?T[k].ar+" · "+T[k].fr:"pas encore placé"}</b></span>${done&&w[1]?(k===w[1]?`<span class="rs ok">✓ Bon trône</span>`:`<span class="rs ko">✗ Le bon trône : ${T[w[1]].ar} · ${T[w[1]].fr}</span>`):""}</p>
 ${done&&w[2]?`<p class="muted">${esc(w[2])}</p>`:""}</div>`}).join("");
 }
