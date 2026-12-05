@@ -37,16 +37,25 @@ const METHODE = `Tu es un professeur de grammaire arabe (naḥw) très rigoureux
 Sois exact : en cas de doute grammatical réel, choisis l'analyse la plus courante chez les grammairiens et signale-le dans l'explication.`;
 
 async function claude(env, body) {
+  // Certains modèles refusent tool_choice "tool" : on laisse le modèle choisir ("auto")
+  // en lui demandant d'appeler l'outil, et on lit aussi un JSON écrit en texte si besoin.
+  const name = body.tool_choice && body.tool_choice.name;
+  const req = { ...body, tool_choice: { type: "auto" } };
+  if (name) req.system = (body.system || "") + `\n\nIMPORTANT : réponds uniquement en appelant l'outil « ${name} », sans aucun texte autour.`;
   const res = await fetch(env.ANTHROPIC_URL || "https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: env.CLAUDE_MODEL || "claude-sonnet-5-5", max_tokens: 4000, ...body }),
+    body: JSON.stringify({ model: env.CLAUDE_MODEL || "claude-sonnet-5-5", max_tokens: 8000, ...req }),
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error((data.error && data.error.message) || "Erreur Claude " + res.status);
-  const tool = (data.content || []).find((c) => c.type === "tool_use");
-  if (!tool) throw new Error("Réponse inattendue de Claude");
-  return tool.input;
+  const content = data.content || [];
+  const tool = content.find((c) => c.type === "tool_use" && (!name || c.name === name)) || content.find((c) => c.type === "tool_use");
+  if (tool) return tool.input;
+  const text = content.filter((c) => c.type === "text").map((c) => c.text).join("\n");
+  const m = text.match(/\{[\s\S]*\}/);
+  if (m) { try { return JSON.parse(m[0]); } catch (e) {} }
+  throw new Error("Claude n'a pas renvoyé le corrigé sous la forme attendue. Réessaie.");
 }
 
 const CORRIGE_TOOL = {
