@@ -200,6 +200,10 @@ html.isprof .prof-link{display:inline-flex!important}
 .an input{font:inherit;font-size:18px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;font-weight:600}
 .an input[dir=auto]:not(:placeholder-shown){font-family:Amiri,Nunito,serif;font-size:20px}
 .rs.cor{color:var(--goldt);font-weight:700}
+.chk{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.ck{font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;border:1.5px solid currentColor}
+.ck.ok{color:var(--ok)}.ck.ko{color:var(--ko)}
+.pad #cv{pointer-events:none}
 .an textarea{font-family:Amiri,serif;font-size:21px;line-height:1.6;min-height:96px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:6px 10px}
 .an .model{margin:0;display:flex;flex-direction:column;gap:2px;background:color-mix(in srgb,var(--gold) 12%,var(--bg));border-radius:10px;padding:8px 10px}
 .an .model .ar{font-size:20px;line-height:1.6}
@@ -249,11 +253,11 @@ html.isprof .prof-link{display:inline-flex!important}
 <button class="sm" id="bfull"><span class="ar">مِلْءُ الشَّاشَة</span> · Plein écran</button>
 <button class="sm" id="bsave"><span class="ar">احْفَظْ</span> · Enregistrer l'image</button>
 </div>
-<div class="pad" id="pad"><canvas id="cv" aria-label="Tableau pour écrire au stylet"></canvas></div>
+<div class="pad" id="pad"><canvas id="cv" aria-hidden="true"></canvas><canvas id="cv2" aria-label="Tableau pour écrire au stylet"></canvas></div>
 <p class="muted" style="font-size:14px">Écris directement avec le stylet de ta tablette Wacom (ou la souris, ou le doigt). La pression du stylet change l'épaisseur du trait.</p>
 </div></details>
 <h3 class="bi" style="margin-top:8px"><span class="ar">التَّحْلِيلُ النَّحْوِيّ</span>L'analyse grammaticale de chaque mot</h3>
-<p class="muted">Pour chaque mot, écris son analyse complète en une phrase, dans l'ordre des 4 étapes : <b>nature, trône, rôle, couronne</b>. Par exemple : <span class="ar" style="font-size:19px">اسْمٌ مَرْفُوعٌ، فَاعِلٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ</span>. Après « Vérifier », le corrigé s'affiche sous ta réponse.</p>
+<p class="muted">Pour chaque mot, écris son analyse complète en une phrase, dans l'ordre des 4 étapes : <b>nature, trône, rôle, couronne</b>. Par exemple : <span class="ar" style="font-size:19px">اسْمٌ مَرْفُوعٌ، فَاعِلٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ</span>. Après « Vérifier », l'appli corrige chaque élément (nature, trône, rôle, couronne) et affiche le corrigé sous ta réponse.</p>
 <div class="anas" id="ana"></div>
 <p class="msg" id="msg" aria-live="polite"></p>
 <div class="acts"><button class="btn main" id="check"><span class="ar">تَحَقَّقْ</span> · Vérifier</button><button class="btn" id="reset"><span class="ar">امْسَحْ</span> · Effacer</button><button class="btn" id="next"><span class="ar">الجُمْلَةُ التَّالِيَة</span> · Phrase suivante</button></div>
@@ -413,6 +417,7 @@ $("#ana").innerHTML=s.w.map((w,i)=>{const k=pl[i];const m=done?model(s,i):"";
 return `<div class="an" style="--c:${k?T[k].c:"var(--line)"}"><div class="anw ar">${esc(w[0])}</div>
 <label><span><span class="ar">الإِعْرَاب</span> · Analyse grammaticale</span><textarea dir="rtl" data-a="${i}" placeholder="اسْمٌ مَرْفُوعٌ، فَاعِلٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ…"${done?" readonly":""}>${esc(an[i]||"")}</textarea></label>
 <p class="tr"><span>Placé sur : <b>${k?T[k].ar+" · "+T[k].fr:"pas encore placé"}</b></span>${done&&w[1]?(k===w[1]?`<span class="rs ok">✓ Bon trône</span>`:`<span class="rs ko">✗ Le bon trône : ${T[w[1]].ar} · ${T[w[1]].fr}</span>`):""}</p>
+${(()=>{const g=done?grade(s,i):null;return g?`<p class="chk">${g.map(([k,ok])=>`<span class="ck ${ok?"ok":"ko"}">${GL[k]} ${ok?"✓":"✗"}</span>`).join("")}</p>`:""})()}
 ${m?`<p class="model"><span class="rs cor">Corrigé</span><span class="ar">${esc(m)}</span></p>`:""}</div>`}).join("");
 }
 /* Corrigé : nature, trône, rôle, couronne en une phrase */
@@ -436,10 +441,10 @@ document.addEventListener("click",e=>{const w=e.target.closest("[data-w]");if(w&
 $("#lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lv=+b.dataset.i;store.lv=lv;save();ix=0;fresh()});
 $("#check").addEventListener("click",()=>{const s=EX[lv][ix];
 if(s.w.some((w,i)=>!pl[i])){$("#msg").textContent="Assieds tous les mots sur un trône avant de vérifier.";return}
-done=true;sel=null;const tot=s.w.filter(w=>w[1]).length;const good=s.w.filter((w,i)=>w[1]&&pl[i]===w[1]).length;
+done=true;sel=null;let tot=s.w.filter(w=>w[1]).length;let good=s.w.filter((w,i)=>w[1]&&pl[i]===w[1]).length;s.w.forEach((w,i)=>{const g=grade(s,i);if(g)g.forEach(([k,ok])=>{tot++;if(ok)good++})});
 if(!tot){$("#msg").textContent="Phrase libre : corrigez ensemble en direct."}
-else if(good===tot){if(lv<3){const a=store["ok"+lv]||[];if(!a.includes(ix))a.push(ix);store["ok"+lv]=a;save()}$("#msg").textContent="مُمْتَاز ! Tous les mots sont sur le bon trône. Compare maintenant ton analyse avec le corrigé."}
-else{$("#msg").textContent=`${good} mot${good>1?"s":""} sur ${tot} sur le bon trône. Compare ton analyse avec le corrigé.`}
+else if(good===tot){if(lv<3){const a=store["ok"+lv]||[];if(!a.includes(ix))a.push(ix);store["ok"+lv]=a;save()}$("#msg").textContent="مُمْتَاز ! Trônes et analyse : tout est juste."}
+else{$("#msg").textContent=`${good} réponse${good>1?"s":""} juste${good>1?"s":""} sur ${tot} (trônes et analyse). Regarde les ✗ et le corrigé, puis recommence.`}
 drawLv();drawEx()});
 $("#reset").addEventListener("click",()=>{pl={};an={};sel=0;done=false;$("#msg").textContent="";drawEx()});
 function fresh(){pl={};an={};sel=0;done=false;$("#msg").textContent="";drawLv();drawEx()}
@@ -506,15 +511,41 @@ function route(){const h=location.hash.slice(1);const want=h==="professeur";cons
 $("#gateForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("#gateMsg");m.textContent="Vérification…";try{const r=await fetch("/api/prof",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:$("#gateCode").value})});const d=await r.json().catch(()=>({}));if(d.ok){store.profOk=true;store.prof=true;save();$("#gateCode").value="";m.textContent="";route()}else if(d.error==="no-code"){m.textContent="Aucun code n'est encore réglé dans Cloudflare (TEACHER_CODE)."}else{m.textContent="Code incorrect."}}catch(err){m.textContent="Impossible de vérifier le code ici : ouvre ton adresse Cloudflare."}});
 $("#logout").addEventListener("click",()=>{store.profOk=false;store.prof=false;save();location.hash="idee";route()});
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
-/* ---- Tableau au stylet ---- */
-const cv=$("#cv"),cx=cv.getContext("2d");let strokes=[],cur=null,col="#0e1a3a",erase=false;
-function fit(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);redraw()}
-function seg(st,a,b){cx.globalCompositeOperation=st.e?"destination-out":"source-over";cx.strokeStyle=st.c;cx.lineCap="round";cx.lineJoin="round";cx.lineWidth=st.e?st.w*4:st.w*(0.35+b.p*1.3);cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
-function redraw(){cx.clearRect(0,0,cv.width,cv.height);strokes.forEach(st=>{for(let i=1;i<st.pts.length;i++)seg(st,st.pts[i-1],st.pts[i]);if(st.pts.length===1)seg(st,st.pts[0],{...st.pts[0],x:st.pts[0].x+.1})});cx.globalCompositeOperation="source-over"}
-const pt=e=>{const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,p:e.pointerType==="pen"?(e.pressure||.5):.55}};
-cv.addEventListener("pointerdown",e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);cur={c:col,w:+$("#bsize").value,e:erase||e.button===5,pts:[pt(e)]};strokes.push(cur);seg(cur,cur.pts[0],{...cur.pts[0],x:cur.pts[0].x+.1})});
-cv.addEventListener("pointermove",e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs){const q=pt(ev),a=cur.pts[cur.pts.length-1];cur.pts.push(q);seg(cur,a,q)}cx.globalCompositeOperation="source-over"});
-const end=()=>{cur=null};cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
+/* ---- Correction automatique de l'analyse tapée ---- */
+const nz=t=>(t||"").normalize("NFC").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[«»،,.؛:()\-]/g," ").replace(/\s+/g," ").trim();
+const RR={fail:/(^|[^ب])فاعل/,maf:/مفعول به/,mub:/مبتدا/,kha:/خبر/,mud:/مضاف اليه/,nat:/نعت|صفه/,nf:/نائب/,ik:/اسم كان/,kk:/خبر كان/,ii:/اسم ان/,ki:/خبر ان/,atf:/معطوف/,hal:/حال/,zarf:/ظرف|مفعول فيه/,tam:/تمييز/,bad:/بدل/,taw:/توكيد/,mutl:/مفعول مطلق/,ajl:/مفعول لاجله|مفعول له/,mun:/منادي/,must:/مستثني/,isml:/اسم لا/};
+const MR={d:/ضم/,f:/فتح/,k:/كسر/,s:/سكون/,y:/ياء/};
+const HR=[[/جزم|ناهيه/,/جزم|ناهيه/],[/نافيه/,/نافيه/],[/جر/,/جر/],[/نصب/,/نصب/],[/عطف/,/عطف/],[/نداء/,/نداء/],[/استثناء/,/استثناء/]];
+function grade(s,i){const w=s.w[i];if(!w[3]||w[7])return null;const t=nz(an[i]||""),m=nz(model(s,i));const out=[];
+let nat;if(w[3]==="i")nat=/اسم/.test(t);else if(w[3]==="f")nat=(w[1]==="O"?/ماض/:/مضارع/).test(t)&&/فعل/.test(t);else{const k=nz(w[6]||"");const h=HR.find(x=>x[0].test(k));nat=(h?h[1].test(t):true)&&(/حرف/.test(t)||/ناهيه|نافيه/.test(t))}
+out.push(["n",nat]);
+const fixed=w[1]==="O"||w[5]==="x";
+const tr=fixed?(/مبني/.test(t)&&(w[1]==="O"||(/محل/.test(t)&&(w[1]==="R"?/رفع/:/نصب/).test(t)))):({R:/مرفوع/,N:/منصوب/,J:/مجرور/,Z:/مجزوم/})[w[1]].test(t);
+out.push(["t",tr]);
+if(w[3]==="i"){let r;if(w[4]==="maj")r=/حرف (ال)?جر|بحرف/.test(t)||t.includes(nz(s.w[i-1]?s.w[i-1][0]:"@@"));else r=RR[w[4]]?RR[w[4]].test(t):true;if(w[4]==="fail"&&/نائب/.test(t))r=false;out.push(["r",r])}
+const b=(m.match(/مبني علي (ال)?(\S+)/)||[])[2];const mk=b?new RegExp(b.slice(0,3)):MR[w[5]];out.push(["m",mk?mk.test(t):true]);
+return out}
+const GL={n:"نَوْع · Nature",t:"عَرْش · Trône",r:"وَظِيفَة · Rôle",m:"عَلَامَة · Couronne"};
+/* ---- Tableau au stylet : encre lissée, épaisseur selon la pression ---- */
+const cv=$("#cv"),cx=cv.getContext("2d"),lv2=$("#cv2"),lx=lv2.getContext("2d");let strokes=[],cur=null,col="#0e1a3a",erase=false;
+function fit(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;[cv,lv2].forEach(c=>{c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)});[cx,lx].forEach(c=>c.setTransform(d,0,0,d,0,0));redraw()}
+const wid=(st,p)=>st.e?st.w*4:st.w*(0.3+p*1.4);
+function paint(c,st){const P=st.pts,n=P.length;if(!n)return;c.globalCompositeOperation=st.e?"destination-out":"source-over";c.fillStyle=st.c;
+const dot=(q)=>{c.beginPath();c.arc(q.x,q.y,wid(st,q.p)/2,0,Math.PI*2);c.fill()};
+if(n<3){P.forEach(dot);c.globalCompositeOperation="source-over";return}
+const L=[],R=[];for(let i=0;i<n;i++){const a=P[Math.max(i-1,0)],b=P[Math.min(i+1,n-1)];let dx=b.x-a.x,dy=b.y-a.y;const l=Math.hypot(dx,dy)||1;const r=wid(st,P[i].p)/2;const nx=-dy/l*r,ny=dx/l*r;L.push([P[i].x+nx,P[i].y+ny]);R.push([P[i].x-nx,P[i].y-ny])}
+const mid=(u,v)=>[(u[0]+v[0])/2,(u[1]+v[1])/2];
+c.beginPath();c.moveTo(L[0][0],L[0][1]);for(let i=1;i<n-1;i++){const m=mid(L[i],L[i+1]);c.quadraticCurveTo(L[i][0],L[i][1],m[0],m[1])}c.lineTo(L[n-1][0],L[n-1][1]);
+c.lineTo(R[n-1][0],R[n-1][1]);for(let i=n-2;i>0;i--){const m=mid(R[i],R[i-1]);c.quadraticCurveTo(R[i][0],R[i][1],m[0],m[1])}c.lineTo(R[0][0],R[0][1]);c.closePath();c.fill();
+dot(P[0]);dot(P[n-1]);c.globalCompositeOperation="source-over"}
+function redraw(){cx.clearRect(0,0,cv.width,cv.height);strokes.forEach(st=>paint(cx,st))}
+const raw=e=>{const r=lv2.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,p:e.pointerType==="pen"?Math.max(.05,e.pressure||.5):.5}};
+function add(q){const P=cur.pts,l=P[P.length-1];const s={x:l.x+(q.x-l.x)*.6,y:l.y+(q.y-l.y)*.6,p:l.p+(q.p-l.p)*.3};if(Math.hypot(s.x-l.x,s.y-l.y)<.7)return;P.push(s)}
+function show(){if(cur.e){redraw();paint(cx,cur)}else{lx.clearRect(0,0,lv2.width,lv2.height);paint(lx,cur)}}
+lv2.addEventListener("pointerdown",e=>{e.preventDefault();lv2.setPointerCapture(e.pointerId);const q=raw(e);cur={c:col,w:+$("#bsize").value,e:erase||(e.buttons&32)===32,pts:[q]};show()});
+lv2.addEventListener("pointermove",e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs)add(raw(ev));show()});
+const end=()=>{if(!cur)return;strokes.push(cur);cur=null;lx.clearRect(0,0,lv2.width,lv2.height);redraw()};
+lv2.addEventListener("pointerup",end);lv2.addEventListener("pointercancel",end);lv2.addEventListener("lostpointercapture",end);
 $("#btools").addEventListener("click",e=>{const d=e.target.closest(".dot");if(d){col=d.dataset.col;erase=false;$("#berase").setAttribute("aria-pressed","false");document.querySelectorAll(".dot").forEach(x=>x.setAttribute("aria-pressed",x===d))}});
 $("#berase").addEventListener("click",()=>{erase=!erase;$("#berase").setAttribute("aria-pressed",erase)});
 $("#bundo").addEventListener("click",()=>{strokes.pop();redraw()});
