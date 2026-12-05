@@ -1,8 +1,6 @@
 # Kalima — الوَظَائِف · Les rôles
 
-Règles simplifiées en arabe, avec une courte traduction française. Plan inspiré de la *Ājurrūmiyya* d'Ibn Ājurrūm ; texte rédigé pour Kalima.
-
-Ce fichier sert de référence : l'application affiche les mêmes règles, une page par rôle.
+Règles simplifiées en arabe, puis leur explication en français. Plan inspiré de la *Ājurrūmiyya* d'Ibn Ājurrūm ; texte rédigé pour Kalima. L'application affiche les mêmes règles, une page par rôle.
 
 ## Débutant · مُبْتَدِئ
 
@@ -10,276 +8,198 @@ Ce fichier sert de référence : l'application affiche les mêmes règles, une p
 
 *عَرْشُ الرَّفْعِ · Trône du Rafʿ*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- الفَاعِلُ اسْمٌ مَرْفُوعٌ يَأْتِي بَعْدَ الفِعْلِ.  
-  _Le fāʿil est un nom marfūʿ qui vient après le verbe._
+الفَاعِلُ اسْمٌ مَرْفُوعٌ يَأْتِي بَعْدَ الفِعْلِ. هُوَ الَّذِي قَامَ بِالفِعْلِ. نَجِدُهُ بِالسُّؤَالِ: مَنْ فَعَلَ؟ يَكُونُ اسْمًا ظَاهِرًا مِثْلَ «زَيْدٌ»، أَوْ ضَمِيرًا مِثْلَ التَّاءِ فِي «كَتَبْتُ».
 
-- هُوَ الَّذِي قَامَ بِالفِعْلِ.  
-  _C'est celui qui a fait l'action._
+**La règle**
 
-- نَجِدُهُ بِالسُّؤَالِ: مَنْ فَعَلَ؟  
-  _On le trouve avec la question : qui a fait l'action ?_
-
-- يَكُونُ اسْمًا ظَاهِرًا مِثْلَ «زَيْدٌ»، أَوْ ضَمِيرًا مِثْلَ التَّاءِ فِي «كَتَبْتُ».  
-  _Il peut être un nom visible comme « Zayd », ou un pronom comme le tāʾ de « katabtu »._
+Le fāʿil est un nom marfūʿ qui vient après le verbe. C'est celui qui a fait l'action. On le trouve avec la question : qui a fait l'action ? Il peut être un nom visible comme « Zayd », ou un pronom comme le tāʾ de « katabtu ».
 
 **أَمْثِلَة · Exemples**
 
-- ذَهَبَ **الوَلَدُ** إِلَى المَدْرَسَةِ  
-  _Le garçon est allé à l'école._
+- ذَهَبَ **الوَلَدُ** إِلَى المَدْرَسَةِ — _Le garçon est allé à l'école._
+- قَرَأَ **المُسْلِمُونَ** القُرْآنَ — _Les musulmans ont lu le Coran._
+- جَاءَ **الطَّالِبَانِ** — _Les deux élèves sont venus._
 
-- قَرَأَ **المُسْلِمُونَ** القُرْآنَ  
-  _Les musulmans ont lu le Coran._
+**الإِعْرَاب** : فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ
 
-- جَاءَ **الطَّالِبَانِ**  
-  _Les deux élèves sont venus._
-
-**الإِعْرَاب · L'analyse** : فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ  
 _Fāʿil marfūʿ ; sa marque est la ḍamma visible._
 
 ### المَفْعُولُ بِهِ — Le mafʿūl bih : celui qui reçoit l'action
 
 *عَرْشُ النَّصْبِ · Trône du Naṣb*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- المَفْعُولُ بِهِ اسْمٌ مَنْصُوبٌ.  
-  _Le mafʿūl bih est un nom manṣūb._
+المَفْعُولُ بِهِ اسْمٌ مَنْصُوبٌ. هُوَ الَّذِي وَقَعَ عَلَيْهِ فِعْلُ الفَاعِلِ. نَجِدُهُ بِالسُّؤَالِ: مَاذَا؟ أَوْ مَنْ؟ بَعْدَ الفِعْلِ وَالفَاعِلِ. قَدْ يَكُونُ ضَمِيرًا مِثْلَ الهَاءِ فِي «رَأَيْتُهُ».
 
-- هُوَ الَّذِي وَقَعَ عَلَيْهِ فِعْلُ الفَاعِلِ.  
-  _C'est celui sur qui tombe l'action du fāʿil._
+**La règle**
 
-- نَجِدُهُ بِالسُّؤَالِ: مَاذَا؟ أَوْ مَنْ؟ بَعْدَ الفِعْلِ وَالفَاعِلِ.  
-  _On le trouve avec la question : quoi ? ou qui ? après le verbe et le fāʿil._
-
-- قَدْ يَكُونُ ضَمِيرًا مِثْلَ الهَاءِ فِي «رَأَيْتُهُ».  
-  _Il peut être un pronom, comme le hāʾ de « raʾaytuhu »._
+Le mafʿūl bih est un nom manṣūb. C'est celui sur qui tombe l'action du fāʿil. On le trouve avec la question : quoi ? ou qui ? après le verbe et le fāʿil. Il peut être un pronom, comme le hāʾ de « raʾaytuhu ».
 
 **أَمْثِلَة · Exemples**
 
-- قَرَأَ الطَّالِبُ **الكِتَابَ**  
-  _L'élève a lu le livre._
+- قَرَأَ الطَّالِبُ **الكِتَابَ** — _L'élève a lu le livre._
+- رَأَيْتُ **المُعَلِّمِينَ** — _J'ai vu les maîtres._
+- شَرِبَ الطِّفْلُ **حَلِيبًا** — _L'enfant a bu du lait._
 
-- رَأَيْتُ **المُعَلِّمِينَ**  
-  _J'ai vu les maîtres._
+**الإِعْرَاب** : مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ
 
-- شَرِبَ الطِّفْلُ **حَلِيبًا**  
-  _L'enfant a bu du lait._
-
-**الإِعْرَاب · L'analyse** : مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ  
 _Mafʿūl bih manṣūb ; sa marque est la fatḥa visible._
 
 ### المُبْتَدَأُ — Le mubtadaʾ : le nom qui ouvre la phrase
 
 *عَرْشُ الرَّفْعِ · Trône du Rafʿ*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- المُبْتَدَأُ اسْمٌ مَرْفُوعٌ فِي أَوَّلِ الجُمْلَةِ الاسْمِيَّةِ.  
-  _Le mubtadaʾ est un nom marfūʿ au début de la phrase nominale._
+المُبْتَدَأُ اسْمٌ مَرْفُوعٌ فِي أَوَّلِ الجُمْلَةِ الاسْمِيَّةِ. هُوَ الَّذِي نَتَحَدَّثُ عَنْهُ. يَكُونُ غَالِبًا مَعْرِفَةً: بِـ«ال»، أَوْ عَلَمًا، أَوْ ضَمِيرًا، أَوِ اسْمَ إِشَارَةٍ. لَا تَتِمُّ الجُمْلَةُ إِلَّا بِخَبَرٍ.
 
-- هُوَ الَّذِي نَتَحَدَّثُ عَنْهُ.  
-  _C'est celui dont on parle._
+**La règle**
 
-- يَكُونُ غَالِبًا مَعْرِفَةً: بِـ«ال»، أَوْ عَلَمًا، أَوْ ضَمِيرًا، أَوِ اسْمَ إِشَارَةٍ.  
-  _Il est en général défini : avec « al », un nom propre, un pronom ou un démonstratif._
-
-- لَا تَتِمُّ الجُمْلَةُ إِلَّا بِخَبَرٍ.  
-  _La phrase n'est complète qu'avec un khabar._
+Le mubtadaʾ est un nom marfūʿ au début de la phrase nominale. C'est celui dont on parle. Il est en général défini : avec « al », un nom propre, un pronom ou un démonstratif. La phrase n'est complète qu'avec un khabar.
 
 **أَمْثِلَة · Exemples**
 
-- **البَيْتُ** كَبِيرٌ  
-  _La maison est grande._
+- **البَيْتُ** كَبِيرٌ — _La maison est grande._
+- **زَيْدٌ** قَائِمٌ — _Zayd est debout._
+- **الطَّالِبَانِ** مُجْتَهِدَانِ — _Les deux élèves sont travailleurs._
 
-- **زَيْدٌ** قَائِمٌ  
-  _Zayd est debout._
+**الإِعْرَاب** : مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ
 
-- **الطَّالِبَانِ** مُجْتَهِدَانِ  
-  _Les deux élèves sont travailleurs._
-
-**الإِعْرَاب · L'analyse** : مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ  
 _Mubtadaʾ marfūʿ ; sa marque est la ḍamma visible._
 
 ### الخَبَرُ — Le khabar : l'information
 
 *عَرْشُ الرَّفْعِ · Trône du Rafʿ*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- الخَبَرُ اسْمٌ مَرْفُوعٌ يُتِمُّ مَعْنَى المُبْتَدَإِ.  
-  _Le khabar est un nom marfūʿ qui complète le sens du mubtadaʾ._
+الخَبَرُ اسْمٌ مَرْفُوعٌ يُتِمُّ مَعْنَى المُبْتَدَإِ. هُوَ مَا نُخْبِرُ بِهِ عَنِ المُبْتَدَإِ. يَكُونُ كَلِمَةً وَاحِدَةً مِثْلَ «كَبِيرٌ»، أَوْ جُمْلَةً، أَوْ شِبْهَ جُمْلَةٍ مِثْلَ «فِي البَيْتِ». يُطَابِقُ المُبْتَدَأَ فِي العَدَدِ وَالجِنْسِ.
 
-- هُوَ مَا نُخْبِرُ بِهِ عَنِ المُبْتَدَإِ.  
-  _C'est l'information qu'on donne sur le mubtadaʾ._
+**La règle**
 
-- يَكُونُ كَلِمَةً وَاحِدَةً مِثْلَ «كَبِيرٌ»، أَوْ جُمْلَةً، أَوْ شِبْهَ جُمْلَةٍ مِثْلَ «فِي البَيْتِ».  
-  _Il peut être un seul mot comme « kabīr », une phrase, ou un groupe comme « fī l-bayt »._
-
-- يُطَابِقُ المُبْتَدَأَ فِي العَدَدِ وَالجِنْسِ.  
-  _Il s'accorde avec le mubtadaʾ en nombre et en genre._
+Le khabar est un nom marfūʿ qui complète le sens du mubtadaʾ. C'est l'information qu'on donne sur le mubtadaʾ. Il peut être un seul mot comme « kabīr », une phrase, ou un groupe comme « fī l-bayt ». Il s'accorde avec le mubtadaʾ en nombre et en genre.
 
 **أَمْثِلَة · Exemples**
 
-- البَيْتُ **كَبِيرٌ**  
-  _La maison est grande._
+- البَيْتُ **كَبِيرٌ** — _La maison est grande._
+- الطَّالِبَانِ **مُجْتَهِدَانِ** — _Les deux élèves sont travailleurs._
+- الكِتَابُ **جَدِيدٌ** — _Le livre est neuf._
 
-- الطَّالِبَانِ **مُجْتَهِدَانِ**  
-  _Les deux élèves sont travailleurs._
+**الإِعْرَاب** : خَبَرٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ
 
-- الكِتَابُ **جَدِيدٌ**  
-  _Le livre est neuf._
-
-**الإِعْرَاب · L'analyse** : خَبَرٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ  
 _Khabar marfūʿ ; sa marque est la ḍamma visible._
 
 ### الاسْمُ المَجْرُورُ بِحَرْفِ الجَرِّ — Le nom après un ḥarf jarr
 
 *عَرْشُ الجَرِّ · Trône du Jarr*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- كُلُّ اسْمٍ يَأْتِي بَعْدَ حَرْفِ جَرٍّ يَكُونُ مَجْرُورًا.  
-  _Tout nom qui vient après un ḥarf jarr est majrūr._
+كُلُّ اسْمٍ يَأْتِي بَعْدَ حَرْفِ جَرٍّ يَكُونُ مَجْرُورًا. حُرُوفُ الجَرِّ: مِنْ، إِلَى، عَنْ، عَلَى، فِي، رُبَّ، البَاءُ، الكَافُ، اللَّامُ. وَحُرُوفُ القَسَمِ: الوَاوُ، وَالبَاءُ، وَالتَّاءُ.
 
-- حُرُوفُ الجَرِّ: مِنْ، إِلَى، عَنْ، عَلَى، فِي، رُبَّ، البَاءُ، الكَافُ، اللَّامُ.  
-  _Les ḥurūf jarr : min, ilā, ʿan, ʿalā, fī, rubba, bi, ka, li._
+**La règle**
 
-- وَحُرُوفُ القَسَمِ: الوَاوُ، وَالبَاءُ، وَالتَّاءُ.  
-  _Et les ḥurūf du serment : wa, bi, ta._
+Tout nom qui vient après un ḥarf jarr est majrūr. Les ḥurūf jarr : min, ilā, ʿan, ʿalā, fī, rubba, bi, ka, li. Et les ḥurūf du serment : wa, bi, ta.
 
 **أَمْثِلَة · Exemples**
 
-- جَلَسَ الرَّجُلُ عَلَى **الكُرْسِيِّ**  
-  _L'homme s'est assis sur la chaise._
+- جَلَسَ الرَّجُلُ عَلَى **الكُرْسِيِّ** — _L'homme s'est assis sur la chaise._
+- ذَهَبَ الوَلَدُ إِلَى **المَسْجِدِ** — _Le garçon est allé à la mosquée._
+- وَ**اللهِ** — _Par Allah !_
 
-- ذَهَبَ الوَلَدُ إِلَى **المَسْجِدِ**  
-  _Le garçon est allé à la mosquée._
+**الإِعْرَاب** : اسْمٌ مَجْرُورٌ بِـ«عَلَى» وَعَلَامَةُ جَرِّهِ الكَسْرَةُ الظَّاهِرَةُ
 
-- وَ**اللهِ**  
-  _Par Allah !_
-
-**الإِعْرَاب · L'analyse** : اسْمٌ مَجْرُورٌ بِـ«عَلَى» وَعَلَامَةُ جَرِّهِ الكَسْرَةُ الظَّاهِرَةُ  
 _Nom majrūr par « ʿalā » ; sa marque est la kasra visible._
 
 ### المُضَافُ إِلَيْهِ — Le muḍāf ilayh : le nom qui complète un autre nom
 
 *عَرْشُ الجَرِّ · Trône du Jarr*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- إِذَا اجْتَمَعَ اسْمَانِ، وَكَانَ الثَّانِي يُكْمِلُ مَعْنَى الأَوَّلِ، فَالثَّانِي مُضَافٌ إِلَيْهِ.  
-  _Quand deux noms se suivent et que le second complète le sens du premier, le second est muḍāf ilayh._
+إِذَا اجْتَمَعَ اسْمَانِ، وَكَانَ الثَّانِي يُكْمِلُ مَعْنَى الأَوَّلِ، فَالثَّانِي مُضَافٌ إِلَيْهِ. المُضَافُ إِلَيْهِ مَجْرُورٌ دَائِمًا. المُضَافُ، أَيِ الاسْمُ الأَوَّلُ، لَا يَأْخُذُ «ال» وَلَا تَنْوِينًا، وَإِعْرَابُهُ حَسَبَ وَظِيفَتِهِ.
 
-- المُضَافُ إِلَيْهِ مَجْرُورٌ دَائِمًا.  
-  _Le muḍāf ilayh est toujours majrūr._
+**La règle**
 
-- المُضَافُ، أَيِ الاسْمُ الأَوَّلُ، لَا يَأْخُذُ «ال» وَلَا تَنْوِينًا، وَإِعْرَابُهُ حَسَبَ وَظِيفَتِهِ.  
-  _Le muḍāf (le premier nom) ne prend ni « al » ni tanwīn ; son iʿrāb dépend de son rôle._
+Quand deux noms se suivent et que le second complète le sens du premier, le second est muḍāf ilayh. Le muḍāf ilayh est toujours majrūr. Le muḍāf (le premier nom) ne prend ni « al » ni tanwīn ; son iʿrāb dépend de son rôle.
 
 **أَمْثِلَة · Exemples**
 
-- كِتَابُ **المُعَلِّمِ** جَدِيدٌ  
-  _Le livre du maître est neuf._
+- كِتَابُ **المُعَلِّمِ** جَدِيدٌ — _Le livre du maître est neuf._
+- بَابُ **البَيْتِ** مَفْتُوحٌ — _La porte de la maison est ouverte._
+- يَا عَبْدَ **اللهِ** — _Ô ʿAbdallāh !_
 
-- بَابُ **البَيْتِ** مَفْتُوحٌ  
-  _La porte de la maison est ouverte._
+**الإِعْرَاب** : مُضَافٌ إِلَيْهِ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الكَسْرَةُ الظَّاهِرَةُ
 
-- يَا عَبْدَ **اللهِ**  
-  _Ô ʿAbdallāh !_
-
-**الإِعْرَاب · L'analyse** : مُضَافٌ إِلَيْهِ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الكَسْرَةُ الظَّاهِرَةُ  
 _Muḍāf ilayh majrūr ; sa marque est la kasra visible._
 
 ### النَّعْتُ — Le naʿt : l'adjectif
 
 *تَابِعٌ · Même trône que le mot d'avant*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- النَّعْتُ، وَيُسَمَّى الصِّفَةَ، اسْمٌ يَصِفُ الاسْمَ الَّذِي قَبْلَهُ.  
-  _Le naʿt (ou ṣifa) est un nom qui décrit le nom qui le précède._
+النَّعْتُ، وَيُسَمَّى الصِّفَةَ، اسْمٌ يَصِفُ الاسْمَ الَّذِي قَبْلَهُ. يَتْبَعُ المَنْعُوتَ فِي رَفْعِهِ وَنَصْبِهِ وَجَرِّهِ. وَيَتْبَعُهُ فِي التَّعْرِيفِ وَالتَّنْكِيرِ، وَفِي التَّذْكِيرِ وَالتَّأْنِيثِ، وَفِي العَدَدِ.
 
-- يَتْبَعُ المَنْعُوتَ فِي رَفْعِهِ وَنَصْبِهِ وَجَرِّهِ.  
-  _Il suit le nom décrit dans son rafʿ, son naṣb et son jarr._
+**La règle**
 
-- وَيَتْبَعُهُ فِي التَّعْرِيفِ وَالتَّنْكِيرِ، وَفِي التَّذْكِيرِ وَالتَّأْنِيثِ، وَفِي العَدَدِ.  
-  _Il le suit aussi en défini ou indéfini, en masculin ou féminin, et en nombre._
+Le naʿt (ou ṣifa) est un nom qui décrit le nom qui le précède. Il suit le nom décrit dans son rafʿ, son naṣb et son jarr. Il le suit aussi en défini ou indéfini, en masculin ou féminin, et en nombre.
 
 **أَمْثِلَة · Exemples**
 
-- جَاءَ الطَّالِبُ **المُجْتَهِدُ**  
-  _L'élève travailleur est venu._
+- جَاءَ الطَّالِبُ **المُجْتَهِدُ** — _L'élève travailleur est venu._
+- رَأَيْتُ رَجُلًا **كَرِيمًا** — _J'ai vu un homme généreux._
+- مَرَرْتُ بِالبَيْتِ **الكَبِيرِ** — _Je suis passé près de la grande maison._
 
-- رَأَيْتُ رَجُلًا **كَرِيمًا**  
-  _J'ai vu un homme généreux._
+**الإِعْرَاب** : نَعْتٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ
 
-- مَرَرْتُ بِالبَيْتِ **الكَبِيرِ**  
-  _Je suis passé près de la grande maison._
-
-**الإِعْرَاب · L'analyse** : نَعْتٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ  
 _Naʿt marfūʿ ; sa marque est la ḍamma visible._
 
 ### الفِعْلُ المُضَارِعُ المَرْفُوعُ — Le verbe au présent, seul
 
 *عَرْشُ الرَّفْعِ · Trône du Rafʿ*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- الفِعْلُ المُضَارِعُ يَبْدَأُ بِأَحَدِ هٰذِهِ الحُرُوفِ: الهَمْزَةُ، النُّونُ، اليَاءُ، التَّاءُ.  
-  _Le verbe au présent commence par l'une de ces lettres : a, n, y, t._
+الفِعْلُ المُضَارِعُ يَبْدَأُ بِأَحَدِ هٰذِهِ الحُرُوفِ: الهَمْزَةُ، النُّونُ، اليَاءُ، التَّاءُ. يَكُونُ مَرْفُوعًا دَائِمًا، إِلَّا إِذَا جَاءَ قَبْلَهُ حَرْفُ نَصْبٍ أَوْ حَرْفُ جَزْمٍ. لَيْسَ لَهُ وَظِيفَةٌ مِثْلَ الفَاعِلِ، وَلٰكِنَّهُ يَجْلِسُ عَلَى عَرْشِ الرَّفْعِ.
 
-- يَكُونُ مَرْفُوعًا دَائِمًا، إِلَّا إِذَا جَاءَ قَبْلَهُ حَرْفُ نَصْبٍ أَوْ حَرْفُ جَزْمٍ.  
-  _Il est toujours marfūʿ, sauf si un ḥarf de naṣb ou de jazm vient avant lui._
+**La règle**
 
-- لَيْسَ لَهُ وَظِيفَةٌ مِثْلَ الفَاعِلِ، وَلٰكِنَّهُ يَجْلِسُ عَلَى عَرْشِ الرَّفْعِ.  
-  _Il n'a pas de rôle comme le fāʿil, mais il s'assoit sur le trône du Rafʿ._
+Le verbe au présent commence par l'une de ces lettres : a, n, y, t. Il est toujours marfūʿ, sauf si un ḥarf de naṣb ou de jazm vient avant lui. Il n'a pas de rôle comme le fāʿil, mais il s'assoit sur le trône du Rafʿ.
 
 **أَمْثِلَة · Exemples**
 
-- **يَكْتُبُ** التِّلْمِيذُ الدَّرْسَ  
-  _L'élève écrit la leçon._
+- **يَكْتُبُ** التِّلْمِيذُ الدَّرْسَ — _L'élève écrit la leçon._
+- **نَذْهَبُ** إِلَى المَسْجِدِ — _Nous allons à la mosquée._
+- الطُّلَّابُ **يَقْرَؤُونَ** — _Les élèves lisent._
 
-- **نَذْهَبُ** إِلَى المَسْجِدِ  
-  _Nous allons à la mosquée._
+**الإِعْرَاب** : فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالجَازِمِ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ
 
-- الطُّلَّابُ **يَقْرَؤُونَ**  
-  _Les élèves lisent._
-
-**الإِعْرَاب · L'analyse** : فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالجَازِمِ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ  
 _Verbe au présent marfūʿ car rien ne le met au naṣb ni au jazm ; sa marque est la ḍamma._
 
 ### الكَلِمَاتُ المَبْنِيَّةُ بِلَا وَظِيفَةٍ — Le verbe au passé et les ḥurūf
 
 *العَرْشُ المُحَايِدُ · Trône neutre*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- بَعْضُ الكَلِمَاتِ لَا يَتَغَيَّرُ آخِرُهَا أَبَدًا: هِيَ مَبْنِيَّةٌ.  
-  _Certains mots ne changent jamais leur fin : ils sont mabnī._
+بَعْضُ الكَلِمَاتِ لَا يَتَغَيَّرُ آخِرُهَا أَبَدًا: هِيَ مَبْنِيَّةٌ. الفِعْلُ المَاضِي مَبْنِيٌّ عَلَى الفَتْحِ، وَفِعْلُ الأَمْرِ مَبْنِيٌّ عَلَى السُّكُونِ. وَكُلُّ الحُرُوفِ مَبْنِيَّةٌ، وَلَيْسَ لَهَا مَحَلٌّ مِنَ الإِعْرَابِ. هٰذِهِ الكَلِمَاتُ تَجْلِسُ عَلَى العَرْشِ المُحَايِدِ.
 
-- الفِعْلُ المَاضِي مَبْنِيٌّ عَلَى الفَتْحِ، وَفِعْلُ الأَمْرِ مَبْنِيٌّ عَلَى السُّكُونِ.  
-  _Le verbe au passé est figé sur la fatḥa, l'impératif sur le sukūn._
+**La règle**
 
-- وَكُلُّ الحُرُوفِ مَبْنِيَّةٌ، وَلَيْسَ لَهَا مَحَلٌّ مِنَ الإِعْرَابِ.  
-  _Tous les ḥurūf sont figés et n'ont aucune place dans l'iʿrāb._
-
-- هٰذِهِ الكَلِمَاتُ تَجْلِسُ عَلَى العَرْشِ المُحَايِدِ.  
-  _Ces mots s'assoient sur le trône neutre._
+Certains mots ne changent jamais leur fin : ils sont mabnī. Le verbe au passé est figé sur la fatḥa, l'impératif sur le sukūn. Tous les ḥurūf sont figés et n'ont aucune place dans l'iʿrāb. Ces mots s'assoient sur le trône neutre.
 
 **أَمْثِلَة · Exemples**
 
-- **ذَهَبَ** الوَلَدُ **إِلَى** المَدْرَسَةِ  
-  _Le garçon est allé à l'école._
+- **ذَهَبَ** الوَلَدُ **إِلَى** المَدْرَسَةِ — _Le garçon est allé à l'école._
+- **اجْلِسْ** هُنَا — _Assieds-toi ici._
+- **هَلْ** فَهِمْتَ؟ — _As-tu compris ?_
 
-- **اجْلِسْ** هُنَا  
-  _Assieds-toi ici._
+**الإِعْرَاب** : فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الفَتْحِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ
 
-- **هَلْ** فَهِمْتَ؟  
-  _As-tu compris ?_
-
-**الإِعْرَاب · L'analyse** : فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الفَتْحِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ  
 _Verbe au passé figé sur la fatḥa ; il n'a pas de place dans l'iʿrāb._
 
 ## Intermédiaire · مُتَوَسِّط
@@ -288,316 +208,242 @@ _Verbe au passé figé sur la fatḥa ; il n'a pas de place dans l'iʿrāb._
 
 *عَرْشُ الرَّفْعِ · Trône du Rafʿ*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- إِذَا حَذَفْنَا الفَاعِلَ، أَخَذَ المَفْعُولُ بِهِ مَكَانَهُ، فَيُسَمَّى نَائِبَ الفَاعِلِ.  
-  _Quand on supprime le fāʿil, le mafʿūl bih prend sa place : on l'appelle nāʾib al-fāʿil._
+إِذَا حَذَفْنَا الفَاعِلَ، أَخَذَ المَفْعُولُ بِهِ مَكَانَهُ، فَيُسَمَّى نَائِبَ الفَاعِلِ. يَكُونُ مَرْفُوعًا مِثْلَ الفَاعِلِ. يَتَغَيَّرُ الفِعْلُ: فِي المَاضِي يُضَمُّ أَوَّلُهُ وَيُكْسَرُ مَا قَبْلَ آخِرِهِ «كُتِبَ»، وَفِي المُضَارِعِ يُضَمُّ أَوَّلُهُ وَيُفْتَحُ مَا قَبْلَ آخِرِهِ «يُكْتَبُ».
 
-- يَكُونُ مَرْفُوعًا مِثْلَ الفَاعِلِ.  
-  _Il est marfūʿ comme le fāʿil._
+**La règle**
 
-- يَتَغَيَّرُ الفِعْلُ: فِي المَاضِي يُضَمُّ أَوَّلُهُ وَيُكْسَرُ مَا قَبْلَ آخِرِهِ «كُتِبَ»، وَفِي المُضَارِعِ يُضَمُّ أَوَّلُهُ وَيُفْتَحُ مَا قَبْلَ آخِرِهِ «يُكْتَبُ».  
-  _Le verbe change : au passé, ḍamma sur la 1re lettre et kasra avant la dernière (kutiba) ; au présent, ḍamma sur la 1re et fatḥa avant la dernière (yuktabu)._
+Quand on supprime le fāʿil, le mafʿūl bih prend sa place : on l'appelle nāʾib al-fāʿil. Il est marfūʿ comme le fāʿil. Le verbe change : au passé, ḍamma sur la 1re lettre et kasra avant la dernière (kutiba) ; au présent, ḍamma sur la 1re et fatḥa avant la dernière (yuktabu).
 
 **أَمْثِلَة · Exemples**
 
-- كُتِبَ **الدَّرْسُ**  
-  _La leçon a été écrite._
+- كُتِبَ **الدَّرْسُ** — _La leçon a été écrite._
+- يُفْتَحُ **البَابُ** — _La porte est ouverte._
+- قُرِئَ **القُرْآنُ** — _Le Coran a été lu._
 
-- يُفْتَحُ **البَابُ**  
-  _La porte est ouverte._
+**الإِعْرَاب** : نَائِبُ فَاعِلٍ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ
 
-- قُرِئَ **القُرْآنُ**  
-  _Le Coran a été lu._
-
-**الإِعْرَاب · L'analyse** : نَائِبُ فَاعِلٍ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ  
 _Nāʾib al-fāʿil marfūʿ ; sa marque est la ḍamma visible._
 
 ### اسْمُ كَانَ — Le nom de kāna
 
 *عَرْشُ الرَّفْعِ · Trône du Rafʿ*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- «كَانَ» وَأَخَوَاتُهَا تَدْخُلُ عَلَى المُبْتَدَإِ وَالخَبَرِ.  
-  _« Kāna » et ses sœurs entrent sur le mubtadaʾ et le khabar._
+«كَانَ» وَأَخَوَاتُهَا تَدْخُلُ عَلَى المُبْتَدَإِ وَالخَبَرِ. تَرْفَعُ المُبْتَدَأَ وَيُسَمَّى اسْمَهَا، وَتَنْصِبُ الخَبَرَ وَيُسَمَّى خَبَرَهَا. أَخَوَاتُهَا: أَصْبَحَ، أَمْسَى، أَضْحَى، ظَلَّ، بَاتَ، صَارَ، لَيْسَ، مَا زَالَ، مَا انْفَكَّ، مَا فَتِئَ، مَا بَرِحَ، مَا دَامَ.
 
-- تَرْفَعُ المُبْتَدَأَ وَيُسَمَّى اسْمَهَا، وَتَنْصِبُ الخَبَرَ وَيُسَمَّى خَبَرَهَا.  
-  _Elles laissent le mubtadaʾ au rafʿ (c'est leur ism) et mettent le khabar au naṣb (c'est leur khabar)._
+**La règle**
 
-- أَخَوَاتُهَا: أَصْبَحَ، أَمْسَى، أَضْحَى، ظَلَّ، بَاتَ، صَارَ، لَيْسَ، مَا زَالَ، مَا انْفَكَّ، مَا فَتِئَ، مَا بَرِحَ، مَا دَامَ.  
-  _Ses sœurs : aṣbaḥa, amsā, aḍḥā, ẓalla, bāta, ṣāra, laysa, mā zāla, mā nfakka, mā fatiʾa, mā bariḥa, mā dāma._
+« Kāna » et ses sœurs entrent sur le mubtadaʾ et le khabar. Elles laissent le mubtadaʾ au rafʿ (c'est leur ism) et mettent le khabar au naṣb (c'est leur khabar). Ses sœurs : aṣbaḥa, amsā, aḍḥā, ẓalla, bāta, ṣāra, laysa, mā zāla, mā nfakka, mā fatiʾa, mā bariḥa, mā dāma.
 
 **أَمْثِلَة · Exemples**
 
-- كَانَ **الجَوُّ** جَمِيلًا  
-  _Le temps était beau._
+- كَانَ **الجَوُّ** جَمِيلًا — _Le temps était beau._
+- صَارَ **المَاءُ** ثَلْجًا — _L'eau est devenue de la glace._
+- لَيْسَ **الطَّرِيقُ** طَوِيلًا — _Le chemin n'est pas long._
 
-- صَارَ **المَاءُ** ثَلْجًا  
-  _L'eau est devenue de la glace._
+**الإِعْرَاب** : اسْمُ كَانَ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ
 
-- لَيْسَ **الطَّرِيقُ** طَوِيلًا  
-  _Le chemin n'est pas long._
-
-**الإِعْرَاب · L'analyse** : اسْمُ كَانَ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ  
 _Ism kāna marfūʿ ; sa marque est la ḍamma visible._
 
 ### خَبَرُ كَانَ — Le khabar de kāna
 
 *عَرْشُ النَّصْبِ · Trône du Naṣb*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- خَبَرُ «كَانَ» هُوَ خَبَرُ المُبْتَدَإِ، وَيَصِيرُ مَنْصُوبًا.  
-  _Le khabar de kāna est l'ancien khabar du mubtadaʾ, qui devient manṣūb._
+خَبَرُ «كَانَ» هُوَ خَبَرُ المُبْتَدَإِ، وَيَصِيرُ مَنْصُوبًا. كُلُّ أَخَوَاتِ «كَانَ» تَنْصِبُ الخَبَرَ بِنَفْسِ الطَّرِيقَةِ.
 
-- كُلُّ أَخَوَاتِ «كَانَ» تَنْصِبُ الخَبَرَ بِنَفْسِ الطَّرِيقَةِ.  
-  _Toutes les sœurs de kāna mettent le khabar au naṣb de la même façon._
+**La règle**
+
+Le khabar de kāna est l'ancien khabar du mubtadaʾ, qui devient manṣūb. Toutes les sœurs de kāna mettent le khabar au naṣb de la même façon.
 
 **أَمْثِلَة · Exemples**
 
-- كَانَ الجَوُّ **جَمِيلًا**  
-  _Le temps était beau._
+- كَانَ الجَوُّ **جَمِيلًا** — _Le temps était beau._
+- صَارَ المَاءُ **ثَلْجًا** — _L'eau est devenue de la glace._
+- مَا زَالَ الطَّالِبُ **مُجْتَهِدًا** — _L'élève est toujours travailleur._
 
-- صَارَ المَاءُ **ثَلْجًا**  
-  _L'eau est devenue de la glace._
+**الإِعْرَاب** : خَبَرُ كَانَ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ
 
-- مَا زَالَ الطَّالِبُ **مُجْتَهِدًا**  
-  _L'élève est toujours travailleur._
-
-**الإِعْرَاب · L'analyse** : خَبَرُ كَانَ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ  
 _Khabar kāna manṣūb ; sa marque est la fatḥa visible._
 
 ### اسْمُ إِنَّ — Le nom de inna
 
 *عَرْشُ النَّصْبِ · Trône du Naṣb*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- «إِنَّ» وَأَخَوَاتُهَا تَدْخُلُ عَلَى المُبْتَدَإِ وَالخَبَرِ، وَتَعْمَلُ عَكْسَ «كَانَ».  
-  _« Inna » et ses sœurs entrent sur le mubtadaʾ et le khabar, et font l'inverse de kāna._
+«إِنَّ» وَأَخَوَاتُهَا تَدْخُلُ عَلَى المُبْتَدَإِ وَالخَبَرِ، وَتَعْمَلُ عَكْسَ «كَانَ». تَنْصِبُ المُبْتَدَأَ وَيُسَمَّى اسْمَهَا، وَتَرْفَعُ الخَبَرَ وَيُسَمَّى خَبَرَهَا. أَخَوَاتُهَا: أَنَّ، كَأَنَّ، لٰكِنَّ، لَيْتَ، لَعَلَّ.
 
-- تَنْصِبُ المُبْتَدَأَ وَيُسَمَّى اسْمَهَا، وَتَرْفَعُ الخَبَرَ وَيُسَمَّى خَبَرَهَا.  
-  _Elles mettent le mubtadaʾ au naṣb (leur ism) et laissent le khabar au rafʿ (leur khabar)._
+**La règle**
 
-- أَخَوَاتُهَا: أَنَّ، كَأَنَّ، لٰكِنَّ، لَيْتَ، لَعَلَّ.  
-  _Ses sœurs : anna, kaʾanna, lākinna, layta, laʿalla._
+« Inna » et ses sœurs entrent sur le mubtadaʾ et le khabar, et font l'inverse de kāna. Elles mettent le mubtadaʾ au naṣb (leur ism) et laissent le khabar au rafʿ (leur khabar). Ses sœurs : anna, kaʾanna, lākinna, layta, laʿalla.
 
 **أَمْثِلَة · Exemples**
 
-- إِنَّ **اللهَ** غَفُورٌ  
-  _Certes, Allah est Très Pardonneur._
+- إِنَّ **اللهَ** غَفُورٌ — _Certes, Allah est Très Pardonneur._
+- لَعَلَّ **المَطَرَ** قَرِيبٌ — _Peut-être que la pluie est proche._
+- كَأَنَّ **البَيْتَ** قَصْرٌ — _On dirait que la maison est un palais._
 
-- لَعَلَّ **المَطَرَ** قَرِيبٌ  
-  _Peut-être que la pluie est proche._
+**الإِعْرَاب** : اسْمُ إِنَّ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ
 
-- كَأَنَّ **البَيْتَ** قَصْرٌ  
-  _On dirait que la maison est un palais._
-
-**الإِعْرَاب · L'analyse** : اسْمُ إِنَّ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ  
 _Ism inna manṣūb ; sa marque est la fatḥa visible._
 
 ### خَبَرُ إِنَّ — Le khabar de inna
 
 *عَرْشُ الرَّفْعِ · Trône du Rafʿ*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- خَبَرُ «إِنَّ» يَبْقَى مَرْفُوعًا.  
-  _Le khabar de inna reste marfūʿ._
+خَبَرُ «إِنَّ» يَبْقَى مَرْفُوعًا. قَدْ يَكُونُ كَلِمَةً وَاحِدَةً، أَوْ جُمْلَةً، أَوْ شِبْهَ جُمْلَةٍ.
 
-- قَدْ يَكُونُ كَلِمَةً وَاحِدَةً، أَوْ جُمْلَةً، أَوْ شِبْهَ جُمْلَةٍ.  
-  _Il peut être un seul mot, une phrase ou un groupe._
+**La règle**
+
+Le khabar de inna reste marfūʿ. Il peut être un seul mot, une phrase ou un groupe.
 
 **أَمْثِلَة · Exemples**
 
-- إِنَّ اللهَ **غَفُورٌ**  
-  _Certes, Allah est Très Pardonneur._
+- إِنَّ اللهَ **غَفُورٌ** — _Certes, Allah est Très Pardonneur._
+- إِنَّ العِلْمَ **نُورٌ** — _Certes, la science est une lumière._
+- لَيْتَ الشَّبَابَ **عَائِدٌ** — _Si seulement la jeunesse revenait !_
 
-- إِنَّ العِلْمَ **نُورٌ**  
-  _Certes, la science est une lumière._
+**الإِعْرَاب** : خَبَرُ إِنَّ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ
 
-- لَيْتَ الشَّبَابَ **عَائِدٌ**  
-  _Si seulement la jeunesse revenait !_
-
-**الإِعْرَاب · L'analyse** : خَبَرُ إِنَّ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ  
 _Khabar inna marfūʿ ; sa marque est la ḍamma visible._
 
 ### المَعْطُوفُ — Le maʿṭūf : le mot relié
 
 *تَابِعٌ · Même trône que le mot d'avant*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- المَعْطُوفُ كَلِمَةٌ تَأْتِي بَعْدَ حَرْفِ عَطْفٍ.  
-  _Le maʿṭūf est un mot qui vient après un ḥarf de liaison._
+المَعْطُوفُ كَلِمَةٌ تَأْتِي بَعْدَ حَرْفِ عَطْفٍ. يَتْبَعُ مَا قَبْلَهُ فِي رَفْعِهِ وَنَصْبِهِ وَجَرِّهِ وَجَزْمِهِ. حُرُوفُ العَطْفِ: الوَاوُ، الفَاءُ، ثُمَّ، أَوْ، أَمْ، بَلْ، لَا، لٰكِنْ، حَتَّى.
 
-- يَتْبَعُ مَا قَبْلَهُ فِي رَفْعِهِ وَنَصْبِهِ وَجَرِّهِ وَجَزْمِهِ.  
-  _Il suit le mot d'avant dans son rafʿ, son naṣb, son jarr et son jazm._
+**La règle**
 
-- حُرُوفُ العَطْفِ: الوَاوُ، الفَاءُ، ثُمَّ، أَوْ، أَمْ، بَلْ، لَا، لٰكِنْ، حَتَّى.  
-  _Les ḥurūf de liaison : wa, fa, thumma, aw, am, bal, lā, lākin, ḥattā._
+Le maʿṭūf est un mot qui vient après un ḥarf de liaison. Il suit le mot d'avant dans son rafʿ, son naṣb, son jarr et son jazm. Les ḥurūf de liaison : wa, fa, thumma, aw, am, bal, lā, lākin, ḥattā.
 
 **أَمْثِلَة · Exemples**
 
-- جَاءَ مُحَمَّدٌ وَ**عَلِيٌّ**  
-  _Muḥammad et ʿAlī sont venus._
+- جَاءَ مُحَمَّدٌ وَ**عَلِيٌّ** — _Muḥammad et ʿAlī sont venus._
+- رَأَيْتُ زَيْدًا ثُمَّ **خَالِدًا** — _J'ai vu Zayd puis Khālid._
+- مَرَرْتُ بِالمَسْجِدِ وَ**السُّوقِ** — _Je suis passé par la mosquée et le marché._
 
-- رَأَيْتُ زَيْدًا ثُمَّ **خَالِدًا**  
-  _J'ai vu Zayd puis Khālid._
+**الإِعْرَاب** : اسْمٌ مَعْطُوفٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ
 
-- مَرَرْتُ بِالمَسْجِدِ وَ**السُّوقِ**  
-  _Je suis passé par la mosquée et le marché._
-
-**الإِعْرَاب · L'analyse** : اسْمٌ مَعْطُوفٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ  
 _Nom maʿṭūf marfūʿ ; sa marque est la ḍamma visible._
 
 ### الحَالُ — Le ḥāl : l'état
 
 *عَرْشُ النَّصْبِ · Trône du Naṣb*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- الحَالُ اسْمٌ مَنْصُوبٌ يُبَيِّنُ هَيْئَةَ صَاحِبِهِ وَقْتَ الفِعْلِ.  
-  _Le ḥāl est un nom manṣūb qui montre l'état de quelqu'un au moment de l'action._
+الحَالُ اسْمٌ مَنْصُوبٌ يُبَيِّنُ هَيْئَةَ صَاحِبِهِ وَقْتَ الفِعْلِ. نَجِدُهُ بِالسُّؤَالِ: كَيْفَ؟ يَكُونُ نَكِرَةً، وَصَاحِبُهُ مَعْرِفَةً غَالِبًا.
 
-- نَجِدُهُ بِالسُّؤَالِ: كَيْفَ؟  
-  _On le trouve avec la question : comment ?_
+**La règle**
 
-- يَكُونُ نَكِرَةً، وَصَاحِبُهُ مَعْرِفَةً غَالِبًا.  
-  _Il est indéfini, et celui qu'il décrit est en général défini._
+Le ḥāl est un nom manṣūb qui montre l'état de quelqu'un au moment de l'action. On le trouve avec la question : comment ? Il est indéfini, et celui qu'il décrit est en général défini.
 
 **أَمْثِلَة · Exemples**
 
-- جَاءَ الطَّالِبُ **مُبْتَسِمًا**  
-  _L'élève est venu en souriant._
+- جَاءَ الطَّالِبُ **مُبْتَسِمًا** — _L'élève est venu en souriant._
+- رَجَعَ الجُنُودُ **مُنْتَصِرِينَ** — _Les soldats sont rentrés victorieux._
+- شَرِبْتُ المَاءَ **بَارِدًا** — _J'ai bu l'eau froide._
 
-- رَجَعَ الجُنُودُ **مُنْتَصِرِينَ**  
-  _Les soldats sont rentrés victorieux._
+**الإِعْرَاب** : حَالٌ مَنْصُوبَةٌ وَعَلَامَةُ نَصْبِهَا الفَتْحَةُ الظَّاهِرَةُ
 
-- شَرِبْتُ المَاءَ **بَارِدًا**  
-  _J'ai bu l'eau froide._
-
-**الإِعْرَاب · L'analyse** : حَالٌ مَنْصُوبَةٌ وَعَلَامَةُ نَصْبِهَا الفَتْحَةُ الظَّاهِرَةُ  
 _Ḥāl manṣūb ; sa marque est la fatḥa visible._
 
 ### المَفْعُولُ فِيهِ (الظَّرْفُ) — Le mafʿūl fīh : le moment ou le lieu
 
 *عَرْشُ النَّصْبِ · Trône du Naṣb*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- ظَرْفُ الزَّمَانِ اسْمٌ مَنْصُوبٌ يَدُلُّ عَلَى وَقْتِ الفِعْلِ: مَتَى؟  
-  _Le ẓarf de temps est un nom manṣūb qui dit quand l'action a lieu._
+ظَرْفُ الزَّمَانِ اسْمٌ مَنْصُوبٌ يَدُلُّ عَلَى وَقْتِ الفِعْلِ: مَتَى؟ وَظَرْفُ المَكَانِ يَدُلُّ عَلَى مَكَانِ الفِعْلِ: أَيْنَ؟ فِيهِ مَعْنَى «فِي»: «صُمْتُ يَوْمًا» يَعْنِي: صُمْتُ فِي يَوْمٍ. مِنْ أَمْثِلَتِهِ: اليَوْمَ، لَيْلًا، صَبَاحًا، غَدًا، أَمَامَ، خَلْفَ، فَوْقَ، تَحْتَ، عِنْدَ.
 
-- وَظَرْفُ المَكَانِ يَدُلُّ عَلَى مَكَانِ الفِعْلِ: أَيْنَ؟  
-  _Le ẓarf de lieu dit où elle a lieu._
+**La règle**
 
-- فِيهِ مَعْنَى «فِي»: «صُمْتُ يَوْمًا» يَعْنِي: صُمْتُ فِي يَوْمٍ.  
-  _Il contient le sens de « dans » : « ṣumtu yawman » veut dire « j'ai jeûné un jour »._
-
-- مِنْ أَمْثِلَتِهِ: اليَوْمَ، لَيْلًا، صَبَاحًا، غَدًا، أَمَامَ، خَلْفَ، فَوْقَ، تَحْتَ، عِنْدَ.  
-  _Exemples : al-yawma, laylan, ṣabāḥan, ghadan, amāma, khalfa, fawqa, taḥta, ʿinda._
+Le ẓarf de temps est un nom manṣūb qui dit quand l'action a lieu. Le ẓarf de lieu dit où elle a lieu. Il contient le sens de « dans » : « ṣumtu yawman » veut dire « j'ai jeûné un jour ». Exemples : al-yawma, laylan, ṣabāḥan, ghadan, amāma, khalfa, fawqa, taḥta, ʿinda.
 
 **أَمْثِلَة · Exemples**
 
-- سَافَرَ الأَبُ **لَيْلًا**  
-  _Le père a voyagé de nuit._
+- سَافَرَ الأَبُ **لَيْلًا** — _Le père a voyagé de nuit._
+- جَلَسْتُ **أَمَامَ** المُعَلِّمِ — _Je me suis assis devant le maître._
+- صُمْتُ **يَوْمَ** الخَمِيسِ — _J'ai jeûné le jeudi._
 
-- جَلَسْتُ **أَمَامَ** المُعَلِّمِ  
-  _Je me suis assis devant le maître._
+**الإِعْرَاب** : ظَرْفُ زَمَانٍ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ
 
-- صُمْتُ **يَوْمَ** الخَمِيسِ  
-  _J'ai jeûné le jeudi._
-
-**الإِعْرَاب · L'analyse** : ظَرْفُ زَمَانٍ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ  
 _Complément de temps manṣūb ; sa marque est la fatḥa visible._
 
 ### الفِعْلُ المُضَارِعُ المَنْصُوبُ — Le verbe au présent sur le Naṣb
 
 *عَرْشُ النَّصْبِ · Trône du Naṣb*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- يُنْصَبُ الفِعْلُ المُضَارِعُ إِذَا جَاءَ قَبْلَهُ حَرْفُ نَصْبٍ.  
-  _Le verbe au présent est manṣūb quand un ḥarf de naṣb vient avant lui._
+يُنْصَبُ الفِعْلُ المُضَارِعُ إِذَا جَاءَ قَبْلَهُ حَرْفُ نَصْبٍ. حُرُوفُ النَّصْبِ: أَنْ، لَنْ، إِذَنْ، كَيْ، لَامُ كَيْ، حَتَّى، فَاءُ السَّبَبِيَّةِ، وَاوُ المَعِيَّةِ، أَوْ. عَلَامَةُ نَصْبِهِ الفَتْحَةُ، أَوْ حَذْفُ النُّونِ فِي الأَفْعَالِ الخَمْسَةِ.
 
-- حُرُوفُ النَّصْبِ: أَنْ، لَنْ، إِذَنْ، كَيْ، لَامُ كَيْ، حَتَّى، فَاءُ السَّبَبِيَّةِ، وَاوُ المَعِيَّةِ، أَوْ.  
-  _Les ḥurūf de naṣb : an, lan, idhan, kay, lām kay, ḥattā, le fāʾ de cause, le wāw d'accompagnement, aw._
+**La règle**
 
-- عَلَامَةُ نَصْبِهِ الفَتْحَةُ، أَوْ حَذْفُ النُّونِ فِي الأَفْعَالِ الخَمْسَةِ.  
-  _Sa marque est la fatḥa, ou la chute du nūn dans les cinq verbes._
+Le verbe au présent est manṣūb quand un ḥarf de naṣb vient avant lui. Les ḥurūf de naṣb : an, lan, idhan, kay, lām kay, ḥattā, le fāʾ de cause, le wāw d'accompagnement, aw. Sa marque est la fatḥa, ou la chute du nūn dans les cinq verbes.
 
 **أَمْثِلَة · Exemples**
 
-- لَنْ **يَتْرُكَ** المُسْلِمُ الصَّلَاةَ  
-  _Le musulman ne délaissera pas la prière._
+- لَنْ **يَتْرُكَ** المُسْلِمُ الصَّلَاةَ — _Le musulman ne délaissera pas la prière._
+- أُرِيدُ أَنْ **أَتَعَلَّمَ** — _Je veux apprendre._
+- لَنْ **يَذْهَبُوا** — _Ils n'iront pas._
 
-- أُرِيدُ أَنْ **أَتَعَلَّمَ**  
-  _Je veux apprendre._
+**الإِعْرَاب** : فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«لَنْ» وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ
 
-- لَنْ **يَذْهَبُوا**  
-  _Ils n'iront pas._
-
-**الإِعْرَاب · L'analyse** : فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«لَنْ» وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ  
 _Verbe au présent manṣūb par « lan » ; sa marque est la fatḥa._
 
 ### الفِعْلُ المُضَارِعُ المَجْزُومُ — Le verbe au présent sur le Jazm
 
 *عَرْشُ الجَزْمِ · Trône du Jazm*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- يُجْزَمُ الفِعْلُ المُضَارِعُ إِذَا جَاءَ قَبْلَهُ حَرْفُ جَزْمٍ.  
-  _Le verbe au présent est majzūm quand un ḥarf de jazm vient avant lui._
+يُجْزَمُ الفِعْلُ المُضَارِعُ إِذَا جَاءَ قَبْلَهُ حَرْفُ جَزْمٍ. مِنْ أَدَوَاتِ الجَزْمِ: لَمْ، لَمَّا، لَامُ الأَمْرِ، لَا النَّاهِيَةُ، وَأَدَوَاتُ الشَّرْطِ مِثْلُ «إِنْ». عَلَامَةُ جَزْمِهِ السُّكُونُ، أَوْ حَذْفُ النُّونِ، أَوْ حَذْفُ حَرْفِ العِلَّةِ.
 
-- مِنْ أَدَوَاتِ الجَزْمِ: لَمْ، لَمَّا، لَامُ الأَمْرِ، لَا النَّاهِيَةُ، وَأَدَوَاتُ الشَّرْطِ مِثْلُ «إِنْ».  
-  _Parmi les mots de jazm : lam, lammā, le lām de l'ordre, le lā de l'interdiction, et les mots de condition comme « in »._
+**La règle**
 
-- عَلَامَةُ جَزْمِهِ السُّكُونُ، أَوْ حَذْفُ النُّونِ، أَوْ حَذْفُ حَرْفِ العِلَّةِ.  
-  _Sa marque est le sukūn, la chute du nūn, ou la chute de la lettre faible._
+Le verbe au présent est majzūm quand un ḥarf de jazm vient avant lui. Parmi les mots de jazm : lam, lammā, le lām de l'ordre, le lā de l'interdiction, et les mots de condition comme « in ». Sa marque est le sukūn, la chute du nūn, ou la chute de la lettre faible.
 
 **أَمْثِلَة · Exemples**
 
-- لَمْ **يَذْهَبْ** زَيْدٌ  
-  _Zayd n'est pas allé._
+- لَمْ **يَذْهَبْ** زَيْدٌ — _Zayd n'est pas allé._
+- لَا **تَكْذِبْ** — _Ne mens pas._
+- لَمْ **يَدْعُ** أَحَدًا — _Il n'a appelé personne._
 
-- لَا **تَكْذِبْ**  
-  _Ne mens pas._
+**الإِعْرَاب** : فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ السُّكُونُ
 
-- لَمْ **يَدْعُ** أَحَدًا  
-  _Il n'a appelé personne._
-
-**الإِعْرَاب · L'analyse** : فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ السُّكُونُ  
 _Verbe au présent majzūm par « lam » ; sa marque est le sukūn._
 
 ### المَبْنِيُّ الَّذِي لَهُ مَحَلٌّ — Le roi sans couronne
 
 *فِي مَحَلٍّ · Le trône de son rôle, sans couronne*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- بَعْضُ الأَسْمَاءِ مَبْنِيَّةٌ: الضَّمَائِرُ، وَأَسْمَاءُ الإِشَارَةِ، وَالأَسْمَاءُ المَوْصُولَةُ، وَأَسْمَاءُ الاسْتِفْهَامِ.  
-  _Certains noms sont figés : les pronoms, les démonstratifs, les relatifs, les interrogatifs._
+بَعْضُ الأَسْمَاءِ مَبْنِيَّةٌ: الضَّمَائِرُ، وَأَسْمَاءُ الإِشَارَةِ، وَالأَسْمَاءُ المَوْصُولَةُ، وَأَسْمَاءُ الاسْتِفْهَامِ. آخِرُهَا لَا يَتَغَيَّرُ، وَلٰكِنْ لَهَا وَظِيفَةٌ فِي الجُمْلَةِ. نَقُولُ: مَبْنِيٌّ فِي مَحَلِّ رَفْعٍ، أَوْ نَصْبٍ، أَوْ جَرٍّ، حَسَبَ وَظِيفَتِهِ.
 
-- آخِرُهَا لَا يَتَغَيَّرُ، وَلٰكِنْ لَهَا وَظِيفَةٌ فِي الجُمْلَةِ.  
-  _Leur fin ne change pas, mais ils ont un rôle dans la phrase._
+**La règle**
 
-- نَقُولُ: مَبْنِيٌّ فِي مَحَلِّ رَفْعٍ، أَوْ نَصْبٍ، أَوْ جَرٍّ، حَسَبَ وَظِيفَتِهِ.  
-  _On dit : figé, à la place d'un rafʿ, d'un naṣb ou d'un jarr, selon son rôle._
+Certains noms sont figés : les pronoms, les démonstratifs, les relatifs, les interrogatifs. Leur fin ne change pas, mais ils ont un rôle dans la phrase. On dit : figé, à la place d'un rafʿ, d'un naṣb ou d'un jarr, selon son rôle.
 
 **أَمْثِلَة · Exemples**
 
-- **هٰذَا** كِتَابٌ  
-  _Ceci est un livre._
+- **هٰذَا** كِتَابٌ — _Ceci est un livre._
+- جَاءَ **الَّذِي** نَجَحَ — _Celui qui a réussi est venu._
+- **هُوَ** مُعَلِّمٌ — _Il est maître._
 
-- جَاءَ **الَّذِي** نَجَحَ  
-  _Celui qui a réussi est venu._
+**الإِعْرَاب** : اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ، مُبْتَدَأٌ
 
-- **هُوَ** مُعَلِّمٌ  
-  _Il est maître._
-
-**الإِعْرَاب · L'analyse** : اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ، مُبْتَدَأٌ  
 _Nom démonstratif figé sur le sukūn, à la place d'un rafʿ ; c'est le mubtadaʾ._
 
 ## Avancé · مُتَقَدِّم
@@ -606,311 +452,240 @@ _Nom démonstratif figé sur le sukūn, à la place d'un rafʿ ; c'est le mubtad
 
 *عَرْشُ النَّصْبِ · Trône du Naṣb*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- التَّمْيِيزُ اسْمٌ نَكِرَةٌ مَنْصُوبٌ يُوَضِّحُ شَيْئًا غَيْرَ وَاضِحٍ.  
-  _Le tamyīz est un nom indéfini manṣūb qui précise une chose floue._
+التَّمْيِيزُ اسْمٌ نَكِرَةٌ مَنْصُوبٌ يُوَضِّحُ شَيْئًا غَيْرَ وَاضِحٍ. يَأْتِي بَعْدَ العَدَدِ، أَوِ الوَزْنِ، أَوِ الكَيْلِ، أَوِ المِسَاحَةِ. مَعَ الأَعْدَادِ مِنْ أَحَدَ عَشَرَ إِلَى تِسْعَةٍ وَتِسْعِينَ: مُفْرَدٌ مَنْصُوبٌ. وَمِنْ ثَلَاثَةٍ إِلَى عَشَرَةٍ: جَمْعٌ مَجْرُورٌ، وَمَعَ مِائَةٍ وَأَلْفٍ: مُفْرَدٌ مَجْرُورٌ.
 
-- يَأْتِي بَعْدَ العَدَدِ، أَوِ الوَزْنِ، أَوِ الكَيْلِ، أَوِ المِسَاحَةِ.  
-  _Il vient après un nombre, un poids, une mesure ou une surface._
+**La règle**
 
-- مَعَ الأَعْدَادِ مِنْ أَحَدَ عَشَرَ إِلَى تِسْعَةٍ وَتِسْعِينَ: مُفْرَدٌ مَنْصُوبٌ.  
-  _Avec les nombres de 11 à 99 : singulier manṣūb._
-
-- وَمِنْ ثَلَاثَةٍ إِلَى عَشَرَةٍ: جَمْعٌ مَجْرُورٌ، وَمَعَ مِائَةٍ وَأَلْفٍ: مُفْرَدٌ مَجْرُورٌ.  
-  _De 3 à 10 : pluriel majrūr ; avec 100 et 1000 : singulier majrūr._
+Le tamyīz est un nom indéfini manṣūb qui précise une chose floue. Il vient après un nombre, un poids, une mesure ou une surface. Avec les nombres de 11 à 99 : singulier manṣūb. De 3 à 10 : pluriel majrūr ; avec 100 et 1000 : singulier majrūr.
 
 **أَمْثِلَة · Exemples**
 
-- اشْتَرَى الرَّجُلُ عِشْرِينَ **كِتَابًا**  
-  _L'homme a acheté vingt livres._
+- اشْتَرَى الرَّجُلُ عِشْرِينَ **كِتَابًا** — _L'homme a acheté vingt livres._
+- شَرِبْتُ لِتْرًا **حَلِيبًا** — _J'ai bu un litre de lait._
+- طَابَ زَيْدٌ **نَفْسًا** — _Zayd a l'âme bonne._
 
-- شَرِبْتُ لِتْرًا **حَلِيبًا**  
-  _J'ai bu un litre de lait._
+**الإِعْرَاب** : تَمْيِيزٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ
 
-- طَابَ زَيْدٌ **نَفْسًا**  
-  _Zayd a l'âme bonne._
-
-**الإِعْرَاب · L'analyse** : تَمْيِيزٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ  
 _Tamyīz manṣūb ; sa marque est la fatḥa visible._
 
 ### البَدَلُ — Le badal : le remplaçant
 
 *تَابِعٌ · Même trône que le mot d'avant*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- البَدَلُ اسْمٌ يَأْتِي بَعْدَ اسْمٍ آخَرَ لِيُوَضِّحَهُ أَوْ يَأْخُذَ مَكَانَهُ.  
-  _Le badal est un nom qui vient après un autre pour le préciser ou prendre sa place._
+البَدَلُ اسْمٌ يَأْتِي بَعْدَ اسْمٍ آخَرَ لِيُوَضِّحَهُ أَوْ يَأْخُذَ مَكَانَهُ. يَتْبَعُ مَا قَبْلَهُ فِي إِعْرَابِهِ. أَنْوَاعُهُ: بَدَلُ الكُلِّ مِنَ الكُلِّ، وَبَدَلُ البَعْضِ مِنَ الكُلِّ، وَبَدَلُ الاشْتِمَالِ.
 
-- يَتْبَعُ مَا قَبْلَهُ فِي إِعْرَابِهِ.  
-  _Il suit le mot d'avant dans son iʿrāb._
+**La règle**
 
-- أَنْوَاعُهُ: بَدَلُ الكُلِّ مِنَ الكُلِّ، وَبَدَلُ البَعْضِ مِنَ الكُلِّ، وَبَدَلُ الاشْتِمَالِ.  
-  _Ses types : le tout pour le tout, la partie pour le tout, et ce qui est contenu dans le mot._
+Le badal est un nom qui vient après un autre pour le préciser ou prendre sa place. Il suit le mot d'avant dans son iʿrāb. Ses types : le tout pour le tout, la partie pour le tout, et ce qui est contenu dans le mot.
 
 **أَمْثِلَة · Exemples**
 
-- جَاءَ الخَلِيفَةُ **عُمَرُ**  
-  _Le calife ʿUmar est venu._
+- جَاءَ الخَلِيفَةُ **عُمَرُ** — _Le calife ʿUmar est venu._
+- قَرَأْتُ الكِتَابَ **نِصْفَهُ** — _J'ai lu le livre, la moitié._
+- أَعْجَبَنِي الطَّالِبُ **أَدَبُهُ** — _L'élève m'a plu, sa politesse._
 
-- قَرَأْتُ الكِتَابَ **نِصْفَهُ**  
-  _J'ai lu le livre, la moitié._
+**الإِعْرَاب** : بَدَلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ
 
-- أَعْجَبَنِي الطَّالِبُ **أَدَبُهُ**  
-  _L'élève m'a plu, sa politesse._
-
-**الإِعْرَاب · L'analyse** : بَدَلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ  
 _Badal marfūʿ ; sa marque est la ḍamma visible._
 
 ### التَّوْكِيدُ — Le tawkīd : le renfort
 
 *تَابِعٌ · Même trône que le mot d'avant*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- التَّوْكِيدُ يُقَوِّي المَعْنَى وَيُزِيلُ الشَّكَّ.  
-  _Le tawkīd renforce le sens et enlève le doute._
+التَّوْكِيدُ يُقَوِّي المَعْنَى وَيُزِيلُ الشَّكَّ. أَلْفَاظُهُ: نَفْسٌ، عَيْنٌ، كُلٌّ، جَمِيعٌ، أَجْمَعُ، وَيَتَّصِلُ بِهَا ضَمِيرٌ يَعُودُ عَلَى المُؤَكَّدِ. يَتْبَعُ المُؤَكَّدَ فِي إِعْرَابِهِ.
 
-- أَلْفَاظُهُ: نَفْسٌ، عَيْنٌ، كُلٌّ، جَمِيعٌ، أَجْمَعُ، وَيَتَّصِلُ بِهَا ضَمِيرٌ يَعُودُ عَلَى المُؤَكَّدِ.  
-  _Ses mots : nafs, ʿayn, kull, jamīʿ, ajmaʿ, avec un pronom qui renvoie au mot renforcé._
+**La règle**
 
-- يَتْبَعُ المُؤَكَّدَ فِي إِعْرَابِهِ.  
-  _Il suit le mot renforcé dans son iʿrāb._
+Le tawkīd renforce le sens et enlève le doute. Ses mots : nafs, ʿayn, kull, jamīʿ, ajmaʿ, avec un pronom qui renvoie au mot renforcé. Il suit le mot renforcé dans son iʿrāb.
 
 **أَمْثِلَة · Exemples**
 
-- جَاءَ الطُّلَّابُ **كُلُّهُمْ**  
-  _Les élèves sont tous venus._
+- جَاءَ الطُّلَّابُ **كُلُّهُمْ** — _Les élèves sont tous venus._
+- قَابَلْتُ المُدِيرَ **نَفْسَهُ** — _J'ai rencontré le directeur lui-même._
+- مَرَرْتُ بِالقَوْمِ **كُلِّهِمْ** — _Je suis passé près de tous les gens._
 
-- قَابَلْتُ المُدِيرَ **نَفْسَهُ**  
-  _J'ai rencontré le directeur lui-même._
+**الإِعْرَاب** : تَوْكِيدٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ
 
-- مَرَرْتُ بِالقَوْمِ **كُلِّهِمْ**  
-  _Je suis passé près de tous les gens._
-
-**الإِعْرَاب · L'analyse** : تَوْكِيدٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ  
 _Tawkīd marfūʿ ; sa marque est la ḍamma visible._
 
 ### المَفْعُولُ المُطْلَقُ — Le mafʿūl muṭlaq : l'action répétée
 
 *عَرْشُ النَّصْبِ · Trône du Naṣb*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- المَفْعُولُ المُطْلَقُ مَصْدَرٌ مَنْصُوبٌ مِنْ لَفْظِ الفِعْلِ.  
-  _Le mafʿūl muṭlaq est un maṣdar manṣūb tiré du verbe lui-même._
+المَفْعُولُ المُطْلَقُ مَصْدَرٌ مَنْصُوبٌ مِنْ لَفْظِ الفِعْلِ. يَأْتِي لِتَأْكِيدِ الفِعْلِ، أَوْ لِبَيَانِ نَوْعِهِ، أَوْ لِبَيَانِ عَدَدِهِ.
 
-- يَأْتِي لِتَأْكِيدِ الفِعْلِ، أَوْ لِبَيَانِ نَوْعِهِ، أَوْ لِبَيَانِ عَدَدِهِ.  
-  _Il sert à renforcer l'action, à dire comment elle s'est faite, ou combien de fois._
+**La règle**
+
+Le mafʿūl muṭlaq est un maṣdar manṣūb tiré du verbe lui-même. Il sert à renforcer l'action, à dire comment elle s'est faite, ou combien de fois.
 
 **أَمْثِلَة · Exemples**
 
-- فَرِحَ الوَلَدُ **فَرَحًا** شَدِيدًا  
-  _Le garçon s'est beaucoup réjoui._
+- فَرِحَ الوَلَدُ **فَرَحًا** شَدِيدًا — _Le garçon s'est beaucoup réjoui._
+- نَامَ الطِّفْلُ **نَوْمًا** عَمِيقًا — _L'enfant a dormi profondément._
+- ضَرَبْتُ الكُرَةَ **ضَرْبَتَيْنِ** — _J'ai frappé le ballon deux fois._
 
-- نَامَ الطِّفْلُ **نَوْمًا** عَمِيقًا  
-  _L'enfant a dormi profondément._
+**الإِعْرَاب** : مَفْعُولٌ مُطْلَقٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ
 
-- ضَرَبْتُ الكُرَةَ **ضَرْبَتَيْنِ**  
-  _J'ai frappé le ballon deux fois._
-
-**الإِعْرَاب · L'analyse** : مَفْعُولٌ مُطْلَقٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ  
 _Mafʿūl muṭlaq manṣūb ; sa marque est la fatḥa visible._
 
 ### المَفْعُولُ لِأَجْلِهِ — Le mafʿūl li-ajlih : la raison
 
 *عَرْشُ النَّصْبِ · Trône du Naṣb*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- المَفْعُولُ لِأَجْلِهِ مَصْدَرٌ مَنْصُوبٌ يُبَيِّنُ سَبَبَ الفِعْلِ.  
-  _Le mafʿūl li-ajlih est un maṣdar manṣūb qui dit la raison de l'action._
+المَفْعُولُ لِأَجْلِهِ مَصْدَرٌ مَنْصُوبٌ يُبَيِّنُ سَبَبَ الفِعْلِ. نَجِدُهُ بِالسُّؤَالِ: لِمَاذَا؟
 
-- نَجِدُهُ بِالسُّؤَالِ: لِمَاذَا؟  
-  _On le trouve avec la question : pourquoi ?_
+**La règle**
+
+Le mafʿūl li-ajlih est un maṣdar manṣūb qui dit la raison de l'action. On le trouve avec la question : pourquoi ?
 
 **أَمْثِلَة · Exemples**
 
-- وَقَفَ الجُنُودُ **احْتِرَامًا**  
-  _Les soldats se sont levés par respect._
+- وَقَفَ الجُنُودُ **احْتِرَامًا** — _Les soldats se sont levés par respect._
+- سَافَرْتُ **طَلَبًا** لِلْعِلْمِ — _J'ai voyagé pour chercher la science._
+- سَكَتَ الطَّالِبُ **أَدَبًا** — _L'élève s'est tu par politesse._
 
-- سَافَرْتُ **طَلَبًا** لِلْعِلْمِ  
-  _J'ai voyagé pour chercher la science._
+**الإِعْرَاب** : مَفْعُولٌ لِأَجْلِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ
 
-- سَكَتَ الطَّالِبُ **أَدَبًا**  
-  _L'élève s'est tu par politesse._
-
-**الإِعْرَاب · L'analyse** : مَفْعُولٌ لِأَجْلِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ  
 _Mafʿūl li-ajlih manṣūb ; sa marque est la fatḥa visible._
 
 ### المَفْعُولُ مَعَهُ — Le mafʿūl maʿahu : « avec »
 
 *عَرْشُ النَّصْبِ · Trône du Naṣb*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- المَفْعُولُ مَعَهُ اسْمٌ مَنْصُوبٌ يَأْتِي بَعْدَ وَاوٍ بِمَعْنَى «مَعَ».  
-  _Le mafʿūl maʿahu est un nom manṣūb qui vient après un wāw qui veut dire « avec »._
+المَفْعُولُ مَعَهُ اسْمٌ مَنْصُوبٌ يَأْتِي بَعْدَ وَاوٍ بِمَعْنَى «مَعَ». يَدُلُّ عَلَى مَا صَاحَبَ الفِعْلَ.
 
-- يَدُلُّ عَلَى مَا صَاحَبَ الفِعْلَ.  
-  _Il indique ce qui accompagne l'action._
+**La règle**
+
+Le mafʿūl maʿahu est un nom manṣūb qui vient après un wāw qui veut dire « avec ». Il indique ce qui accompagne l'action.
 
 **أَمْثِلَة · Exemples**
 
-- سِرْتُ وَ**النَّهْرَ**  
-  _J'ai marché le long du fleuve._
+- سِرْتُ وَ**النَّهْرَ** — _J'ai marché le long du fleuve._
+- اسْتَيْقَظْتُ وَ**طُلُوعَ** الشَّمْسِ — _Je me suis réveillé avec le lever du soleil._
+- جَاءَ الأَمِيرُ وَ**الجَيْشَ** — _L'émir est venu avec l'armée._
 
-- اسْتَيْقَظْتُ وَ**طُلُوعَ** الشَّمْسِ  
-  _Je me suis réveillé avec le lever du soleil._
+**الإِعْرَاب** : مَفْعُولٌ مَعَهُ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ
 
-- جَاءَ الأَمِيرُ وَ**الجَيْشَ**  
-  _L'émir est venu avec l'armée._
-
-**الإِعْرَاب · L'analyse** : مَفْعُولٌ مَعَهُ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ  
 _Mafʿūl maʿahu manṣūb ; sa marque est la fatḥa visible._
 
 ### المُنَادَى — Le munādā : celui qu'on appelle
 
 *عَرْشُ النَّصْبِ · Trône du Naṣb*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- المُنَادَى اسْمٌ يَأْتِي بَعْدَ حَرْفِ نِدَاءٍ مِثْلِ «يَا».  
-  _Le munādā est le nom qui vient après un ḥarf d'appel comme « yā »._
+المُنَادَى اسْمٌ يَأْتِي بَعْدَ حَرْفِ نِدَاءٍ مِثْلِ «يَا». إِذَا كَانَ مُضَافًا أَوْ نَكِرَةً غَيْرَ مَقْصُودَةٍ، فَهُوَ مَنْصُوبٌ. وَإِذَا كَانَ عَلَمًا مُفْرَدًا أَوْ نَكِرَةً مَقْصُودَةً، فَهُوَ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ نَصْبٍ.
 
-- إِذَا كَانَ مُضَافًا أَوْ نَكِرَةً غَيْرَ مَقْصُودَةٍ، فَهُوَ مَنْصُوبٌ.  
-  _S'il est muḍāf, ou un indéfini qui ne vise personne en particulier, il est manṣūb._
+**La règle**
 
-- وَإِذَا كَانَ عَلَمًا مُفْرَدًا أَوْ نَكِرَةً مَقْصُودَةً، فَهُوَ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ نَصْبٍ.  
-  _S'il est un prénom seul ou un indéfini visé, il est figé sur la ḍamma, à la place d'un naṣb._
+Le munādā est le nom qui vient après un ḥarf d'appel comme « yā ». S'il est muḍāf, ou un indéfini qui ne vise personne en particulier, il est manṣūb. S'il est un prénom seul ou un indéfini visé, il est figé sur la ḍamma, à la place d'un naṣb.
 
 **أَمْثِلَة · Exemples**
 
-- يَا **عَبْدَ** اللهِ  
-  _Ô ʿAbdallāh !_
+- يَا **عَبْدَ** اللهِ — _Ô ʿAbdallāh !_
+- يَا **طَالِبَ** العِلْمِ — _Ô chercheur de science !_
+- يَا **مُحَمَّدُ** — _Ô Muḥammad !_
 
-- يَا **طَالِبَ** العِلْمِ  
-  _Ô chercheur de science !_
+**الإِعْرَاب** : مُنَادًى مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ
 
-- يَا **مُحَمَّدُ**  
-  _Ô Muḥammad !_
-
-**الإِعْرَاب · L'analyse** : مُنَادًى مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ  
 _Munādā manṣūb ; sa marque est la fatḥa visible._
 
 ### المُسْتَثْنَى — Le mustathnā : l'exception
 
 *عَرْشُ النَّصْبِ · Trône du Naṣb*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- المُسْتَثْنَى اسْمٌ يَأْتِي بَعْدَ أَدَاةِ اسْتِثْنَاءٍ، وَهُوَ خَارِجٌ عَنْ حُكْمِ مَا قَبْلَهُ.  
-  _Le mustathnā vient après un mot d'exception ; il est exclu de ce qui est dit avant._
+المُسْتَثْنَى اسْمٌ يَأْتِي بَعْدَ أَدَاةِ اسْتِثْنَاءٍ، وَهُوَ خَارِجٌ عَنْ حُكْمِ مَا قَبْلَهُ. بَعْدَ «إِلَّا» يُنْصَبُ إِذَا كَانَ الكَلَامُ تَامًّا مُثْبَتًا. وَبَعْدَ «غَيْر» وَ«سِوَى» يَكُونُ مَجْرُورًا لِأَنَّهُ مُضَافٌ إِلَيْهِ.
 
-- بَعْدَ «إِلَّا» يُنْصَبُ إِذَا كَانَ الكَلَامُ تَامًّا مُثْبَتًا.  
-  _Après « illā », il est manṣūb quand la phrase est complète et affirmative._
+**La règle**
 
-- وَبَعْدَ «غَيْر» وَ«سِوَى» يَكُونُ مَجْرُورًا لِأَنَّهُ مُضَافٌ إِلَيْهِ.  
-  _Après « ghayr » et « siwā », il est majrūr car il est muḍāf ilayh._
+Le mustathnā vient après un mot d'exception ; il est exclu de ce qui est dit avant. Après « illā », il est manṣūb quand la phrase est complète et affirmative. Après « ghayr » et « siwā », il est majrūr car il est muḍāf ilayh.
 
 **أَمْثِلَة · Exemples**
 
-- نَجَحَ الطُّلَّابُ إِلَّا **خَالِدًا**  
-  _Les élèves ont réussi, sauf Khālid._
+- نَجَحَ الطُّلَّابُ إِلَّا **خَالِدًا** — _Les élèves ont réussi, sauf Khālid._
+- حَضَرَ القَوْمُ إِلَّا **زَيْدًا** — _Les gens sont venus, sauf Zayd._
+- جَاءَ الطُّلَّابُ غَيْرَ **سَعِيدٍ** — _Les élèves sont venus, sauf Saʿīd._
 
-- حَضَرَ القَوْمُ إِلَّا **زَيْدًا**  
-  _Les gens sont venus, sauf Zayd._
+**الإِعْرَاب** : مُسْتَثْنًى بِإِلَّا مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ
 
-- جَاءَ الطُّلَّابُ غَيْرَ **سَعِيدٍ**  
-  _Les élèves sont venus, sauf Saʿīd._
-
-**الإِعْرَاب · L'analyse** : مُسْتَثْنًى بِإِلَّا مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ  
 _Mustathnā par illā, manṣūb ; sa marque est la fatḥa visible._
 
 ### اسْمُ لَا النَّافِيَةِ لِلْجِنْسِ — Le nom de lā qui nie toute l'espèce
 
 *عَرْشُ النَّصْبِ · Trône du Naṣb*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- «لَا» النَّافِيَةُ لِلْجِنْسِ تَنْفِي عَنْ كُلِّ الجِنْسِ: لَا يُوجَدُ أَحَدٌ مِنْهُ.  
-  _Le lā qui nie l'espèce nie pour toute l'espèce : il n'y en a aucun._
+«لَا» النَّافِيَةُ لِلْجِنْسِ تَنْفِي عَنْ كُلِّ الجِنْسِ: لَا يُوجَدُ أَحَدٌ مِنْهُ. تَعْمَلُ عَمَلَ «إِنَّ»: تَنْصِبُ الاسْمَ وَتَرْفَعُ الخَبَرَ. إِذَا كَانَ اسْمُهَا كَلِمَةً وَاحِدَةً، بُنِيَ عَلَى الفَتْحِ فِي مَحَلِّ نَصْبٍ.
 
-- تَعْمَلُ عَمَلَ «إِنَّ»: تَنْصِبُ الاسْمَ وَتَرْفَعُ الخَبَرَ.  
-  _Il agit comme inna : son nom au naṣb, son khabar au rafʿ._
+**La règle**
 
-- إِذَا كَانَ اسْمُهَا كَلِمَةً وَاحِدَةً، بُنِيَ عَلَى الفَتْحِ فِي مَحَلِّ نَصْبٍ.  
-  _Si son nom est un seul mot, il est figé sur la fatḥa, à la place d'un naṣb._
+Le lā qui nie l'espèce nie pour toute l'espèce : il n'y en a aucun. Il agit comme inna : son nom au naṣb, son khabar au rafʿ. Si son nom est un seul mot, il est figé sur la fatḥa, à la place d'un naṣb.
 
 **أَمْثِلَة · Exemples**
 
-- لَا **رَجُلَ** فِي البَيْتِ  
-  _Il n'y a aucun homme dans la maison._
+- لَا **رَجُلَ** فِي البَيْتِ — _Il n'y a aucun homme dans la maison._
+- لَا **طَالِبَ** غَائِبٌ — _Aucun élève n'est absent._
+- لَا **إِلٰهَ** إِلَّا اللهُ — _Il n'y a de divinité qu'Allah._
 
-- لَا **طَالِبَ** غَائِبٌ  
-  _Aucun élève n'est absent._
+**الإِعْرَاب** : اسْمُ لَا مَبْنِيٌّ عَلَى الفَتْحِ فِي مَحَلِّ نَصْبٍ
 
-- لَا **إِلٰهَ** إِلَّا اللهُ  
-  _Il n'y a de divinité qu'Allah._
-
-**الإِعْرَاب · L'analyse** : اسْمُ لَا مَبْنِيٌّ عَلَى الفَتْحِ فِي مَحَلِّ نَصْبٍ  
 _Ism lā figé sur la fatḥa, à la place d'un naṣb._
 
 ### مَفْعُولَا ظَنَّ وَأَخَوَاتِهَا — Les deux mafʿūl de ẓanna et ses sœurs
 
 *عَرْشُ النَّصْبِ · Trône du Naṣb*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- «ظَنَّ» وَأَخَوَاتُهَا تَدْخُلُ عَلَى المُبْتَدَإِ وَالخَبَرِ، فَتَنْصِبُهُمَا مَعًا.  
-  _Ẓanna et ses sœurs entrent sur le mubtadaʾ et le khabar, et les mettent tous les deux au naṣb._
+«ظَنَّ» وَأَخَوَاتُهَا تَدْخُلُ عَلَى المُبْتَدَإِ وَالخَبَرِ، فَتَنْصِبُهُمَا مَعًا. يُسَمَّى الأَوَّلُ مَفْعُولًا بِهِ أَوَّلَ، وَالثَّانِي مَفْعُولًا بِهِ ثَانِيًا. أَخَوَاتُهَا: حَسِبَ، خَالَ، زَعَمَ، رَأَى، عَلِمَ، وَجَدَ، اتَّخَذَ، جَعَلَ.
 
-- يُسَمَّى الأَوَّلُ مَفْعُولًا بِهِ أَوَّلَ، وَالثَّانِي مَفْعُولًا بِهِ ثَانِيًا.  
-  _Le premier s'appelle 1er mafʿūl bih, le second 2e mafʿūl bih._
+**La règle**
 
-- أَخَوَاتُهَا: حَسِبَ، خَالَ، زَعَمَ، رَأَى، عَلِمَ، وَجَدَ، اتَّخَذَ، جَعَلَ.  
-  _Ses sœurs : ḥasiba, khāla, zaʿama, raʾā, ʿalima, wajada, ittakhadha, jaʿala._
+Ẓanna et ses sœurs entrent sur le mubtadaʾ et le khabar, et les mettent tous les deux au naṣb. Le premier s'appelle 1er mafʿūl bih, le second 2e mafʿūl bih. Ses sœurs : ḥasiba, khāla, zaʿama, raʾā, ʿalima, wajada, ittakhadha, jaʿala.
 
 **أَمْثِلَة · Exemples**
 
-- ظَنَّ الرَّجُلُ **الجَوَّ** **بَارِدًا**  
-  _L'homme a pensé que le temps était froid._
+- ظَنَّ الرَّجُلُ **الجَوَّ** **بَارِدًا** — _L'homme a pensé que le temps était froid._
+- حَسِبْتُ **الدَّرْسَ** **سَهْلًا** — _J'ai cru la leçon facile._
+- وَجَدْتُ **العِلْمَ** **نَافِعًا** — _J'ai trouvé la science utile._
 
-- حَسِبْتُ **الدَّرْسَ** **سَهْلًا**  
-  _J'ai cru la leçon facile._
+**الإِعْرَاب** : مَفْعُولٌ بِهِ أَوَّلُ مَنْصُوبٌ · مَفْعُولٌ بِهِ ثَانٍ مَنْصُوبٌ
 
-- وَجَدْتُ **العِلْمَ** **نَافِعًا**  
-  _J'ai trouvé la science utile._
-
-**الإِعْرَاب · L'analyse** : مَفْعُولٌ بِهِ أَوَّلُ مَنْصُوبٌ · مَفْعُولٌ بِهِ ثَانٍ مَنْصُوبٌ  
 _1er mafʿūl bih manṣūb · 2e mafʿūl bih manṣūb._
 
 ### الجُمْلَةُ الَّتِي لَهَا مَحَلٌّ — La phrase qui occupe un trône
 
 *فِي مَحَلٍّ · Le trône de son rôle, sans couronne*
 
-**القَاعِدَة · La règle**
+**القَاعِدَة**
 
-- قَدْ تَأْخُذُ جُمْلَةٌ كَامِلَةٌ وَظِيفَةَ كَلِمَةٍ وَاحِدَةٍ.  
-  _Une phrase entière peut avoir le rôle d'un seul mot._
+قَدْ تَأْخُذُ جُمْلَةٌ كَامِلَةٌ وَظِيفَةَ كَلِمَةٍ وَاحِدَةٍ. تَكُونُ خَبَرًا، أَوْ حَالًا، أَوْ نَعْتًا، أَوْ مَفْعُولًا بِهِ، أَوْ مُضَافًا إِلَيْهِ. نَقُولُ: الجُمْلَةُ فِي مَحَلِّ رَفْعٍ، أَوْ نَصْبٍ، أَوْ جَرٍّ.
 
-- تَكُونُ خَبَرًا، أَوْ حَالًا، أَوْ نَعْتًا، أَوْ مَفْعُولًا بِهِ، أَوْ مُضَافًا إِلَيْهِ.  
-  _Elle peut être khabar, ḥāl, naʿt, mafʿūl bih ou muḍāf ilayh._
+**La règle**
 
-- نَقُولُ: الجُمْلَةُ فِي مَحَلِّ رَفْعٍ، أَوْ نَصْبٍ، أَوْ جَرٍّ.  
-  _On dit : la phrase est à la place d'un rafʿ, d'un naṣb ou d'un jarr._
+Une phrase entière peut avoir le rôle d'un seul mot. Elle peut être khabar, ḥāl, naʿt, mafʿūl bih ou muḍāf ilayh. On dit : la phrase est à la place d'un rafʿ, d'un naṣb ou d'un jarr.
 
 **أَمْثِلَة · Exemples**
 
-- الطَّالِبُ **يَكْتُبُ الدَّرْسَ**  
-  _L'élève écrit la leçon._
+- الطَّالِبُ **يَكْتُبُ الدَّرْسَ** — _L'élève écrit la leçon._
+- جَاءَ زَيْدٌ **يَضْحَكُ** — _Zayd est venu en riant._
+- رَأَيْتُ رَجُلًا **يَقْرَأُ** — _J'ai vu un homme qui lisait._
 
-- جَاءَ زَيْدٌ **يَضْحَكُ**  
-  _Zayd est venu en riant._
+**الإِعْرَاب** : الجُمْلَةُ الفِعْلِيَّةُ فِي مَحَلِّ رَفْعٍ خَبَرٌ
 
-- رَأَيْتُ رَجُلًا **يَقْرَأُ**  
-  _J'ai vu un homme qui lisait._
-
-**الإِعْرَاب · L'analyse** : الجُمْلَةُ الفِعْلِيَّةُ فِي مَحَلِّ رَفْعٍ خَبَرٌ  
 _La phrase verbale est à la place d'un rafʿ ; c'est le khabar._
