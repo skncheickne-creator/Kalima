@@ -1,6 +1,7 @@
 // Serveur de Kalima.
 // - /api/prof     : vérifie le code professeur (secret TEACHER_CODE).
 // - /api/corrige  : Claude prépare le corrigé complet d'une phrase (espace professeur).
+// - /api/lire     : Claude lit une phrase écrite au stylet (espace professeur).
 // - /api/tableau  : Claude lit l'écriture au stylet et corrige l'analyse (espace professeur).
 // Secrets à régler dans Cloudflare : TEACHER_CODE, ANTHROPIC_API_KEY. Facultatif : CLAUDE_MODEL.
 
@@ -134,6 +135,20 @@ export default {
           messages: [{ role: "user", content: `Phrase : ${words.join(" ")}\nMots, dans l'ordre (un élément par mot, garde-les tels quels) :\n${words.map((w, i) => `${i + 1}. ${w}`).join("\n")}\n${body.fr ? "Traduction donnée par le professeur : " + String(body.fr).slice(0, 300) : ""}` }],
         });
         return json({ ok: true, mots: out.mots || [] });
+      }
+
+      if (url.pathname === "/api/lire") {
+        const img = String(body.image || "");
+        const m = img.match(/^data:(image\/(?:png|jpeg));base64,(.+)$/);
+        if (!m) return json({ ok: false, error: "image" }, 400);
+        if (m[2].length > 6_000_000) return json({ ok: false, error: "trop-grand" }, 413);
+        const out = await claude(env, {
+          system: "Tu lis une phrase arabe écrite à la main au stylet par un professeur de grammaire. Recopie-la exactement, mot pour mot, entièrement vocalisée : garde les voyelles écrites, et ajoute les voyelles justes là où elles manquent, selon la grammaire de la phrase. Sépare les mots par une espace et n'ajoute ni ne retire aucun mot. Si un mot est illisible, signale-le dans la remarque plutôt que de deviner.",
+          tools: [{ name: "phrase_lue", description: "La phrase lue.", input_schema: { type: "object", properties: { phrase: { type: "string", description: "La phrase arabe vocalisée." }, remarque: { type: "string", description: "En français, vide si tout est clair ; sinon ce qui était difficile à lire." } }, required: ["phrase", "remarque"] } }],
+          tool_choice: { type: "tool", name: "phrase_lue" },
+          messages: [{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: m[1], data: m[2] } }, { type: "text", text: "Lis cette phrase." }] }],
+        });
+        return json({ ok: true, phrase: out.phrase || "", remarque: out.remarque || "" });
       }
 
       if (url.pathname === "/api/tableau") {

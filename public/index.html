@@ -216,6 +216,8 @@ html.isprof .prof-link{display:inline-flex!important}
 .pad{position:relative;height:clamp(320px,55vh,620px);background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none}
 .pad canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
 .pad:fullscreen{height:100%;border-radius:0}
+.wbox{display:flex;flex-direction:column;gap:8px;background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:10px}
+#wpad{height:clamp(200px,32vh,340px)}
 .sm.main2{background:var(--gold);color:var(--navy);border-color:var(--gold)}
 .bres{display:flex;flex-direction:column;gap:8px}
 .bres .tx{font-family:Amiri,serif;font-size:20px;line-height:1.7;direction:rtl;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:8px 12px;white-space:pre-wrap}
@@ -237,6 +239,20 @@ html.isprof .prof-link{display:inline-flex!important}
 <details class="prof prof-only" id="prof" open><summary><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span><span class="ar">مَسَاحَةُ الأُسْتَاذ</span> · Espace professeur : écrire mes phrases</span></summary><div class="pb">
 <p class="muted">Écris une phrase en séparant les mots par des espaces, puis touche « Préparer le corrigé avec Claude » : le trône et l'analyse (الإِعْرَاب) de chaque mot se remplissent, et l'appli pourra corriger les élèves. Tu peux tout modifier à la main. Ce que tu laisses vide, vous le corrigez ensemble en direct. Les phrases restent enregistrées sur cet appareil.</p>
 <label for="pText"><span><span class="ar">الجُمْلَة</span> · Phrase en arabe</span><textarea id="pText" dir="rtl" placeholder="ذَهَبَ الوَلَدُ إِلَى المَدْرَسَةِ"></textarea></label>
+<div class="wbox"><b><span class="ar">أَوِ اكْتُبْهَا بِالقَلَم</span> · Ou écris ta phrase au stylet</b>
+<div class="tools2" id="wtools">
+<span class="sw"><button class="dot" data-col="#000000" aria-label="Noir" style="--d:#000000"></button><button class="dot" data-col="#0e1a3a" aria-label="Bleu nuit" aria-pressed="true" style="--d:#0e1a3a"></button><button class="dot" data-col="#c9a45c" aria-label="Or" style="--d:#c9a45c"></button><button class="dot" data-col="#1f4fa3" aria-label="Bleu (Rafʿ)" style="--d:#1f4fa3"></button><button class="dot" data-col="#b4530a" aria-label="Orange (Naṣb)" style="--d:#b4530a"></button><button class="dot" data-col="#1e6b52" aria-label="Vert (Jarr)" style="--d:#1e6b52"></button><button class="dot" data-col="#7a2e8c" aria-label="Violet (Jazm)" style="--d:#7a2e8c"></button><button class="dot" data-col="#b42318" aria-label="Rouge" style="--d:#b42318"></button></span>
+<label class="sz"><span>Épaisseur</span><input type="range" id="wsize" min="1" max="16" value="4"></label>
+<button class="sm" id="werase" aria-pressed="false"><span class="ar">مِمْحَاة</span> · Gomme</button>
+<button class="sm" id="wundo"><span class="ar">تَرَاجُع</span> · Annuler</button>
+<button class="sm" id="wclear"><span class="ar">امْسَحِ الكُلّ</span> · Tout effacer</button>
+<button class="sm" id="wfull"><span class="ar">مِلْءُ الشَّاشَة</span> · Plein écran</button>
+<button class="sm main2" id="wact"><span class="ar">اقْرَأْ جُمْلَتِي</span> · Lire ma phrase avec Claude</button>
+
+</div>
+<div class="pad" id="wpad"><canvas id="wcv" aria-hidden="true"></canvas><canvas id="wcv2" aria-label="Tableau pour écrire au stylet"></canvas></div>
+<div class="bres" id="wres" aria-live="polite"></div>
+</div>
 <label for="pFr"><span><span class="ar">التَّرْجَمَة</span> · Traduction (facultatif)</span><input id="pFr" type="text" autocomplete="off"></label>
 <div id="pWords" class="fb"></div>
 <div class="acts"><button class="btn" id="pAI" type="button"><span class="ar">أَعِدَّ التَّصْحِيحَ</span> · Préparer le corrigé avec Claude</button></div>
@@ -258,10 +274,10 @@ html.isprof .prof-link{display:inline-flex!important}
 <button class="sm" id="bundo"><span class="ar">تَرَاجُع</span> · Annuler</button>
 <button class="sm" id="bclear"><span class="ar">امْسَحِ الكُلّ</span> · Tout effacer</button>
 <button class="sm" id="bfull"><span class="ar">مِلْءُ الشَّاشَة</span> · Plein écran</button>
-<button class="sm main2" id="bcheck"><span class="ar">تَحَقَّقْ مِنَ السَّبُّورَة</span> · Vérifier le tableau avec Claude</button>
+<button class="sm main2" id="bact"><span class="ar">تَحَقَّقْ مِنَ السَّبُّورَة</span> · Vérifier le tableau avec Claude</button>
 <button class="sm" id="bsave"><span class="ar">احْفَظْ</span> · Enregistrer l'image</button>
 </div>
-<div class="pad" id="pad"><canvas id="cv" aria-hidden="true"></canvas><canvas id="cv2" aria-label="Tableau pour écrire au stylet"></canvas></div>
+<div class="pad" id="bpad"><canvas id="bcv" aria-hidden="true"></canvas><canvas id="bcv2" aria-label="Tableau pour écrire au stylet"></canvas></div>
 <div class="bres" id="bres" aria-live="polite"></div>
 <p class="muted" style="font-size:14px">Écris directement avec le stylet de ta tablette Wacom (ou la souris, ou le doigt). La pression du stylet change l'épaisseur du trait.</p>
 </div></details>
@@ -597,15 +613,9 @@ if(!r.ok||!d.ok)throw new Error(d.message?"Claude : "+d.message:"Impossible de j
 $("#pAI").addEventListener("click",async()=>{if(!draft.length){$("#pMsg").textContent="Écris d'abord une phrase.";return}const b=$("#pAI");b.disabled=true;$("#pMsg").textContent="Claude prépare le corrigé…";
 try{const d=await api("/api/corrige",{words:draft.map(x=>x[0]),fr:$("#pFr").value.trim()});(d.mots||[]).forEach((m,i)=>{if(!draft[i])return;draft[i]=[draft[i][0],m.trone||"",m.explication||"",m.nature||"",m.role==="autre"?"":(m.role||""),m.couronne||"",m.harf||"",m.irab||""]});drawDraft();$("#pMsg").textContent="Corrigé prêt. Relis-le, modifie si besoin, puis affiche la phrase."}
 catch(e){$("#pMsg").textContent=e.message}finally{b.disabled=false}});
-$("#bcheck").addEventListener("click",async()=>{const out=$("#bres"),b=$("#bcheck");if(!strokes.length){out.textContent="Le tableau est vide.";return}b.disabled=true;out.textContent="Claude lit le tableau…";
-try{const k=Math.min(1,1568/cv.width),c=document.createElement("canvas");c.width=Math.round(cv.width*k);c.height=Math.round(cv.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,0,c.width,c.height);
-const sent=EX[lv]&&EX[lv][ix];const words=sent?sent.w.map(w=>w[0]):[];const corriges=sent?sent.w.map((w,i)=>model(sent,i)):[];
-const d=await api("/api/tableau",{image:c.toDataURL("image/png"),words,corriges});
-const VC={juste:["var(--ok)","Juste"],partiel:["var(--N)","Incomplet"],faux:["var(--ko)","Faux"],absent:["var(--mute)","Pas écrit"]};
-out.innerHTML=`<b><span class="ar">مَا كُتِبَ</span> · Ce que Claude a lu</b><div class="tx">${esc(d.transcription)}</div>`+(d.mots||[]).map(m=>{const v=VC[m.verdict]||VC.absent;return `<div class="vw" style="--c:${v[0]}"><span class="ar">${esc(m.mot)}</span><span class="vd">${v[1]}</span><span></span><span>${esc(m.remarque)}</span></div>`}).join("")+`<p><b>Bilan :</b> ${esc(d.bilan)}</p>`}
-catch(e){out.textContent=e.message}finally{b.disabled=false}});
-/* ---- Tableau au stylet : encre lissée, épaisseur selon la pression ---- */
-const cv=$("#cv"),cx=cv.getContext("2d"),lv2=$("#cv2"),lx=lv2.getContext("2d");let strokes=[],cur=null,col="#0e1a3a",erase=false;
+
+/* ---- Tableaux au stylet : encre lissée, épaisseur selon la pression ---- */
+function makeBoard(x){const cv=$("#"+x+"cv"),cx=cv.getContext("2d"),lv2=$("#"+x+"cv2"),lx=lv2.getContext("2d");let strokes=[],cur=null,col="#0e1a3a",erase=false;
 function fit(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;[cv,lv2].forEach(c=>{c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)});[cx,lx].forEach(c=>c.setTransform(d,0,0,d,0,0));redraw()}
 const wid=(st,p)=>st.e?st.w*4:st.w*(0.3+p*1.4);
 function paint(c,st){const P=st.pts,n=P.length;if(!n)return;c.globalCompositeOperation=st.e?"destination-out":"source-over";c.fillStyle=st.c;
@@ -620,18 +630,31 @@ function redraw(){cx.clearRect(0,0,cv.width,cv.height);strokes.forEach(st=>paint
 const raw=e=>{const r=lv2.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,p:e.pointerType==="pen"?Math.max(.05,e.pressure||.5):.5}};
 function add(q){const P=cur.pts,l=P[P.length-1];const s={x:l.x+(q.x-l.x)*.6,y:l.y+(q.y-l.y)*.6,p:l.p+(q.p-l.p)*.3};if(Math.hypot(s.x-l.x,s.y-l.y)<.7)return;P.push(s)}
 function show(){if(cur.e){redraw();paint(cx,cur)}else{lx.clearRect(0,0,lv2.width,lv2.height);paint(lx,cur)}}
-lv2.addEventListener("pointerdown",e=>{e.preventDefault();lv2.setPointerCapture(e.pointerId);const q=raw(e);cur={c:col,w:+$("#bsize").value,e:erase||(e.buttons&32)===32,pts:[q]};show()});
+lv2.addEventListener("pointerdown",e=>{e.preventDefault();lv2.setPointerCapture(e.pointerId);const q=raw(e);cur={c:col,w:+$("#"+x+"size").value,e:erase||(e.buttons&32)===32,pts:[q]};show()});
 lv2.addEventListener("pointermove",e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs)add(raw(ev));show()});
 const end=()=>{if(!cur)return;strokes.push(cur);cur=null;lx.clearRect(0,0,lv2.width,lv2.height);redraw()};
 lv2.addEventListener("pointerup",end);lv2.addEventListener("pointercancel",end);lv2.addEventListener("lostpointercapture",end);
-$("#btools").addEventListener("click",e=>{const d=e.target.closest(".dot");if(d){col=d.dataset.col;erase=false;$("#berase").setAttribute("aria-pressed","false");document.querySelectorAll(".dot").forEach(x=>x.setAttribute("aria-pressed",x===d))}});
-$("#berase").addEventListener("click",()=>{erase=!erase;$("#berase").setAttribute("aria-pressed",erase)});
-$("#bundo").addEventListener("click",()=>{strokes.pop();redraw()});
-$("#bclear").addEventListener("click",()=>{strokes=[];redraw()});
-$("#bfull").addEventListener("click",()=>{const p=$("#pad");try{(document.fullscreenElement?document.exitFullscreen():p.requestFullscreen()).catch(()=>{})}catch(err){}});
-$("#bsave").addEventListener("click",()=>{const c=document.createElement("canvas");c.width=cv.width;c.height=cv.height;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,0);const a=document.createElement("a");a.download="kalima-tableau.png";a.href=c.toDataURL("image/png");a.click()});
-const ro=new ResizeObserver(fit);ro.observe($("#pad"));
-document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="z"&&document.activeElement===document.body){strokes.pop();redraw()}});
+$("#"+x+"tools").addEventListener("click",e=>{const d=e.target.closest(".dot");if(d){col=d.dataset.col;erase=false;$("#"+x+"erase").setAttribute("aria-pressed","false");$("#"+x+"tools").querySelectorAll(".dot").forEach(y=>y.setAttribute("aria-pressed",y===d))}});
+$("#"+x+"erase").addEventListener("click",()=>{erase=!erase;$("#"+x+"erase").setAttribute("aria-pressed",erase)});
+$("#"+x+"undo").addEventListener("click",()=>{strokes.pop();redraw()});
+$("#"+x+"clear").addEventListener("click",()=>{strokes=[];redraw();$("#"+x+"res").textContent=""});
+$("#"+x+"full").addEventListener("click",()=>{const p=$("#"+x+"pad");try{(document.fullscreenElement?document.exitFullscreen():p.requestFullscreen()).catch(()=>{})}catch(err){}});
+const image=(max)=>{const k=Math.min(1,max/cv.width),c=document.createElement("canvas");c.width=Math.round(cv.width*k);c.height=Math.round(cv.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,0,c.width,c.height);return c.toDataURL("image/png")};
+const sv=$("#"+x+"save");if(sv)sv.addEventListener("click",()=>{const a=document.createElement("a");a.download="kalima-tableau.png";a.href=image(99999);a.click()});
+const ro=new ResizeObserver(fit);ro.observe($("#"+x+"pad"));
+return {fit,image,empty:()=>!strokes.length,undo:()=>{strokes.pop();redraw()}}}
+const BB=makeBoard("b"),WB=makeBoard("w");
+const fit=()=>{BB.fit();WB.fit()};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="z"&&document.activeElement===document.body)BB.undo()});
+$("#bact").addEventListener("click",async()=>{const out=$("#bres"),b=$("#bact");if(BB.empty()){out.textContent="Le tableau est vide.";return}b.disabled=true;out.textContent="Claude lit le tableau…";
+try{const sent=EX[lv]&&EX[lv][ix];const words=sent?sent.w.map(w=>w[0]):[];const corriges=sent?sent.w.map((w,i)=>model(sent,i)):[];
+const d=await api("/api/tableau",{image:BB.image(1568),words,corriges});
+const VC={juste:["var(--ok)","Juste"],partiel:["var(--N)","Incomplet"],faux:["var(--ko)","Faux"],absent:["var(--mute)","Pas écrit"]};
+out.innerHTML=`<b><span class="ar">مَا كُتِبَ</span> · Ce que Claude a lu</b><div class="tx">${esc(d.transcription)}</div>`+(d.mots||[]).map(m=>{const v=VC[m.verdict]||VC.absent;return `<div class="vw" style="--c:${v[0]}"><span class="ar">${esc(m.mot)}</span><span class="vd">${v[1]}</span><span></span><span>${esc(m.remarque)}</span></div>`}).join("")+`<p><b>Bilan :</b> ${esc(d.bilan)}</p>`}
+catch(e){out.textContent=e.message}finally{b.disabled=false}});
+$("#wact").addEventListener("click",async()=>{const out=$("#wres"),b=$("#wact");if(WB.empty()){out.textContent="Écris d'abord ta phrase au stylet.";return}b.disabled=true;out.textContent="Claude lit ta phrase…";
+try{const d=await api("/api/lire",{image:WB.image(1568)});$("#pText").value=d.phrase||"";$("#pText").dispatchEvent(new Event("input"));out.textContent=d.remarque?("Claude : "+d.remarque):"Phrase recopiée ci-dessus. Vérifie-la, puis prépare le corrigé."}
+catch(e){out.textContent=e.message}finally{b.disabled=false}});
 drawLesson();fresh();drawRoles();route();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
