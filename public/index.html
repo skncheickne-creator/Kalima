@@ -177,8 +177,8 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 .prof label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}
 .prof textarea,.prof input,.prof select{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:8px 12px;min-height:44px}
 .prof textarea{font-family:Amiri,serif;font-size:24px;min-height:70px;resize:vertical}
-.prow{display:grid;grid-template-columns:minmax(70px,auto) repeat(4,minmax(0,1fr));gap:8px;align-items:center;background:var(--bg);border-radius:12px;padding:8px}
-.prow input{grid-column:2/-1}
+.prow{display:grid;grid-template-columns:minmax(70px,auto) 170px minmax(0,1fr);gap:8px;align-items:center;background:var(--bg);border-radius:12px;padding:8px}
+.prow input.ar{font-size:19px}
 .prow .pw{font-size:24px;font-weight:700;text-align:center}
 .plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .plist li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:6px 10px}
@@ -193,6 +193,18 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 .an input{font:inherit;font-size:18px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;font-weight:600}
 .an input[dir=auto]:not(:placeholder-shown){font-family:Amiri,Nunito,serif;font-size:20px}
 .rs.cor{color:var(--goldt);font-weight:700}
+.an textarea{font-family:Amiri,serif;font-size:21px;line-height:1.6;min-height:96px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:6px 10px}
+.an .model{margin:0;display:flex;flex-direction:column;gap:2px;background:color-mix(in srgb,var(--gold) 12%,var(--bg));border-radius:10px;padding:8px 10px}
+.an .model .ar{font-size:20px;line-height:1.6}
+.tools2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);background:var(--d);box-shadow:0 0 0 1px var(--line)}
+.dot[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}
+.sm[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sz{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px}
+.pad{position:relative;height:clamp(320px,55vh,620px);background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.pad:fullscreen{height:100%;border-radius:0}
 .an.norole .rf,.an.nomark .mf{display:none}.an:not(.norole) .nr{display:none}
 .an .nr{margin:0;font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:3px}.an .nr b{min-height:46px;display:flex;align-items:center;padding:0 10px;border:1px dashed var(--line);border-radius:10px;color:var(--mute)}
 .an p.tr{margin:0;font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:3px}
@@ -206,7 +218,7 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 <div class="wrap sec" style="padding-bottom:48px">
 <h2 class="bi"><span class="ar">أَجْلِسْ كُلَّ كَلِمَةٍ عَلَى عَرْشِهَا</span>Assieds chaque mot sur son trône</h2>
 <details class="prof" id="prof"><summary><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span><span class="ar">مَسَاحَةُ الأُسْتَاذ</span> · Espace professeur : écrire mes phrases</span></summary><div class="pb">
-<p class="muted">Écris une phrase en séparant les mots par des espaces. Pour chaque mot, donne le trône, la nature, le rôle et la couronne si tu veux que l'appli corrige ; ce que tu laisses vide, vous le corrigez ensemble en direct. Les phrases restent enregistrées sur cet appareil.</p>
+<p class="muted">Écris une phrase en séparant les mots par des espaces. Pour chaque mot, tu peux donner son trône et son analyse (الإِعْرَاب) : l'appli s'en servira comme corrigé. Ce que tu laisses vide, vous le corrigez ensemble en direct. Les phrases restent enregistrées sur cet appareil.</p>
 <label for="pText"><span><span class="ar">الجُمْلَة</span> · Phrase en arabe</span><textarea id="pText" dir="rtl" placeholder="ذَهَبَ الوَلَدُ إِلَى المَدْرَسَةِ"></textarea></label>
 <label for="pFr"><span><span class="ar">التَّرْجَمَة</span> · Traduction (facultatif)</span><input id="pFr" type="text" autocomplete="off"></label>
 <div id="pWords" class="fb"></div>
@@ -220,10 +232,23 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 <p class="muted"><span class="ar">اضْغَطْ عَلَى كَلِمَةٍ ثُمَّ عَلَى عَرْشِهَا</span> · Touche un mot, puis touche le trône où il doit s'asseoir.</p>
 <div class="grid5" id="drops"></div>
 <h3 class="bi" style="margin-top:8px"><span class="ar">التَّحْلِيلُ النَّحْوِيّ</span>L'analyse grammaticale de chaque mot</h3>
-<p class="muted">Écris toi-même, en arabe ou en français, la nature, le trône, le rôle et la couronne de chaque mot. Pour un verbe (فِعْل), la case du rôle disparaît : il n'en a pas. Pour un ḥarf, écris son nom complet dans la nature (حَرْفُ جَزْمٍ، حَرْفُ جَرٍّ…) et le nom de son trône : il ne garde que ces deux cases. Après « Vérifier », le corrigé s'affiche sous chaque case pour comparer. Le tanwīn compte comme sa voyelle : ـٌ = ḍamma, ـً = fatḥa, ـٍ = kasra.</p>
+<p class="muted">Pour chaque mot, écris son analyse complète en une phrase, dans l'ordre des 4 étapes : <b>nature, trône, rôle, couronne</b>. Par exemple : <span class="ar" style="font-size:19px">اسْمٌ مَرْفُوعٌ، فَاعِلٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ</span>. Après « Vérifier », le corrigé s'affiche sous ta réponse.</p>
 <div class="anas" id="ana"></div>
 <p class="msg" id="msg" aria-live="polite"></p>
 <div class="acts"><button class="btn main" id="check"><span class="ar">تَحَقَّقْ</span> · Vérifier</button><button class="btn" id="reset"><span class="ar">امْسَحْ</span> · Effacer</button><button class="btn" id="next"><span class="ar">الجُمْلَةُ التَّالِيَة</span> · Phrase suivante</button></div>
+<details class="prof board" id="board" open><summary><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21l3-1 11-11-2-2L4 18z"/><path d="M14 5l2-2 5 5-2 2"/></svg><span><span class="ar">السَّبُّورَة</span> · Tableau au stylet (tablette Wacom)</span></summary><div class="pb">
+<div class="tools2" id="btools">
+<span class="sw"><button class="dot" data-col="#0e1a3a" aria-label="Bleu nuit" aria-pressed="true" style="--d:#0e1a3a"></button><button class="dot" data-col="#c9a45c" aria-label="Or" style="--d:#c9a45c"></button><button class="dot" data-col="#1f4fa3" aria-label="Bleu (Rafʿ)" style="--d:#1f4fa3"></button><button class="dot" data-col="#b4530a" aria-label="Orange (Naṣb)" style="--d:#b4530a"></button><button class="dot" data-col="#1e6b52" aria-label="Vert (Jarr)" style="--d:#1e6b52"></button><button class="dot" data-col="#7a2e8c" aria-label="Violet (Jazm)" style="--d:#7a2e8c"></button><button class="dot" data-col="#b42318" aria-label="Rouge" style="--d:#b42318"></button></span>
+<label class="sz"><span>Épaisseur</span><input type="range" id="bsize" min="1" max="16" value="4"></label>
+<button class="sm" id="berase" aria-pressed="false"><span class="ar">مِمْحَاة</span> · Gomme</button>
+<button class="sm" id="bundo"><span class="ar">تَرَاجُع</span> · Annuler</button>
+<button class="sm" id="bclear"><span class="ar">امْسَحِ الكُلّ</span> · Tout effacer</button>
+<button class="sm" id="bfull"><span class="ar">مِلْءُ الشَّاشَة</span> · Plein écran</button>
+<button class="sm" id="bsave"><span class="ar">احْفَظْ</span> · Enregistrer l'image</button>
+</div>
+<div class="pad" id="pad"><canvas id="cv" aria-label="Tableau pour écrire au stylet"></canvas></div>
+<p class="muted" style="font-size:14px">Écris directement avec le stylet de ta tablette Wacom (ou la souris, ou le doigt). La pression du stylet change l'épaisseur du trait.</p>
+</div></details>
 </div>
 </section>
 
@@ -364,20 +389,27 @@ $("#trad").textContent=s.fr?"· "+s.fr:"";
 const chip=(w,i)=>{const k=pl[i];const cls=["wb",k?"set":"",sel===i?"sel":"",done&&w[1]?(k===w[1]?"ok":"ko"):""].join(" ");return `<button class="${cls}" style="--c:${k?T[k].c:"var(--line)"}" data-w="${i}" aria-pressed="${sel===i}">${esc(w[0])}</button>`};
 $("#sent").innerHTML=s.w.map(chip).join("");
 $("#drops").innerHTML=ORDER.map(k=>`<div class="drop" style="--c:${T[k].c}"><button class="thb" data-t="${k}"><svg aria-hidden="true"><use href="#th"/></svg><span class="ar">${T[k].ar}</span><span>${T[k].fr}</span></button><div class="in">${s.w.map((w,i)=>pl[i]===k?chip(w,i):"").join("")}</div></div>`).join("");
-const res=(ans,val,name)=>!done||!ans?"":ans===val?`<span class="rs ok">✓</span>`:`<span class="rs ko">✗ ${name}</span>`;
-const HK={R:["مَرْفُوع","Rafʿ"],N:["مَنْصُوب","Naṣb"],J:["مَجْرُور","Jarr"],Z:["مَجْزُوم","Jazm"],O:["مَبْنِيّ","figé, sans rôle"]};
-const MH={R:"رَفْع",N:"نَصْب",J:"جَرّ"};
-const cor=(w,f)=>{if(f==="n"&&w[6])return w[6];if(f==="t"&&w[1]==="O")return "العَرْشُ المُحَايِد · Trône neutre";if(f==="n")return NAT[w[3]]?NAT[w[3]][0]+" · "+NAT[w[3]][1]:"";if(f==="r")return RL[w[4]]?RL[w[4]][1]+" · "+RL[w[4]][2]:"";if(f==="m")return MK[w[5]]?MK[w[5]][0]+" · "+MK[w[5]][1]:"";if(!w[1])return "";if(w[5]==="x"&&MH[w[1]])return "مَبْنِيّ فِي مَحَلِّ "+MH[w[1]]+" · figé, à la place d'un "+T[w[1]].fr;return HK[w[1]][0]+" · "+HK[w[1]][1]};
-const fld=(w,i,f,ph)=>{const a=an[i]||{};const c=done?cor(w,f):"";return `<label${f==="r"?' class="rf"':f==="m"?' class="mf"':""}><span>${LBL[f]}</span><input type="text" dir="auto" data-a="${i}" data-f="${f}" value="${esc(a[f])}" placeholder="${ph}" autocomplete="off"${done?" readonly":""}>${c?`<span class="rs cor">Corrigé : ${c}</span>`:""}</label>`};
-$("#ana").innerHTML=s.w.map((w,i)=>{const k=pl[i];const tn=(an[i]||{}).n;const nr=done&&w[3]?(w[3]==="f"||w[3]==="h"):noRole(tn);const nm=done&&w[3]?w[3]==="h":isHarf(tn);
-return `<div class="an${nr?" norole":""}${nm?" nomark":""}" style="--c:${k?T[k].c:"var(--line)"}"><div class="anw ar">${esc(w[0])}</div>
-${fld(w,i,"n","ex. : اسْم ou حَرْفُ جَزْم")}${fld(w,i,"t","ex. : مَرْفُوع ou العَرْشُ المُحَايِد")}${fld(w,i,"r","ex. : فَاعِل")}<p class="nr"><span>${LBL.r}</span><b>لَا مَحَلَّ لَهُ · Pas de rôle : verbe ou ḥarf</b></p>${fld(w,i,"m","ex. : الضَّمَّة")}
+$("#ana").innerHTML=s.w.map((w,i)=>{const k=pl[i];const m=done?model(s,i):"";
+return `<div class="an" style="--c:${k?T[k].c:"var(--line)"}"><div class="anw ar">${esc(w[0])}</div>
+<label><span><span class="ar">الإِعْرَاب</span> · Analyse grammaticale</span><textarea dir="rtl" data-a="${i}" placeholder="اسْمٌ مَرْفُوعٌ، فَاعِلٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ…"${done?" readonly":""}>${esc(an[i]||"")}</textarea></label>
 <p class="tr"><span>Placé sur : <b>${k?T[k].ar+" · "+T[k].fr:"pas encore placé"}</b></span>${done&&w[1]?(k===w[1]?`<span class="rs ok">✓ Bon trône</span>`:`<span class="rs ko">✗ Le bon trône : ${T[w[1]].ar} · ${T[w[1]].fr}</span>`):""}</p>
-${done&&w[2]?`<p class="muted">${esc(w[2])}</p>`:""}</div>`}).join("");
+${m?`<p class="model"><span class="rs cor">Corrigé</span><span class="ar">${esc(m)}</span></p>`:""}</div>`}).join("");
 }
-const isHarf=v=>/حرف|harf|preposition|particule|الناهية|النافية/.test(norm(v||""));
-const noRole=v=>isHarf(v)||/فعل|verbe/.test(norm(v||""));
-$("#ana").addEventListener("input",e=>{const t=e.target;if(t.dataset.a===undefined)return;const i=+t.dataset.a;an[i]={...(an[i]||{}),[t.dataset.f]:t.value};if(t.dataset.f==="n"){const c=t.closest(".an");c.classList.toggle("norole",noRole(t.value));c.classList.toggle("nomark",isHarf(t.value))}});
+/* Corrigé : nature, trône, rôle, couronne en une phrase */
+const CASE={R:["مَرْفُوعٌ","رَفْعِهِ"],N:["مَنْصُوبٌ","نَصْبِهِ"],J:["مَجْرُورٌ","جَرِّهِ"],Z:["مَجْزُومٌ","جَزْمِهِ"]};
+const RN={fail:"فَاعِلٌ",maf:"مَفْعُولٌ بِهِ",mub:"مُبْتَدَأٌ",kha:"خَبَرٌ",mud:"مُضَافٌ إِلَيْهِ",nat:"نَعْتٌ",nf:"نَائِبُ فَاعِلٍ",ik:"اسْمُ كَانَ",kk:"خَبَرُ كَانَ",ii:"اسْمُ إِنَّ",ki:"خَبَرُ إِنَّ",atf:"مَعْطُوفٌ",hal:"حَالٌ",zarf:"ظَرْفُ زَمَانٍ",tam:"تَمْيِيزٌ",bad:"بَدَلٌ",taw:"تَوْكِيدٌ",mutl:"مَفْعُولٌ مُطْلَقٌ",ajl:"مَفْعُولٌ لِأَجْلِهِ",mun:"مُنَادًى",must:"مُسْتَثْنًى",isml:"اسْمُ لَا"};
+const MKF={d:"الضَّمَّةُ الظَّاهِرَةُ",f:"الفَتْحَةُ الظَّاهِرَةُ",k:"الكَسْرَةُ الظَّاهِرَةُ",s:"السُّكُونُ",y:"اليَاءُ لِأَنَّهُ مُلْحَقٌ بِجَمْعِ المُذَكَّرِ السَّالِمِ"};
+const OV={"اشْتَرَى":"فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الفَتْحِ المُقَدَّرِ عَلَى الأَلِفِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ","كَانَ":"فِعْلٌ مَاضٍ نَاقِصٌ مَبْنِيٌّ عَلَى الفَتْحِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ","كُتِبَ":"فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ، مَبْنِيٌّ عَلَى الفَتْحِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ","هٰذَا":"اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ، مُبْتَدَأٌ","رَجُلَ":"اسْمٌ مَبْنِيٌّ عَلَى الفَتْحِ فِي مَحَلِّ نَصْبٍ، اسْمُ لَا","الجَوَّ":"اسْمٌ مَنْصُوبٌ، مَفْعُولٌ بِهِ أَوَّلُ، وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ","بَارِدًا":"اسْمٌ مَنْصُوبٌ، مَفْعُولٌ بِهِ ثَانٍ، وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ","كُلُّهُمْ":"اسْمٌ مَرْفُوعٌ، تَوْكِيدٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، وَهُوَ مُضَافٌ، وَالضَّمِيرُ «هُمْ» فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ","نِصْفَهُ":"اسْمٌ مَنْصُوبٌ، بَدَلٌ، وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ، وَهُوَ مُضَافٌ، وَالهَاءُ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ"};
+function model(s,i){const w=s.w[i],p=s.w[i-1]||[""];
+if(w[7])return w[7];if(OV[w[0]])return OV[w[0]];if(!w[3])return "";
+if(w[3]==="h"){const n=(w[6]||"حَرْفٌ").split(" · ")[0];if(n.startsWith("لَا النَّافِيَةُ"))return "لَا نَافِيَةٌ لِلْجِنْسِ، حَرْفٌ مَبْنِيٌّ عَلَى السُّكُونِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ";const v=/َّ?$|َ$/.test(w[0])&&!/ا$|ى$/.test(w[0])?"الفَتْحِ":"السُّكُونِ";return `${n}، مَبْنِيٌّ عَلَى ${v}، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ`}
+if(w[3]==="f"){if(w[1]==="O")return "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الفَتْحِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ";
+if(w[1]==="R")return "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالجَازِمِ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ";
+return `فِعْلٌ مُضَارِعٌ ${CASE[w[1]][0]} بِـ«${p[0]}»${p[0]==="لَا"?" النَّاهِيَةِ":""}، وَعَلَامَةُ ${CASE[w[1]][1]} ${MKF[w[5]]||""}`}
+if(w[4]==="maj")return `اسْمٌ مَجْرُورٌ بِـ«${p[0]}»، وَعَلَامَةُ جَرِّهِ ${MKF[w[5]]}`;
+if(!CASE[w[1]]||!RN[w[4]]||!MKF[w[5]])return "";
+return `اسْمٌ ${CASE[w[1]][0]}، ${RN[w[4]]}، وَعَلَامَةُ ${CASE[w[1]][1]} ${MKF[w[5]]}`}
+$("#ana").addEventListener("input",e=>{const t=e.target;if(t.dataset.a!==undefined)an[+t.dataset.a]=t.value});
 function pick(i){if(done)return;sel=sel===i&&pl[i]?null:i;$("#msg").textContent="";drawEx()}
 function seatOn(k){if(done)return;if(sel===null){$("#msg").textContent="Choisis d'abord un mot de la phrase.";return}pl[sel]=k;const s=EX[lv][ix];const nx=s.w.findIndex((w,i)=>!pl[i]);sel=nx<0?null:nx;$("#msg").textContent="";drawEx()}
 document.addEventListener("click",e=>{const w=e.target.closest("[data-w]");if(w&&w.closest("#v-exercices")){pick(+w.dataset.w);return}const t=e.target.closest("[data-t]");if(t)seatOn(t.dataset.t)});
@@ -394,9 +426,9 @@ function fresh(){pl={};an={};sel=0;done=false;$("#msg").textContent="";drawLv();
 $("#next").addEventListener("click",()=>{if(EX[lv].length)ix=(ix+1)%EX[lv].length;fresh()});
 /* ---- Espace professeur ---- */
 let draft=[];
-function drawDraft(){$("#pWords").innerHTML=draft.map((d,i)=>`<div class="prow"><span class="ar pw">${esc(d[0])}</span><select data-pi="${i}" data-pk="1" aria-label="Trône du mot ${i+1}">${optsT(d[1]).replace("Choisir…","Trône ?")}</select><select data-pi="${i}" data-pk="3" aria-label="Nature du mot ${i+1}">${optsN(d[3]).replace("Choisir…","Nature ?")}</select><select data-pi="${i}" data-pk="4" aria-label="Rôle du mot ${i+1}">${optsR(d[4]).replace("Choisir…","Rôle ?")}</select><select data-pi="${i}" data-pk="5" aria-label="Couronne du mot ${i+1}">${optsM(d[5]).replace("Choisir…","Couronne ?")}</select><input data-pi="${i}" data-pk="2" type="text" placeholder="Explication (facultatif)" value="${esc(d[2])}" aria-label="Explication du mot ${i+1}"></div>`).join("")}
+function drawDraft(){$("#pWords").innerHTML=draft.map((d,i)=>`<div class="prow"><span class="ar pw">${esc(d[0])}</span><select data-pi="${i}" data-pk="1" aria-label="Trône du mot ${i+1}">${optsT(d[1]).replace("Choisir…","Trône ?")}</select><input data-pi="${i}" data-pk="7" type="text" dir="rtl" class="ar" placeholder="الإِعْرَاب (facultatif) : اسْمٌ مَرْفُوعٌ، فَاعِلٌ…" value="${esc(d[7])}" aria-label="Analyse du mot ${i+1}"></div>`).join("")}
 function drawMine(){$("#pList").innerHTML=EX[3].length?EX[3].map((s,i)=>`<li><span class="ar">${esc(s.w.map(w=>w[0]).join(" "))}</span><button class="sm" data-show="${i}"><span class="ar">اعْرِضْ</span> · Afficher</button><button class="sm" data-del="${i}"><span class="ar">احْذِفْ</span> · Supprimer</button></li>`).join(""):`<li class="muted">Aucune phrase enregistrée.</li>`}
-$("#pText").addEventListener("input",()=>{const words=$("#pText").value.trim().split(/\s+/).filter(Boolean);draft=words.map((w,i)=>draft[i]&&draft[i][0]===w?draft[i]:[w,"","","","",""]);drawDraft()});
+$("#pText").addEventListener("input",()=>{const words=$("#pText").value.trim().split(/\s+/).filter(Boolean);draft=words.map((w,i)=>draft[i]&&draft[i][0]===w?draft[i]:[w,"","","","","","",""]);drawDraft()});
 const upd=e=>{const t=e.target;if(t.dataset.pi!==undefined)draft[+t.dataset.pi][+t.dataset.pk]=t.value};
 $("#pWords").addEventListener("change",upd);$("#pWords").addEventListener("input",upd);
 $("#pShow").addEventListener("click",()=>{if(!draft.length){$("#pMsg").textContent="Écris d'abord une phrase.";return}EX[3].push({fr:$("#pFr").value.trim(),w:draft.map(d=>[...d])});save();lv=3;store.lv=3;ix=EX[3].length-1;draft=[];$("#pText").value="";$("#pFr").value="";drawDraft();drawMine();$("#pMsg").textContent="Phrase ajoutée.";fresh();$("#sent").scrollIntoView({behavior:"smooth",block:"center"})});
@@ -452,6 +484,23 @@ $("#q").addEventListener("input",drawRoles);
 /* ---- Navigation ---- */
 function route(){const v=["idee","exercices","roles"].includes(location.hash.slice(1))?location.hash.slice(1):"idee";document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
+/* ---- Tableau au stylet ---- */
+const cv=$("#cv"),cx=cv.getContext("2d");let strokes=[],cur=null,col="#0e1a3a",erase=false;
+function fit(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);redraw()}
+function seg(st,a,b){cx.globalCompositeOperation=st.e?"destination-out":"source-over";cx.strokeStyle=st.c;cx.lineCap="round";cx.lineJoin="round";cx.lineWidth=st.e?st.w*4:st.w*(0.35+b.p*1.3);cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
+function redraw(){cx.clearRect(0,0,cv.width,cv.height);strokes.forEach(st=>{for(let i=1;i<st.pts.length;i++)seg(st,st.pts[i-1],st.pts[i]);if(st.pts.length===1)seg(st,st.pts[0],{...st.pts[0],x:st.pts[0].x+.1})});cx.globalCompositeOperation="source-over"}
+const pt=e=>{const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,p:e.pointerType==="pen"?(e.pressure||.5):.55}};
+cv.addEventListener("pointerdown",e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);cur={c:col,w:+$("#bsize").value,e:erase||e.button===5,pts:[pt(e)]};strokes.push(cur);seg(cur,cur.pts[0],{...cur.pts[0],x:cur.pts[0].x+.1})});
+cv.addEventListener("pointermove",e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs){const q=pt(ev),a=cur.pts[cur.pts.length-1];cur.pts.push(q);seg(cur,a,q)}cx.globalCompositeOperation="source-over"});
+const end=()=>{cur=null};cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
+$("#btools").addEventListener("click",e=>{const d=e.target.closest(".dot");if(d){col=d.dataset.col;erase=false;$("#berase").setAttribute("aria-pressed","false");document.querySelectorAll(".dot").forEach(x=>x.setAttribute("aria-pressed",x===d))}});
+$("#berase").addEventListener("click",()=>{erase=!erase;$("#berase").setAttribute("aria-pressed",erase)});
+$("#bundo").addEventListener("click",()=>{strokes.pop();redraw()});
+$("#bclear").addEventListener("click",()=>{strokes=[];redraw()});
+$("#bfull").addEventListener("click",()=>{const p=$("#pad");try{(document.fullscreenElement?document.exitFullscreen():p.requestFullscreen()).catch(()=>{})}catch(err){}});
+$("#bsave").addEventListener("click",()=>{const c=document.createElement("canvas");c.width=cv.width;c.height=cv.height;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,0);const a=document.createElement("a");a.download="kalima-tableau.png";a.href=c.toDataURL("image/png");a.click()});
+const ro=new ResizeObserver(fit);ro.observe($("#pad"));
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="z"&&document.activeElement===document.body){strokes.pop();redraw()}});
 drawLesson();fresh();drawRoles();route();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
