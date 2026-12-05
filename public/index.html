@@ -321,8 +321,8 @@ a.rcard .badge{align-self:flex-start;margin-top:4px}
 .rp .rh .ar{font-size:clamp(32px,6vw,46px);font-weight:700;line-height:1.3;color:var(--c)}
 .rp .rh .fr{font-size:19px;font-weight:800}
 .rp .blk{display:flex;flex-direction:column;gap:10px}
-.rp .rule{display:flex;flex-direction:column;gap:2px;border-right:4px solid var(--gold);padding:4px 14px 4px 0}
-.rp .rule .ar{font-size:24px;line-height:1.8}
+.rp .rule{margin:0;font-size:24px;line-height:1.9;border-right:4px solid var(--gold);padding:4px 14px 4px 0}
+.rp .rulefr{margin:0;font-size:17px;line-height:1.6;color:var(--mute);border-left:4px solid var(--line);padding:4px 0 4px 14px}
 .rp .tr{color:var(--mute);font-size:16px}
 .rp .mk{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .rp .mk div{background:var(--card);border-radius:12px;padding:8px 12px}
@@ -531,7 +531,7 @@ $("#rlist").innerHTML=html||`<p class="muted"><span class="ar">لَا نَتَا
 function drawRole(id){const i=RO.findIndex(r=>r.id===id);const r=RO[i];if(!r){location.hash="roles";return}const c=rcol(r.t),mk=r.mk||MKS[r.t]||[];const pv=RO[i-1],nx=RO[i+1];
 $("#rpage").innerHTML=`<a class="back" href="#roles">← <span class="ar" style="font-size:18px">&nbsp;الوَظَائِف&nbsp;</span> · Tous les rôles</a>
 <div class="rh" style="--c:${c}"><span class="ar">${r.ar}</span><span class="fr">${r.fr}</span><div class="chips"><span class="badge" style="--c:${c}">${TNM[r.t][0]} · ${TNM[r.t][1]}</span><span class="badge" style="--c:var(--goldt)">${LV[r.l]}</span></div></div>
-<div class="blk"><h3 class="bi"><span class="ar">القَاعِدَة</span>La règle</h3>${r.rule.map(x=>`<p class="rule"><span class="ar">${x[0]}</span><span class="tr">${x[1]}</span></p>`).join("")}</div>
+<div class="blk"><h3 class="bi"><span class="ar">القَاعِدَة</span>La règle</h3><p class="rule ar">${r.rule.map(x=>x[0]).join(" ")}</p><p class="rulefr">${r.rule.map(x=>x[1]).join(" ")}</p></div>
 <div class="blk"><h3 class="bi"><span class="ar">العَلَامَات</span>Ses couronnes</h3><div class="mk">${mk.map(m=>`<div><span class="ar">${m[0]}</span><br><span class="tr">${m[1]}</span></div>`).join("")}</div></div>
 <div class="blk" style="--c:${c}"><h3 class="bi"><span class="ar">أَمْثِلَة</span>Exemples</h3><div class="exs">${r.ex.map(x=>`<div><p class="ar" style="margin:0">${x[0]}</p><span class="tr">${x[1]}</span></div>`).join("")}</div></div>
 <div class="blk"><h3 class="bi"><span class="ar">الإِعْرَاب</span>L'analyse du mot souligné (1er exemple)</h3><div class="irb"><p class="ar" style="margin:0">${r.ir[0]}</p><span class="tr">${r.ir[1]}</span></div></div>
