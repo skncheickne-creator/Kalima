@@ -52,6 +52,9 @@ nav a .ar{font-size:18px}
 nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;text-decoration:none;color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.3)}
 nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
 .view{display:none}.view.on{display:block}
+.gate{display:flex;flex-direction:column;gap:14px;background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:20px}
+.gate label{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.gate input{font:inherit;font-size:18px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px}
 .prof-only,.prof-link{display:none!important}
 body.teacher .prof-only{display:block!important}
 html.isprof .prof-link{display:inline-flex!important}
@@ -229,6 +232,7 @@ html.isprof .prof-link{display:inline-flex!important}
 <div class="acts"><button class="btn main" id="pShow"><span class="ar">اعْرِضِ الجُمْلَة</span> · Afficher la phrase aux élèves</button></div>
 <p class="msg" id="pMsg" aria-live="polite"></p>
 <h3><span class="ar">جُمَلِي</span> · Mes phrases</h3><ul class="plist" id="pList"></ul>
+<div class="acts"><button class="sm" id="logout" type="button"><span class="ar">اخْرُجْ</span> · Quitter l'espace professeur sur cet appareil</button></div>
 </div></details>
 <div class="bar"><div class="chips" id="lvl" aria-label="Niveau"></div><p class="muted" id="score"></p></div>
 <div class="bar"><p><b id="count"></b> <span class="muted" id="trad"></span></p></div>
@@ -277,6 +281,16 @@ details.role summary::-webkit-details-marker{display:none}
 .role .note{font-size:14px;color:var(--mute)}
 @media(max-width:760px){.roles{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section class="view" id="v-gate">
+<div class="wrap sec" style="padding-block:48px;max-width:520px">
+<h2 class="bi"><span class="ar">مَسَاحَةُ الأُسْتَاذ</span>Espace professeur</h2>
+<form id="gateForm" class="gate">
+<label for="gateCode"><span><span class="ar">الرَّمْز</span> · Code professeur</span><input id="gateCode" type="password" autocomplete="current-password" required></label>
+<button class="btn main" type="submit"><span class="ar">ادْخُلْ</span> · Entrer</button>
+<p class="msg" id="gateMsg" aria-live="polite"></p>
+</form>
+</div>
+</section>
 <section class="view" id="v-roles">
 <div class="wrap sec" style="padding-bottom:48px">
 <h2 class="bi"><span class="ar">جَمِيعُ الوَظَائِف</span>Tous les rôles, du plus simple au plus avancé</h2>
@@ -488,7 +502,9 @@ $("#rlvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 $("#q").addEventListener("input",drawRoles);
 
 /* ---- Navigation ---- */
-function route(){const h=location.hash.slice(1);const t=h==="professeur";if(t){store.prof=true;save()}document.documentElement.classList.toggle("isprof",!!store.prof);const was=T_ON();document.body.classList.toggle("teacher",t);const v=t?"exercices":["idee","exercices","roles"].includes(h)?h:"idee";document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===(t?"professeur":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(was!==t){fresh();fit()}}
+function route(){const h=location.hash.slice(1);const want=h==="professeur";const t=want&&!!store.profOk;if(t){store.prof=true;save()}document.documentElement.classList.toggle("isprof",!!store.prof);const was=T_ON();document.body.classList.toggle("teacher",t);const v=want&&!t?"gate":t?"exercices":["idee","exercices","roles"].includes(h)?h:"idee";document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===(want?"professeur":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(was!==t){fresh();fit()}if(v==="gate")setTimeout(()=>$("#gateCode").focus(),50)}
+$("#gateForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("#gateMsg");m.textContent="Vérification…";try{const r=await fetch("/api/prof",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:$("#gateCode").value})});const d=await r.json().catch(()=>({}));if(d.ok){store.profOk=true;store.prof=true;save();$("#gateCode").value="";m.textContent="";route()}else if(d.error==="no-code"){m.textContent="Aucun code n'est encore réglé dans Cloudflare (TEACHER_CODE)."}else{m.textContent="Code incorrect."}}catch(err){m.textContent="Impossible de vérifier le code ici : ouvre ton adresse Cloudflare."}});
+$("#logout").addEventListener("click",()=>{store.profOk=false;store.prof=false;save();location.hash="idee";route()});
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
 /* ---- Tableau au stylet ---- */
 const cv=$("#cv"),cx=cv.getContext("2d");let strokes=[],cur=null,col="#0e1a3a",erase=false;
