@@ -16,3 +16,7 @@ Le projet est un Worker Cloudflare (`wrangler.jsonc`) relié à ce dépôt : cha
 
 - `public/index.html` : toute l'application (textes, phrases d'exercices, rôles).
 - `public/manifest.json`, `public/sw.js`, `public/icon-*.png` : installation sur téléphone et fonctionnement hors connexion.
+
+## Les rôles (الوَظَائِف)
+
+`docs/wazaif.md` : les 31 rôles, avec la règle simplifiée en arabe et sa traduction française, des exemples et l'iʿrāb. Plan inspiré de la *Ājurrūmiyya* d'Ibn Ājurrūm ; texte rédigé pour Kalima. L'application affiche les mêmes règles, une page par rôle (`#role-fail`, `#role-hal`…).
