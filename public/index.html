@@ -269,7 +269,7 @@ html.isprof .prof-link{display:inline-flex!important}
 <p class="muted">Pour chaque mot, écris son analyse complète en une phrase, dans l'ordre des 4 étapes : <b>nature, trône, rôle, couronne</b>. Par exemple : <span class="ar" style="font-size:19px">اسْمٌ مَرْفُوعٌ، فَاعِلٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ</span>. Après « Vérifier », l'appli corrige chaque élément (nature, trône, rôle, couronne) et affiche le corrigé sous ta réponse.</p>
 <div class="anas" id="ana"></div>
 <p class="msg" id="msg" aria-live="polite"></p>
-<div class="acts"><button class="btn main" id="check"><span class="ar">تَحَقَّقْ</span> · Vérifier</button><button class="btn" id="reset"><span class="ar">امْسَحْ</span> · Effacer</button><button class="btn" id="next"><span class="ar">الجُمْلَةُ التَّالِيَة</span> · Phrase suivante</button></div>
+<div class="acts"><button class="btn main" id="check"><span class="ar">تَحَقَّقْ</span> · Vérifier</button><button class="btn" id="reset"><span class="ar">امْسَحْ</span> · Effacer</button><button class="btn" id="next"><span class="ar">الجُمْلَةُ التَّالِيَة</span> · Phrase suivante</button><button class="btn" id="gen"><span class="ar">جُمْلَةٌ جَدِيدَة</span> · Nouvelle phrase automatique</button></div>
 
 </div>
 </section>
@@ -411,14 +411,14 @@ const T_ON=()=>document.body.classList.contains("teacher");
 if(!Array.isArray(store.mine))store.mine=[];
 EX[3]=store.mine;
 let lv=Math.min(3,+(store.lv||0)),ix=0,pl={},an={},sel=null,done=false;
-function drawLv(){if(!T_ON()&&lv===3)lv=0;$("#lvl").innerHTML=(T_ON()?LVE:LV).map((n,i)=>`<button class="chip" aria-pressed="${i===lv}" data-i="${i}">${n}</button>`).join("");const ok=(store["ok"+lv]||[]).length;$("#score").textContent=lv===3?`${EX[3].length} phrase${EX[3].length>1?"s":""} du professeur`:`النَّجَاح · Phrases réussies : ${ok} / ${EX[lv].length}`}
+function drawLv(){if(!T_ON()&&lv===3)lv=0;$("#lvl").innerHTML=(T_ON()?LVE:LV).map((n,i)=>`<button class="chip" aria-pressed="${i===lv}" data-i="${i}">${n}</button>`).join("");const ok=(store["done"+lv]||[]).length;$("#score").textContent=lv===3?`${EX[3].length} phrase${EX[3].length>1?"s":""} du professeur`:`النَّجَاح · Phrases réussies : ${ok}`}
 function drawEx(){
-const empty=!EX[lv].length;["#check","#reset","#next"].forEach(b=>$(b).disabled=empty);
+const empty=!EX[lv].length;["#check","#reset","#next","#gen"].forEach(b=>$(b).disabled=empty&&!(b==="#gen"&&lv<3));
 if(empty){$("#count").textContent="Aucune phrase pour l'instant.";$("#trad").textContent="Écris-en une dans l'espace professeur ci-dessus.";["#sent","#drops","#ana"].forEach(x=>$(x).innerHTML="");return}
 if(ix>=EX[lv].length)ix=0;
 const s=EX[lv][ix];
 $("#count").textContent=`الجُمْلَة ${ix+1} / ${EX[lv].length} · Phrase ${ix+1} / ${EX[lv].length}`;
-$("#trad").textContent=s.fr?"· "+s.fr:"";
+$("#trad").textContent=(s.fr?"· "+s.fr:"")+(s.auto?"  (phrase automatique)":"");
 const chip=(w,i)=>{const k=pl[i];const cls=["wb",k?"set":"",sel===i?"sel":"",done&&w[1]?(k===w[1]?"ok":"ko"):""].join(" ");return `<button class="${cls}" style="--c:${k?T[k].c:"var(--line)"}" data-w="${i}" aria-pressed="${sel===i}">${esc(w[0])}</button>`};
 $("#sent").innerHTML=s.w.map(chip).join("");
 $("#drops").innerHTML=ORDER.map(k=>`<div class="drop" style="--c:${T[k].c}"><button class="thb" data-t="${k}"><svg aria-hidden="true"><use href="#th"/></svg><span class="ar">${T[k].ar}</span><span>${T[k].fr}</span></button><div class="in">${s.w.map((w,i)=>pl[i]===k?chip(w,i):"").join("")}</div></div>`).join("");
@@ -452,12 +452,13 @@ $("#check").addEventListener("click",()=>{const s=EX[lv][ix];
 if(s.w.some((w,i)=>!pl[i])){$("#msg").textContent="Assieds tous les mots sur un trône avant de vérifier.";return}
 done=true;sel=null;let tot=s.w.filter(w=>w[1]).length;let good=s.w.filter((w,i)=>w[1]&&pl[i]===w[1]).length;s.w.forEach((w,i)=>{const g=grade(s,i);if(g)g.forEach(([k,ok])=>{tot++;if(ok)good++})});
 if(!tot){$("#msg").textContent="Phrase libre : corrigez ensemble en direct."}
-else if(good===tot){if(lv<3){const a=store["ok"+lv]||[];if(!a.includes(ix))a.push(ix);store["ok"+lv]=a;save()}$("#msg").textContent="مُمْتَاز ! Trônes et analyse : tout est juste."}
+else if(good===tot){if(lv<3){const a=store["done"+lv]||[],k=keyOf(s);if(!a.includes(k))a.push(k);store["done"+lv]=a.slice(-500);save()}$("#msg").textContent="مُمْتَاز ! Trônes et analyse : tout est juste."}
 else{$("#msg").textContent=`${good} réponse${good>1?"s":""} juste${good>1?"s":""} sur ${tot} (trônes et analyse). Regarde les ✗ et le corrigé, puis recommence.`}
 drawLv();drawEx()});
 $("#reset").addEventListener("click",()=>{pl={};an={};sel=0;done=false;$("#msg").textContent="";drawEx()});
 function fresh(){pl={};an={};sel=0;done=false;$("#msg").textContent="";drawLv();drawEx()}
-$("#next").addEventListener("click",()=>{if(EX[lv].length)ix=(ix+1)%EX[lv].length;fresh()});
+$("#next").addEventListener("click",()=>{if(!EX[lv].length)return;if(lv<3&&ix+1>=EX[lv].length)EX[lv].push(genS(lv));ix=lv<3?ix+1:(ix+1)%EX[lv].length;fresh()});
+$("#gen").addEventListener("click",()=>{if(lv>2)return;EX[lv].push(genS(lv));ix=EX[lv].length-1;fresh();$("#sent").scrollIntoView({behavior:"smooth",block:"center"})});
 /* ---- Espace professeur ---- */
 let draft=[];
 function drawDraft(){$("#pWords").innerHTML=draft.map((d,i)=>`<div class="prow"><span class="ar pw">${esc(d[0])}</span><select data-pi="${i}" data-pk="1" aria-label="Trône du mot ${i+1}">${optsT(d[1]).replace("Choisir…","Trône ?")}</select><input data-pi="${i}" data-pk="7" type="text" dir="rtl" class="ar" placeholder="الإِعْرَاب (facultatif) : اسْمٌ مَرْفُوعٌ، فَاعِلٌ…" value="${esc(d[7])}" aria-label="Analyse du mot ${i+1}"></div>`).join("")}
@@ -520,6 +521,59 @@ function route(){const h=location.hash.slice(1);const want=h==="professeur";cons
 $("#gateForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("#gateMsg");m.textContent="Vérification…";try{const r=await fetch("/api/prof",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:$("#gateCode").value})});const d=await r.json().catch(()=>({}));if(d.ok){store.profOk=true;store.prof=true;store.pcode=$("#gateCode").value.trim();save();$("#gateCode").value="";m.textContent="";route()}else if(d.error==="no-code"){m.textContent="Aucun code n'est encore réglé dans Cloudflare (TEACHER_CODE)."}else{m.textContent="Code incorrect."}}catch(err){m.textContent="Impossible de vérifier le code ici : ouvre ton adresse Cloudflare."}});
 $("#logout").addEventListener("click",()=>{store.profOk=false;store.prof=false;save();location.hash="idee";route()});
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
+/* ---- Générateur de phrases par niveau (vocalisées, avec corrigé) ---- */
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+const two=a=>{const x=pk(a);let y=pk(a);let n=0;while(y===x&&n++<20)y=pk(a);return [x,y]};
+const NOM=s=>s+"ُ",ACC=s=>s+"َ",GEN=s=>s+"ِ";
+const TN=s=>s+"ٌ",TA=s=>/ة$|اء$/.test(s)?s+"ً":s+"ًا",TG=s=>s+"ٍ";
+const EXR={fail:"Celui qui fait l'action.",maf:"Celui qui reçoit l'action.",mub:"La phrase commence par lui : on parle de lui.",kha:"Ce qu'on dit sur le mubtadaʾ.",maj:"Il vient après un ḥarf jarr.",mud:"Il complète le nom d'avant.",nat:"Il décrit le nom d'avant et le suit.",nf:"On ne dit pas qui a fait l'action : il remplace le fāʿil.",ik:"Le nom de kāna reste sur le Rafʿ.",kk:"Le khabar de kāna descend sur le Naṣb.",ii:"Le nom de inna passe sur le Naṣb.",ki:"Le khabar de inna reste sur le Rafʿ.",atf:"Relié par وَ : il suit le mot d'avant.",hal:"Comment ? C'est son état.",zarf:"Quand ? C'est le moment de l'action.",tam:"Il précise le nombre.",taw:"Il renforce le mot d'avant et le suit.",mutl:"Le maṣdar du verbe, pour renforcer l'action.",ajl:"Pourquoi ? C'est la raison de l'action.",mun:"Celui qu'on appelle.",must:"L'exception, après إِلَّا.",isml:"Figé sur la fatḥa, fī maḥalli naṣb."};
+const N_=(w,t,r,m,ir)=>[w,t,EXR[r]||"","i",r,m,"",ir||""];
+const VP=(w,ir)=>[w,"O","Verbe au passé : figé, sans rôle.","f","non","x","",ir||""];
+const VPR=(w,t,m)=>[w,t,t==="R"?"Verbe au présent sans huissier devant lui.":"Verbe au présent après son huissier.","f","non",m,"",""];
+const H=(w,name,ex)=>[w,"O",ex||"Ḥarf : il ne change jamais.","h","non","x",name,""];
+const deFr=f=>f.startsWith("le ")?"du "+f.slice(3):"de "+f;
+const cap=f=>f[0].toUpperCase()+f.slice(1);
+const P=[["الوَلَد","le garçon"],["الطَّالِب","l'élève"],["المُعَلِّم","le maître"],["الرَّجُل","l'homme"],["التَّاجِر","le commerçant"],["الطِّفْل","l'enfant"],["الطَّبِيب","le médecin"],["الجَار","le voisin"]];
+const NM=[["زَيْد","Zayd"],["خَالِد","Khālid"],["سَعِيد","Saʿīd"],["مُحَمَّد","Muḥammad"],["عَمْرو","ʿAmr"]].slice(0,4);
+const TV=[{p:"قَرَأَ",pr:"يَقْرَأ",fr:"a lu",fp:"lit",fu:"lira",o:[["الكِتَاب","le livre"],["الدَّرْس","la leçon"],["القُرْآن","le Coran"]]},{p:"كَتَبَ",pr:"يَكْتُب",fr:"a écrit",fp:"écrit",fu:"écrira",o:[["الدَّرْس","la leçon"],["الوَاجِب","le devoir"],["الرِّسَالَة","la lettre"]]},{p:"شَرِبَ",pr:"يَشْرَب",fr:"a bu",fp:"boit",fu:"boira",o:[["المَاء","l'eau"],["الحَلِيب","le lait"],["العَصِير","le jus"]]},{p:"أَكَلَ",pr:"يَأْكُل",fr:"a mangé",fp:"mange",fu:"mangera",o:[["الخُبْز","le pain"],["الطَّعَام","le repas"],["التُّفَّاح","les pommes"]]},{p:"فَتَحَ",pr:"يَفْتَح",fr:"a ouvert",fp:"ouvre",fu:"ouvrira",o:[["البَاب","la porte"],["النَّافِذَة","la fenêtre"],["الكِتَاب","le livre"]]},{p:"حَمَلَ",pr:"يَحْمِل",fr:"a porté",fp:"porte",fu:"portera",o:[["الحَقِيبَة","le sac"],["الكِتَاب","le livre"]]}];
+const MV=[{p:"ذَهَبَ",pr:"يَذْهَب",fr:"est allé",fp:"va",h:"إِلَى",pl:[["المَدْرَسَة","à l'école"],["السُّوق","au marché"],["المَسْجِد","à la mosquée"],["البَيْت","à la maison"]]},{p:"رَجَعَ",pr:"يَرْجِع",fr:"est rentré",fp:"rentre",h:"إِلَى",pl:[["البَيْت","à la maison"],["المَدْرَسَة","à l'école"]]},{p:"جَلَسَ",pr:"يَجْلِس",fr:"s'est assis",fp:"s'assoit",h:"عَلَى",pl:[["الكُرْسِيّ","sur la chaise"],["الأَرْض","par terre"]]},{p:"نَامَ",pr:"يَنَام",fr:"a dormi",fp:"dort",h:"فِي",pl:[["الغُرْفَة","dans la chambre"],["البَيْت","à la maison"]]}];
+const HJ={"إِلَى":"حَرْفُ جَرٍّ","عَلَى":"حَرْفُ جَرٍّ","فِي":"حَرْفُ جَرٍّ"};
+const TH_=[["البَيْت","la maison","f"],["المَسْجِد","la mosquée","f"],["البَاب","la porte","f"],["الكِتَاب","le livre","m"],["القَلَم","le stylo","m"]];
+const AD=[["كَبِير","grand","grande"],["جَمِيل","beau","belle"],["جَدِيد","neuf","neuve"],["قَدِيم","vieux","vieille"],["نَظِيف","propre","propre"]];
+const PA=[["مُجْتَهِد","travailleur"],["كَرِيم","généreux"],["سَعِيد","heureux"],["صَادِق","sincère"],["نَشِيط","actif"]];
+const PL=[["الطُّلَّاب","les élèves"],["الأَوْلَاد","les garçons"],["الرِّجَال","les hommes"]];
+const PASS="فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ، مَبْنِيٌّ عَلَى الفَتْحِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ";
+const GEN_T=[[
+()=>{const v=pk(TV),f=pk(P),o=pk(v.o);return {fr:`${cap(f[1])} ${v.fr} ${o[1]}.`,w:[VP(v.p),N_(NOM(f[0]),"R","fail","d"),N_(ACC(o[0]),"N","maf","f")]}},
+()=>{const v=pk(MV),f=pk(P),l=pk(v.pl);return {fr:`${cap(f[1])} ${v.fr} ${l[1]}.`,w:[VP(v.p),N_(NOM(f[0]),"R","fail","d"),H(v.h,HJ[v.h]),N_(GEN(l[0]),"J","maj","k")]}},
+()=>{const t=pk(TH_),a=pk(AD);return {fr:`${cap(t[1])} est ${t[2]==="f"?a[2]:a[1]}.`,w:[N_(NOM(t[0]),"R","mub","d"),N_(TN(a[0]),"R","kha","d")]}},
+()=>{const t=pk([["كِتَاب","le livre","m"],["قَلَم","le stylo","m"],["بَيْت","la maison","f"]]),o=pk(P),a=pk(AD);return {fr:`${cap(t[1])} ${deFr(o[1])} est ${t[2]==="f"?a[2]:a[1]}.`,w:[N_(NOM(t[0]),"R","mub","d"),N_(GEN(o[0]),"J","mud","k"),N_(TN(a[0]),"R","kha","d")]}},
+()=>{const v=pk(TV),f=pk(P),o=pk(v.o);return {fr:`${cap(f[1])} ${v.fp} ${o[1]}.`,w:[VPR(NOM(v.pr),"R","d"),N_(NOM(f[0]),"R","fail","d"),N_(ACC(o[0]),"N","maf","f")]}},
+()=>{const f=pk(P),a=pk(PA);return {fr:`${cap(f[1])} ${a[1]} est venu.`,w:[VP("جَاءَ"),N_(NOM(f[0]),"R","fail","d"),N_(NOM("ال"+a[0]),"R","nat","d")]}},
+()=>{const f=pk(P),a=pk(PA);return {fr:`${cap(f[1])} est ${a[1]}.`,w:[N_(NOM(f[0]),"R","mub","d"),N_(TN(a[0]),"R","kha","d")]}}
+],[
+()=>{const v=pk(TV),n=pk(NM),o=pk(v.o);return {fr:`${n[1]} n'${v.fr.replace(/^a /,"a pas ")} ${o[1]}.`,w:[H("لَمْ","حَرْفُ جَزْمٍ","Ḥarf de jazm : huissier figé."),VPR(v.pr+"ْ","Z","s"),N_(TN(n[0]),"R","fail","d"),N_(ACC(o[0]),"N","maf","f")]}},
+()=>{const v=pk(TV),f=pk(P),o=pk(v.o);return {fr:`${cap(f[1])} ${/^[aeiouéh]/.test(v.fu)?"n'":"ne "}${v.fu} pas ${o[1]}.`,w:[H("لَنْ","حَرْفُ نَصْبٍ","Ḥarf de naṣb : huissier figé."),VPR(ACC(v.pr),"N","f"),N_(NOM(f[0]),"R","fail","d"),N_(ACC(o[0]),"N","maf","f")]}},
+()=>{const t=pk(TH_),a=pk(AD);return {fr:`${cap(t[1])} était ${t[2]==="f"?a[2]:a[1]}.`,w:[VP("كَانَ","فِعْلٌ مَاضٍ نَاقِصٌ مَبْنِيٌّ عَلَى الفَتْحِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ"),N_(NOM(t[0]),"R","ik","d"),N_(TA(a[0]),"N","kk","f")]}},
+()=>{const f=pk(P),a=pk(PA);return {fr:`Certes, ${f[1]} est ${a[1]}.`,w:[H("إِنَّ","حَرْفُ تَوْكِيدٍ وَنَصْبٍ","Ḥarf de naṣb : figé."),N_(ACC(f[0]),"N","ii","f"),N_(TN(a[0]),"R","ki","d")]}},
+()=>{const v=pk([["جَاءَ","est venu"],["رَجَعَ","est rentré"],["خَرَجَ","est sorti"]]),f=pk(P),h=pk([["مُبْتَسِم","en souriant"],["مُسْرِع","en se dépêchant"],["فَرِح","joyeux"]]);return {fr:`${cap(f[1])} ${v[1]} ${h[1]}.`,w:[VP(v[0]),N_(NOM(f[0]),"R","fail","d"),N_(TA(h[0]),"N","hal","f")]}},
+()=>{const x=pk([["فُتِحَ","البَاب","La porte a été ouverte."],["قُرِئَ","الكِتَاب","Le livre a été lu."],["كُسِرَ","القَلَم","Le stylo a été cassé."],["كُتِبَ","الدَّرْس","La leçon a été écrite."]]);return {fr:x[2],w:[VP(x[0],PASS),N_(NOM(x[1]),"R","nf","d")]}},
+()=>{const [a,b]=two(NM);return {fr:`${a[1]} et ${b[1]} sont venus.`,w:[VP("جَاءَ"),N_(TN(a[0]),"R","fail","d"),H("وَ","حَرْفُ عَطْفٍ","Ḥarf ʿaṭf : figé."),N_(TN(b[0]),"R","atf","d")]}},
+()=>{const t=pk([["كِتَاب","un livre"],["قَلَم","un stylo"],["مَسْجِد","une mosquée"],["طَالِب","un élève"]]);return {fr:`Ceci est ${t[1]}.`,w:[["هٰذَا","R","Démonstratif figé : roi sans couronne, fī maḥalli rafʿ.","i","mub","x","",""],N_(TN(t[0]),"R","kha","d")]}},
+()=>{const t=pk([["تَكْذِب","Ne mens pas."],["تَلْعَب","Ne joue pas."],["تَغْضَب","Ne te mets pas en colère."],["تَتَأَخَّر","Ne sois pas en retard."]]);return {fr:t[1],w:[H("لَا","لَا النَّاهِيَة، حَرْفُ جَزْمٍ","Lā de l'interdiction : huissier figé."),VPR(t[0]+"ْ","Z","s")]}},
+()=>{const v=pk([["سَافَرَ","a voyagé"],["رَجَعَ","est rentré"],["خَرَجَ","est sorti"]]),f=pk(P),z=pk([["لَيْلًا","de nuit"],["صَبَاحًا","le matin"],["مَسَاءً","le soir"]]);return {fr:`${cap(f[1])} ${v[1]} ${z[1]}.`,w:[VP(v[0]),N_(NOM(f[0]),"R","fail","d"),N_(z[0],"N","zarf","f")]}}
+],[
+()=>{const v=pk([["اشْتَرَى","a acheté","فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الفَتْحِ المُقَدَّرِ عَلَى الأَلِفِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ"],["قَرَأَ","a lu",""]]),f=pk(P),n=pk([["عِشْرِينَ","vingt"],["ثَلَاثِينَ","trente"],["أَرْبَعِينَ","quarante"]]),o=v[0]==="قَرَأَ"?["كِتَاب","livres"]:pk([["كِتَاب","livres"],["قَلَم","stylos"],["دِرْهَم","dirhams"]]);return {fr:`${cap(f[1])} ${v[1]} ${n[1]} ${o[1]}.`,w:[VP(v[0],v[2]),N_(NOM(f[0]),"R","fail","d"),N_(n[0],"N","maf","y"),N_(TA(o[0]),"N","tam","f")]}},
+()=>{const p=pk(PL),v=pk([["جَاءَ","sont tous venus"],["نَجَحَ","ont tous réussi"],["حَضَرَ","étaient tous présents"]]);return {fr:`${cap(p[1])} ${v[1]}.`,w:[VP(v[0]),N_(NOM(p[0]),"R","fail","d"),N_("كُلُّهُمْ","R","taw","d")]}},
+()=>{const f=pk(P),x=pk([["فَرِحَ","فَرَح","شَدِيد","s'est beaucoup réjoui"],["نَامَ","نَوْم","عَمِيق","a dormi profondément"],["ضَحِكَ","ضَحِك","كَثِير","a beaucoup ri"],["جَلَسَ","جُلُوس","طَوِيل","s'est assis longuement"]]);return {fr:`${cap(f[1])} ${x[3]}.`,w:[VP(x[0]),N_(NOM(f[0]),"R","fail","d"),N_(TA(x[1]),"N","mutl","f"),N_(TA(x[2]),"N","nat","f")]}},
+()=>{const f=pk(P),v=pk([["وَقَفَ","s'est levé"],["سَكَتَ","s'est tu"]]),a=pk([["احْتِرَام","par respect"],["أَدَب","par politesse"]]);return {fr:`${cap(f[1])} ${v[1]} ${a[1]}.`,w:[VP(v[0]),N_(NOM(f[0]),"R","fail","d"),N_(TA(a[0]),"N","ajl","f")]}},
+()=>{const x=pk([["عَبْدَ","اللهِ","Ô ʿAbdallāh !"],["طَالِبَ","العِلْمِ","Ô chercheur de science !"],["صَاحِبَ","البَيْتِ","Ô maître de maison !"]]);return {fr:x[2],w:[H("يَا","حَرْفُ نِدَاءٍ","Ḥarf de l'appel : figé."),N_(x[0],"N","mun","f"),N_(x[1],"J","mud","k")]}},
+()=>{const p=pk(PL),v=pk([["جَاءَ","sont venus"],["نَجَحَ","ont réussi"],["حَضَرَ","étaient présents"]]),n=pk(NM);return {fr:`${cap(p[1])} ${v[1]}, sauf ${n[1]}.`,w:[VP(v[0]),N_(NOM(p[0]),"R","fail","d"),H("إِلَّا","حَرْفُ اسْتِثْنَاءٍ","Ḥarf d'exception : figé."),N_(TA(n[0]),"N","must","f")]}},
+()=>{const n=pk([["رَجُل","aucun homme"],["طَالِب","aucun élève"],["وَلَد","aucun garçon"]]),l=pk([["البَيْت","dans la maison"],["المَسْجِد","dans la mosquée"],["السُّوق","au marché"]]);return {fr:`Il n'y a ${n[1]} ${l[1]}.`,w:[H("لَا","لَا النَّافِيَةُ لِلْجِنْس","Lā qui nie toute l'espèce : figé."),[ACC(n[0]),"N",EXR.isml,"i","isml","x","","اسْمٌ مَبْنِيٌّ عَلَى الفَتْحِ فِي مَحَلِّ نَصْبٍ، اسْمُ لَا"],H("فِي","حَرْفُ جَرٍّ"),N_(GEN(l[0]),"J","maj","k")]}},
+()=>{const f=pk(P),x=pk([["الجَوّ","بَارِد","le temps était froid"],["الدَّرْس","سَهْل","la leçon était facile"],["الطَّرِيق","طَوِيل","le chemin était long"]]);return {fr:`${cap(f[1])} a pensé que ${x[2]}.`,w:[VP("ظَنَّ"),N_(NOM(f[0]),"R","fail","d"),N_(ACC(x[0]),"N","maf","f","اسْمٌ مَنْصُوبٌ، مَفْعُولٌ بِهِ أَوَّلُ، وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ"),N_(TA(x[1]),"N","maf","f","اسْمٌ مَنْصُوبٌ، مَفْعُولٌ بِهِ ثَانٍ، وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ")]}}
+]];
+const keyOf=s=>s.w.map(w=>w[0]).join(" ");
+function genS(l){const seen=new Set(EX[l].map(keyOf));for(let n=0;n<30;n++){const s=pk(GEN_T[l])();if(!seen.has(keyOf(s))){s.auto=true;return s}}const s=pk(GEN_T[l])();s.auto=true;return s}
 /* ---- Correction automatique de l'analyse tapée ---- */
 const nz=t=>(t||"").normalize("NFC").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[«»،,.؛:()\-]/g," ").replace(/\s+/g," ").trim();
 const RR={fail:/(^|[^ب])فاعل/,maf:/مفعول به/,mub:/مبتدا/,kha:/خبر/,mud:/مضاف اليه/,nat:/نعت|صفه/,nf:/نائب/,ik:/اسم كان/,kk:/خبر كان/,ii:/اسم ان/,ki:/خبر ان/,atf:/معطوف/,hal:/حال/,zarf:/ظرف|مفعول فيه/,tam:/تمييز/,bad:/بدل/,taw:/توكيد/,mutl:/مفعول مطلق/,ajl:/مفعول لاجله|مفعول له/,mun:/منادي/,must:/مستثني/,isml:/اسم لا/};
