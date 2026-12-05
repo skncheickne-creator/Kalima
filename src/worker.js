@@ -18,13 +18,13 @@ async function same(a, b) {
 }
 const isProf = async (code, env) => !!env.TEACHER_CODE && String(code || "").trim() !== "" && (await same(String(code).trim(), String(env.TEACHER_CODE).trim()));
 
-const ROLES = "fail (فاعل), maf (مفعول به), mub (مبتدأ), kha (خبر), maj (اسم مجرور بحرف جر), mud (مضاف إليه), nat (نعت), nf (نائب فاعل), ik (اسم كان), kk (خبر كان), ii (اسم إنّ), ki (خبر إنّ), atf (معطوف), hal (حال), zarf (ظرف / مفعول فيه), tam (تمييز), bad (بدل), taw (توكيد), mutl (مفعول مطلق), ajl (مفعول لأجله), mun (منادى), must (مستثنى), isml (اسم لا النافية للجنس), autre (autre rôle), non (aucun rôle : verbe ou ḥarf)";
+const ROLES = "fail (فاعل), maf (مفعول به), mub (مبتدأ), kha (خبر), maj (اسم مجرور بحرف جر), mud (مضاف إليه), nat (نعت), nf (نائب فاعل), ik (اسم كان), kk (خبر كان), ii (اسم إنّ), ki (خبر إنّ), atf (معطوف), hal (حال), zarf (ظرف / مفعول فيه), tam (تمييز), bad (بدل), taw (توكيد), mutl (مفعول مطلق), ajl (مفعول لأجله), mun (منادى), must (مستثنى), isml (اسم لا النافية للجنس), fsh (فعل الشرط, verbe), jsh (جواب الشرط, verbe), autre (autre rôle), non (aucun rôle : verbe ou ḥarf)";
 
 const METHODE = `Tu es un professeur de grammaire arabe (naḥw) très rigoureux. Tu travailles pour l'application Kalima, qui enseigne l'iʿrāb avec l'image des trônes :
 - Trône R = Rafʿ (marfūʿ), N = Naṣb (manṣūb), J = Jarr (majrūr), Z = Jazm (majzūm), O = trône neutre.
 - Sur le trône neutre (O) : les ḥurūf et les verbes qui n'ont pas de place dans l'iʿrāb (verbe au passé, verbe à l'impératif). Ils sont mabnī.
 - Un nom mabnī qui a une fonction (démonstratif, pronom, relatif, ism lā…) s'assoit sur le trône de sa place (fī maḥalli rafʿ → R, fī maḥalli naṣb → N, fī maḥalli jarr → J) ; sa couronne est « x » (aucune : mot figé).
-- Le verbe au présent s'assoit sur R, N ou Z selon son cas.
+- Le verbe au présent s'assoit sur R, N ou Z selon son cas. Dans une phrase conditionnelle avec un outil jāzim (إِنْ، مَنْ، مَتَى…), le verbe de la condition (rôle fsh) et sa réponse (rôle jsh) sont sur Z. « إِنْ » est un ḥarf (trône O, harf « حَرْفُ شَرْطٍ جَازِمٌ ») ; « مَنْ، مَا، مَتَى… » sont des noms de condition figés, sur le trône de leur place (couronne x).
 - Couronnes : d ḍamma, f fatḥa, k kasra, s sukūn, w wāw, a alif, y yāʾ, nt thubūt an-nūn, nh ḥadhf an-nūn, hl ḥadhf ḥarf al-ʿilla, x aucune (mot figé). Le tanwīn compte comme sa voyelle.
 - Rôles possibles (codes) : ${ROLES}.
 - L'analyse complète (iʿrāb) suit TOUJOURS cet ordre : nature, trône, rôle, couronne, entièrement vocalisée. Exemples du style attendu :
@@ -72,7 +72,7 @@ const CORRIGE_TOOL = {
             mot: { type: "string" },
             trone: { type: "string", enum: ["R", "N", "J", "Z", "O"] },
             nature: { type: "string", enum: ["i", "f", "h"], description: "i nom, f verbe, h ḥarf" },
-            role: { type: "string", enum: ["fail", "maf", "mub", "kha", "maj", "mud", "nat", "nf", "ik", "kk", "ii", "ki", "atf", "hal", "zarf", "tam", "bad", "taw", "mutl", "ajl", "mun", "must", "isml", "autre", "non"] },
+            role: { type: "string", enum: ["fail", "maf", "mub", "kha", "maj", "mud", "nat", "nf", "ik", "kk", "ii", "ki", "atf", "hal", "zarf", "tam", "bad", "taw", "mutl", "ajl", "mun", "must", "isml", "fsh", "jsh", "autre", "non"] },
             couronne: { type: "string", enum: ["d", "f", "k", "s", "w", "a", "y", "nt", "nh", "hl", "x"] },
             harf: { type: "string", description: "Pour un ḥarf seulement : son nom complet vocalisé, ex. حَرْفُ جَزْمٍ. Sinon chaîne vide." },
             irab: { type: "string", description: "L'iʿrāb complet vocalisé, dans l'ordre nature, trône, rôle, couronne." },

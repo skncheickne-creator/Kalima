@@ -689,3 +689,91 @@ Une phrase entière peut avoir le rôle d'un seul mot. Elle peut être khabar, �
 **الإِعْرَاب** : الجُمْلَةُ الفِعْلِيَّةُ فِي مَحَلِّ رَفْعٍ خَبَرٌ
 
 _La phrase verbale est à la place d'un rafʿ ; c'est le khabar._
+
+### أَدَوَاتُ الشَّرْطِ الجَازِمَةُ — Les outils de condition qui mettent au jazm
+
+*العَرْشُ المُحَايِدُ · Trône neutre*
+
+**القَاعِدَة**
+
+جُمْلَةُ الشَّرْطِ تَتَكَوَّنُ مِنْ ثَلَاثَةِ أَجْزَاءٍ: أَدَاةِ الشَّرْطِ، وَفِعْلِ الشَّرْطِ، وَجَوَابِ الشَّرْطِ. أَدَوَاتُ الشَّرْطِ الجَازِمَةُ تَجْزِمُ فِعْلَيْنِ مُضَارِعَيْنِ: فِعْلَ الشَّرْطِ وَجَوَابَهُ. هِيَ: إِنْ، إِذْ مَا، مَنْ، مَا، مَهْمَا، مَتَى، أَيَّانَ، أَيْنَ، أَنَّى، حَيْثُمَا، كَيْفَمَا، أَيٌّ. «إِنْ» وَ«إِذْ مَا» حَرْفَانِ، وَالبَاقِي أَسْمَاءٌ مَبْنِيَّةٌ لَهَا مَحَلٌّ مِنَ الإِعْرَابِ، إِلَّا «أَيٌّ» فَهُوَ مُعْرَبٌ.
+
+**La règle**
+
+La phrase conditionnelle a trois parties : l'outil de condition, le verbe de la condition et la réponse. Les outils de condition jāzima mettent deux verbes au présent au jazm : le verbe de la condition et sa réponse. Ce sont : in, idh mā, man, mā, mahmā, matā, ayyāna, ayna, annā, ḥaythumā, kayfamā, ayy. « In » et « idh mā » sont des ḥurūf ; les autres sont des noms figés qui ont une place dans l'iʿrāb, sauf « ayy », dont la fin change.
+
+**أَمْثِلَة · Exemples**
+
+- **إِنْ** تَدْرُسْ تَنْجَحْ — _Si tu étudies, tu réussis._
+- **مَنْ** يَزْرَعْ يَحْصُدْ — _Qui sème récolte._
+- **مَتَى** تُسَافِرْ أُسَافِرْ — _Quand tu voyageras, je voyagerai._
+
+**الإِعْرَاب** : إِنْ: حَرْفُ شَرْطٍ جَازِمٌ، مَبْنِيٌّ عَلَى السُّكُونِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ
+
+_In : ḥarf de condition jāzim, figé sur le sukūn ; il n'a pas de place dans l'iʿrāb._
+
+### فِعْلُ الشَّرْطِ — Le verbe de la condition
+
+*عَرْشُ الجَزْمِ · Trône du Jazm*
+
+**القَاعِدَة**
+
+فِعْلُ الشَّرْطِ هُوَ الفِعْلُ الَّذِي يَأْتِي بَعْدَ أَدَاةِ الشَّرْطِ مُبَاشَرَةً. إِذَا كَانَ مُضَارِعًا فَهُوَ مَجْزُومٌ، وَعَلَامَةُ جَزْمِهِ السُّكُونُ، أَوْ حَذْفُ النُّونِ، أَوْ حَذْفُ حَرْفِ العِلَّةِ. وَإِذَا كَانَ مَاضِيًا فَهُوَ مَبْنِيٌّ فِي مَحَلِّ جَزْمٍ.
+
+**La règle**
+
+Le verbe de la condition est le verbe qui vient juste après l'outil de condition. S'il est au présent, il est majzūm : sa marque est le sukūn, la chute du nūn ou la chute de la lettre faible. S'il est au passé, il est figé, à la place d'un jazm.
+
+**أَمْثِلَة · Exemples**
+
+- إِنْ **تَدْرُسْ** تَنْجَحْ — _Si tu étudies, tu réussis._
+- مَنْ **يَصْبِرْ** يَظْفَرْ — _Qui patiente obtient ce qu'il veut._
+- إِنْ **تَجْتَهِدُوا** تَنْجَحُوا — _Si vous travaillez, vous réussirez._
+
+**الإِعْرَاب** : فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«إِنْ»، فِعْلُ الشَّرْطِ، وَعَلَامَةُ جَزْمِهِ السُّكُونُ
+
+_Verbe au présent majzūm par « in », verbe de la condition ; sa marque est le sukūn._
+
+### جَوَابُ الشَّرْطِ — La réponse de la condition
+
+*عَرْشُ الجَزْمِ · Trône du Jazm*
+
+**القَاعِدَة**
+
+جَوَابُ الشَّرْطِ هُوَ مَا يَحْدُثُ إِذَا تَحَقَّقَ الشَّرْطُ. إِذَا كَانَ فِعْلًا مُضَارِعًا فَهُوَ مَجْزُومٌ مِثْلَ فِعْلِ الشَّرْطِ. وَإِذَا لَمْ يَصْلُحْ أَنْ يَكُونَ فِعْلَ شَرْطٍ، كَالجُمْلَةِ الاسْمِيَّةِ أَوِ الأَمْرِ، اقْتَرَنَ بِالفَاءِ، وَتَكُونُ الجُمْلَةُ فِي مَحَلِّ جَزْمٍ جَوَابَ الشَّرْطِ.
+
+**La règle**
+
+La réponse de la condition est ce qui arrive si la condition se réalise. Si c'est un verbe au présent, il est majzūm comme le verbe de la condition. Quand il ne peut pas être un verbe de condition, par exemple une phrase nominale ou un ordre, il commence par fa, et la phrase est à la place d'un jazm : c'est la réponse.
+
+**أَمْثِلَة · Exemples**
+
+- إِنْ تَدْرُسْ **تَنْجَحْ** — _Si tu étudies, tu réussis._
+- مَنْ يَزْرَعْ **يَحْصُدْ** — _Qui sème récolte._
+- إِنْ تَجْتَهِدْ **فَأَنْتَ نَاجِحٌ** — _Si tu travailles, tu es gagnant._
+
+**الإِعْرَاب** : فِعْلٌ مُضَارِعٌ مَجْزُومٌ، جَوَابُ الشَّرْطِ، وَعَلَامَةُ جَزْمِهِ السُّكُونُ
+
+_Verbe au présent majzūm, réponse de la condition ; sa marque est le sukūn._
+
+### أَدَوَاتُ الشَّرْطِ غَيْرُ الجَازِمَةِ — Les outils de condition qui ne mettent pas au jazm
+
+*العَرْشُ المُحَايِدُ · Trône neutre*
+
+**القَاعِدَة**
+
+بَعْضُ أَدَوَاتِ الشَّرْطِ لَا تَجْزِمُ: إِذَا، لَوْ، لَوْلَا، كُلَّمَا، لَمَّا. «إِذَا» لِلْمُسْتَقْبَلِ، وَ«لَوْ» لِشَيْءٍ لَمْ يَحْدُثْ، وَ«لَوْلَا» مَعْنَاهَا: لَوْ لَمْ يُوجَدْ. الفِعْلُ بَعْدَهَا يَبْقَى عَلَى حَالِهِ: المَاضِي مَبْنِيٌّ، وَالمُضَارِعُ مَرْفُوعٌ. وَقَدْ يَقْتَرِنُ جَوَابُ «لَوْ» وَ«لَوْلَا» بِاللَّامِ.
+
+**La règle**
+
+Certains outils de condition ne mettent pas au jazm : idhā, law, lawlā, kullamā, lammā. « Idhā » sert pour le futur, « law » pour une chose qui n'a pas eu lieu, et « lawlā » veut dire : s'il n'y avait pas. Le verbe qui les suit garde sa forme : le passé reste figé et le présent reste marfūʿ. La réponse de law et de lawlā peut commencer par la.
+
+**أَمْثِلَة · Exemples**
+
+- **لَوْ** دَرَسْتَ لَنَجَحْتَ — _Si tu avais étudié, tu aurais réussi._
+- **إِذَا** جَاءَ الشِّتَاءُ بَرَدَ الجَوُّ — _Quand l'hiver vient, il fait froid._
+- **لَوْلَا** المَطَرُ لَخَرَجْنَا — _S'il n'y avait pas eu la pluie, nous serions sortis._
+
+**الإِعْرَاب** : لَوْ: حَرْفُ شَرْطٍ غَيْرُ جَازِمٍ، مَبْنِيٌّ عَلَى السُّكُونِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ
+
+_Law : ḥarf de condition non jāzim, figé sur le sukūn ; il n'a pas de place dans l'iʿrāb._
