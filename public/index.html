@@ -58,7 +58,7 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 <nav aria-label="Espaces">
 <a href="#idee" data-v="idee"><span class="ar">الفِكْرَة</span>&nbsp;· L'idée</a>
 <a href="#exercices" data-v="exercices"><span class="ar">التَّمَارِين</span>&nbsp;· Exercices</a>
-<a href="#roles" data-v="roles"><span class="ar">الأَدْوَار</span>&nbsp;· Les rôles</a>
+<a href="#roles" data-v="roles"><span class="ar">الوَظَائِف</span>&nbsp;· Les rôles</a>
 </nav>
 </div></header>
 
@@ -108,8 +108,8 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 <p class="lead"><span class="ar">أَرْبَعَةُ أَسْئِلَة</span> · Pour savoir sur quel trône va un mot, on se pose <b>4 questions</b>, toujours dans cet ordre :</p>
 <div class="steps">
 <div class="step"><span class="n">1</span><h3>Sa nature</h3><span class="ar">نَوْعُ الكَلِمَة</span><p>Est-ce un nom (ism), un verbe (fiʿl) ou un petit mot (ḥarf) ?</p></div>
-<div class="step"><span class="n">2</span><h3>Son trône</h3><span class="ar">الوَظِيفَة</span><p>Sur quel trône est-il assis : Rafʿ, Naṣb, Jarr, Jazm ou neutre ?</p></div>
-<div class="step"><span class="n">3</span><h3>Son rôle</h3><span class="ar">الدَّوْر</span><p>Quel travail fait-il ? C'est lui qui explique pourquoi le mot est sur ce trône.</p></div>
+<div class="step"><span class="n">2</span><h3>Son trône</h3><span class="ar">الحُكْمُ الإِعْرَابِيّ</span><p>Sur quel trône est-il assis : Rafʿ, Naṣb, Jarr, Jazm ou neutre ?</p></div>
+<div class="step"><span class="n">3</span><h3>Son rôle</h3><span class="ar">الوَظِيفَة</span><p>Quel travail fait-il ? C'est lui qui explique pourquoi le mot est sur ce trône.</p></div>
 <div class="step"><span class="n">4</span><h3>Sa couronne</h3><span class="ar">العَلَامَة</span><p>La fin du mot qui prouve son trône : ḍamma, fatḥa, kasra, sukūn…</p></div>
 </div>
 </div>
@@ -247,7 +247,7 @@ details.role summary::-webkit-details-marker{display:none}
 </style>
 <section class="view" id="v-roles">
 <div class="wrap sec" style="padding-bottom:48px">
-<h2 class="bi"><span class="ar">جَمِيعُ الأَدْوَار</span>Tous les rôles, du plus simple au plus avancé</h2>
+<h2 class="bi"><span class="ar">جَمِيعُ الوَظَائِف</span>Tous les rôles, du plus simple au plus avancé</h2>
 <div class="tools"><div class="chips" id="rlvl" aria-label="Filtrer par niveau"></div><label><span class="muted" style="font-size:14px"><span class="ar">ابْحَثْ</span> · Chercher un rôle</span><br><input id="q" type="search" placeholder="fāʿil, ḥāl, تمييز…" autocomplete="off"></label></div>
 <div id="rlist"></div>
 </div>
@@ -289,7 +289,7 @@ const s=LESSON[li];
 $("#lessonSeats").innerHTML=s.w.map((w,i)=>`<button class="seat" style="--c:${T[w[1]].c}" aria-pressed="${i===lw}" data-i="${i}"><span class="w ar">${w[0]}</span><svg aria-hidden="true"><use href="#th"/></svg><span class="lab"><span class="ar">${T[w[1]].ar}</span> · ${T[w[1]].fr}</span></button>`).join("");
 const w=s.w[lw];
 $("#lessonFr").textContent=s.fr;
-$("#lessonWhy").innerHTML=`<div><b>1. <span class="ar">نَوْعُ الكَلِمَة</span> · Nature</b>${w[2]}</div><div style="border-color:${T[w[1]].c}"><b>2. <span class="ar">الوَظِيفَة</span> · Trône</b><span style="color:${T[w[1]].c};font-weight:800">${T[w[1]].ar} · ${T[w[1]].fr}</span></div><div><b>3. <span class="ar">الدَّوْر</span> · Rôle</b>${w[3]}</div><div><b>4. <span class="ar">العَلَامَة</span> · Couronne</b>${w[4]}</div>`;
+$("#lessonWhy").innerHTML=`<div><b>1. <span class="ar">نَوْعُ الكَلِمَة</span> · Nature</b>${w[2]}</div><div style="border-color:${T[w[1]].c}"><b>2. <span class="ar">العَرْش</span> · Trône</b><span style="color:${T[w[1]].c};font-weight:800">${T[w[1]].ar} · ${T[w[1]].fr}</span></div><div><b>3. <span class="ar">الوَظِيفَة</span> · Rôle</b>${w[3]}</div><div><b>4. <span class="ar">العَلَامَة</span> · Couronne</b>${w[4]}</div>`;
 }
 $("#lessonPick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;li=+b.dataset.i;lw=Math.min(1,LESSON[li].w.length-1);drawLesson()});
 $("#lessonSeats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lw=+b.dataset.i;drawLesson()});
@@ -314,7 +314,7 @@ const optsN=v=>opt(v,Object.keys(NAT).map(k=>[k,NAT[k][0]+" · "+NAT[k][1]]));
 const optsM=v=>opt(v,Object.keys(MK).map(k=>[k,MK[k][0]+" · "+MK[k][1]]));
 const optsT=v=>opt(v,ORDER.map(k=>[k,T[k].ar+" · "+T[k].fr]));
 const optsR=v=>`<option value="">Choisir…</option>`+ROLES.map(g=>`<optgroup label="${g[0]}">${g[1].map(r=>`<option value="${r[0]}"${v===r[0]?" selected":""}>${r[1]} · ${r[2]}</option>`).join("")}</optgroup>`).join("");
-const LBL={n:"1. <span class='ar'>نَوْعُ الكَلِمَة</span> · Nature",t:"2. <span class='ar'>الوَظِيفَة</span> · Trône",r:"3. <span class='ar'>الدَّوْر</span> · Rôle",m:"4. <span class='ar'>العَلَامَة</span> · Couronne"};
+const LBL={n:"1. <span class='ar'>نَوْعُ الكَلِمَة</span> · Nature",t:"2. <span class='ar'>العَرْش (الحُكْم)</span> · Trône",r:"3. <span class='ar'>الوَظِيفَة</span> · Rôle",m:"4. <span class='ar'>العَلَامَة</span> · Couronne"};
 const EX=[[
 {fr:"Le garçon est allé à l'école.",w:[["ذَهَبَ","O","Verbe au passé : figé, sans rôle.","f","non","x"],["الوَلَدُ","R","Celui qui fait l'action.","i","fail","d"],["إِلَى","O","Ḥarf jarr : il ne change jamais.","h","non","x"],["المَدْرَسَةِ","J","Il vient après إِلَى.","i","maj","k"]]},
 {fr:"L'élève a lu le livre.",w:[["قَرَأَ","O","Verbe au passé : figé, sans rôle.","f","non","x"],["الطَّالِبُ","R","Celui qui fait l'action.","i","fail","d"],["الكِتَابَ","N","Celui qui reçoit l'action.","i","maf","f"]]},
