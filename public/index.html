@@ -710,7 +710,7 @@ out.push(["t",tr]);
 if(w[3]==="i"||(w[3]==="f"&&RR[w[4]])){let r;if(w[4]==="maj")r=/حرف (ال)?جر|بحرف/.test(t)||t.includes(nz(s.w[i-1]?s.w[i-1][0]:"@@"));else r=RR[w[4]]?RR[w[4]].test(t):true;if(w[4]==="fail"&&/نائب/.test(t))r=false;out.push(["r",r])}
 const b=(m.match(/مبني علي (ال)?(\S+)/)||[])[2];const mk=b?new RegExp(b.slice(0,3)):MR[w[5]];out.push(["m",mk?mk.test(t):true]);
 return out}
-const GL={n:"نَوْع · Nature",t:"عَرْش · Trône",r:"وَظِيفَة · Rôle",m:"عَلَامَة · Couronne"};
+const GL={n:"نَوْع · Nature",t:"الحُكْم · Cas",r:"وَظِيفَة · Rôle",m:"عَلَامَة · Couronne"};
 /* ---- Claude (espace professeur) ---- */
 async function api(path,data){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),90000);let r;try{r=await fetch(path,{method:"POST",signal:ac.signal,headers:{"content-type":"application/json","x-prof-code":store.pcode||""},body:JSON.stringify(data)})}catch(e){throw new Error(e.name==="AbortError"?"Claude n'a pas répondu à temps. Réessaie.":"Pas de connexion au serveur. Vérifie que tu es bien sur ton adresse Cloudflare.")}finally{clearTimeout(to)}const d=await r.json().catch(()=>({}));
 if(r.status===401){store.profOk=false;save();route();$("#gateMsg").textContent="Retape ton code professeur pour utiliser Claude.";throw new Error("Retape ton code professeur.")}
