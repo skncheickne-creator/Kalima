@@ -51,8 +51,15 @@ nav{display:flex;gap:6px;flex-wrap:wrap}
 nav a .ar{font-size:18px}
 nav a{min-height:44px;display:inline-flex;align-items:center;gap:4px;padding:0 14px;border-radius:999px;text-decoration:none;color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.3)}
 nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
-@media(max-width:760px){.top .wrap{padding-block:8px}.brand{font-size:18px}nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}nav a{flex-direction:column;justify-content:center;gap:0;padding:4px 2px;min-height:50px;border-radius:12px;font-size:12px;line-height:1.15;text-align:center}nav a .ar{font-size:15px;line-height:1.3}nav a .sep{display:none}}
+@media(max-width:760px){.top .wrap{padding-block:8px}.brand{font-size:18px}nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:100%}nav a{flex-direction:column;justify-content:center;gap:0;padding:4px 2px;min-height:50px;border-radius:12px;font-size:12px;line-height:1.15;text-align:center}nav a .ar{font-size:15px;line-height:1.3}nav a .sep{display:none}nav a span{white-space:nowrap}}
+@media(max-width:420px){nav a{font-size:10.5px;letter-spacing:-.01em}nav a .ar{font-size:14px}}
 .view{display:none}.view.on{display:block}
+.auth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:700px){.auth{grid-template-columns:minmax(0,1fr)}}
+.alist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.alist li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--card);border-radius:14px;padding:10px 12px}
+.alist .ph{flex:1 1 220px;font-family:Amiri,serif;font-size:22px;direction:rtl}
+.alist .mt{font-size:13px;color:var(--mute);font-weight:700;white-space:nowrap}
+.viewer{display:flex;flex-direction:column;gap:10px;margin-top:12px}.viewer iframe{width:100%;height:min(75vh,900px);border:2px solid var(--gold);border-radius:14px;background:#fff}
 .gate{display:flex;flex-direction:column;gap:14px;background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:20px}
 .gate label{display:flex;flex-direction:column;gap:6px;font-weight:700}
 .gate input{font:inherit;font-size:18px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px}
@@ -65,6 +72,7 @@ body.teacher .prof-only{display:block!important}
 <a href="#idee" data-v="idee"><span class="ar">الفِكْرَة</span><span class="sep"> · </span><span>L'idée</span></a>
 <a href="#exercices" data-v="exercices"><span class="ar">التَّمَارِين</span><span class="sep"> · </span><span>Exercices</span></a>
 <a href="#roles" data-v="roles"><span class="ar">الوَظَائِف</span><span class="sep"> · </span><span>Les rôles</span></a>
+<a href="#espace" data-v="espace"><span class="ar">مَسَاحَتِي</span><span class="sep"> · </span><span>Mon espace</span></a>
 <a href="#professeur" data-v="professeur"><span class="ar">الأُسْتَاذ</span><span class="sep"> · </span><span>Professeur</span></a>
 </nav>
 </div></header>
@@ -264,6 +272,10 @@ body.teacher .prof-only{display:block!important}
 <h3><span class="ar">جُمَلِي</span> · Mes phrases</h3><ul class="plist" id="pList"></ul>
 <div class="acts"><button class="sm" id="logout" type="button"><span class="ar">اخْرُجْ</span> · Quitter l'espace professeur sur cet appareil</button></div>
 </div></details>
+<details class="prof prof-only" id="profEl"><summary><span><span class="ar">تَلَامِيذِي</span> · Mes élèves et leurs analyses</span></summary><div class="pb">
+<p class="msg" id="tMsg" aria-live="polite"></p><div class="chips" id="tList"></div><ul class="alist" id="tA"></ul>
+<div class="viewer" id="tView" hidden><div class="acts"><button class="btn main" id="tPrint"><span class="ar">اطْبَعْ</span> · Imprimer ou PDF</button><button class="btn" id="tClose"><span class="ar">أَغْلِقْ</span> · Fermer</button></div><iframe id="tFrame" title="Analyse de l'élève"></iframe></div>
+</div></details>
 <div class="bar"><div class="chips" id="lvl" aria-label="Niveau"></div><p class="muted" id="score"></p></div>
 <div class="bar"><p><b id="count"></b> <span class="muted" id="trad"></span></p></div>
 <div class="sent ar" id="sent" aria-label="La phrase"></div>
@@ -337,6 +349,32 @@ a.rcard .badge{align-self:flex-start;margin-top:4px}
 .rp .nav2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .rp .nav2 a{min-height:48px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700}
 </style>
+<section class="view" id="v-espace">
+<div class="wrap sec" style="padding-bottom:48px">
+<h2 class="bi"><span class="ar">مَسَاحَتِي</span>Mon espace</h2>
+<div id="eOut">
+<p class="lead muted">Crée ton espace pour garder toutes tes analyses : après chaque « Vérifier », ton exercice s'enregistre ici, et tu peux le rouvrir ou l'imprimer depuis n'importe quel appareil.</p>
+<div class="auth">
+<form id="fSign" class="gate"><h3><span class="ar">أَنْشِئْ مَسَاحَتِي</span> · Créer mon espace</h3>
+<label for="sNom"><span>Ton prénom ou pseudo</span><input id="sNom" autocomplete="username" required maxlength="30"></label>
+<label for="sMdp"><span>Choisis un mot de passe (4 caractères minimum)</span><input id="sMdp" type="password" autocomplete="new-password" required minlength="4"></label>
+<label for="sMdp2"><span>Retape le mot de passe</span><input id="sMdp2" type="password" autocomplete="new-password" required minlength="4"></label>
+<button class="btn main" type="submit"><span class="ar">أَنْشِئْ</span> · Créer</button><p class="msg" id="sMsg" aria-live="polite"></p></form>
+<form id="fLog" class="gate"><h3><span class="ar">ادْخُلْ</span> · J'ai déjà un espace</h3>
+<label for="lNom"><span>Ton prénom ou pseudo</span><input id="lNom" autocomplete="username" required maxlength="30"></label>
+<label for="lMdp"><span>Ton mot de passe</span><input id="lMdp" type="password" autocomplete="current-password" required></label>
+<button class="btn main" type="submit"><span class="ar">ادْخُلْ</span> · Entrer</button><p class="msg" id="lMsg" aria-live="polite"></p></form>
+</div>
+</div>
+<div id="eIn" hidden>
+<div class="bar"><p class="lead"><span class="ar" style="font-size:24px">مَرْحَبًا</span> <b id="eHello"></b></p><button class="sm" id="eOutBtn"><span class="ar">اخْرُجْ</span> · Se déconnecter</button></div>
+<h3 class="bi"><span class="ar">تَحْلِيلَاتِي</span>Mes analyses</h3>
+<p class="msg" id="eMsg" aria-live="polite"></p>
+<ul class="alist" id="eList"></ul>
+</div>
+<div class="viewer" id="eView" hidden><div class="acts"><button class="btn main" id="ePrint"><span class="ar">اطْبَعْ</span> · Imprimer ou PDF</button><button class="btn" id="eDl"><span class="ar">حَمِّلْ</span> · Télécharger</button><button class="btn" id="eClose"><span class="ar">أَغْلِقْ</span> · Fermer</button></div><iframe id="eFrame" title="Analyse enregistrée"></iframe></div>
+</div>
+</section>
 <section class="view" id="v-gate">
 <div class="wrap sec" style="padding-block:48px;max-width:520px">
 <h2 class="bi"><span class="ar">مَسَاحَةُ الأُسْتَاذ</span>Espace professeur</h2>
@@ -507,20 +545,23 @@ done=true;sel=null;let tot=s.w.filter(w=>w[1]).length;let good=s.w.filter((w,i)=
 if(!tot){$("#msg").textContent="Phrase libre : corrigez ensemble en direct."}
 else if(good===tot){if(lv<3){const a=store["done"+lv]||[],k=keyOf(s);if(!a.includes(k))a.push(k);store["done"+lv]=a.slice(-500);save()}$("#msg").textContent="مُمْتَاز ! Trônes et analyse : tout est juste."}
 else{$("#msg").textContent=`${good} réponse${good>1?"s":""} juste${good>1?"s":""} sur ${tot} (trônes et analyse). Regarde les ✗ et le corrigé, puis recommence.`}
+if(ME.token&&!T_ON()){saveRec()}else if(!ME.token&&!T_ON()){$("#msg").textContent+=" Crée ton espace (bouton « Mon espace ») pour garder tes analyses."}
 drawLv();drawEx()});
-function summary(){const s=EX[lv][ix];const d=new Date();const date=d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});let tot=0,good=0;
-const rows=s.w.map((w,i)=>{const k=pl[i],g=grade(s,i)||[];const tOK=w[1]?k===w[1]:null;if(w[1]){tot++;if(tOK)good++}g.forEach(([x,ok])=>{tot++;if(ok)good++});
-const ck=g.map(([x,ok])=>`<span class="${ok?"ok":"ko"}">${GL[x]} ${ok?"✓":"✗"}</span>`).join(" ");
-return `<tr><td class="w">${esc(w[0])}</td><td>${k?T[k].ar+"<br><small>"+T[k].fr+"</small>":"—"}${tOK===null?"":tOK?' <b class="ok">✓</b>':` <b class="ko">✗</b><br><small>Bon trône : ${T[w[1]].ar} · ${T[w[1]].fr}</small>`}</td><td class="a">${esc(an[i]||"—")}${ck?`<div class="ck">${ck}</div>`:""}</td><td class="a">${esc(model(s,i)||"—")}</td></tr>`}).join("");
+function buildRecord(){const s=EX[lv][ix];let tot=0,good=0;const words=s.w.map((w,i)=>{const k=pl[i]||"",g=grade(s,i)||[];if(w[1]){tot++;if(k===w[1])good++}g.forEach(([x,ok])=>{tot++;if(ok)good++});return {w:w[0],t:w[1]||"",p:k,a:an[i]||"",m:model(s,i)||"",g}});
+return {d:new Date().toISOString(),lv,fr:s.fr||"",words,score:tot?[good,tot]:null}}
+function sumHTML(r,who){const date=new Date(r.d).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+const rows=r.words.map(x=>{const tOK=x.t?x.p===x.t:null;const ck=(x.g||[]).map(([k,ok])=>`<span class="${ok?"ok":"ko"}">${GL[k]} ${ok?"✓":"✗"}</span>`).join(" ");
+return `<tr><td class="w">${esc(x.w)}</td><td>${T[x.p]?T[x.p].ar+"<br><small>"+T[x.p].fr+"</small>":"—"}${tOK===null?"":tOK?' <b class="ok">✓</b>':` <b class="ko">✗</b><br><small>Bon trône : ${T[x.t].ar} · ${T[x.t].fr}</small>`}</td><td class="a">${esc(x.a||"—")}${ck?`<div class="ck">${ck}</div>`:""}</td><td class="a">${esc(x.m||"—")}</td></tr>`}).join("");
 return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kalima – Mon analyse</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;700;800&display=swap"><style>
 body{margin:0;font:15px/1.5 Nunito,sans-serif;color:#0e1a3a;background:#fff}header{background:#0e1a3a;color:#fff;padding:16px 20px;border-bottom:4px solid #c9a45c}header b{font-size:22px}header span{font-family:Amiri,serif;color:#c9a45c;font-size:24px;margin-left:10px}
 main{padding:16px 20px;max-width:900px;margin:auto}.s{font-family:Amiri,serif;font-size:34px;direction:rtl;text-align:center;margin:10px 0 0}.fr{text-align:center;color:#4f5a73;margin:0 0 12px}.sc{text-align:center;font-weight:800;font-size:18px;margin:0 0 14px}
 .tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{border:1px solid #e3ddcf;padding:8px;vertical-align:top;text-align:left}th{background:#f7f4ec;font-size:13px}td.w{font-family:Amiri,serif;font-size:30px;text-align:center;font-weight:700}td.a{font-family:Amiri,serif;font-size:18px;direction:rtl;text-align:right}
 .ok{color:#1e6b52}.ko{color:#b42318}.ck{font-family:Nunito,sans-serif;font-size:12px;direction:ltr;text-align:left;margin-top:4px}small{color:#4f5a73}button{font:inherit;font-weight:800;padding:10px 18px;border-radius:999px;border:2px solid #c9a45c;background:#c9a45c;color:#0e1a3a;cursor:pointer}footer{color:#4f5a73;font-size:12px;padding:12px 20px;text-align:center}@media print{button{display:none}}
-</style></head><body><header><b>Kalima</b><span>كَلِمَة</span><div style="font-size:13px;opacity:.8">Mon analyse grammaticale · ${date}${lv<3?" · "+LV[lv].split(" · ")[1]:""}</div></header><main>
-<p class="s">${esc(s.w.map(w=>w[0]).join(" ").replace(/ ـ/g,""))}</p><p class="fr">${esc(s.fr||"")}</p>${tot?`<p class="sc">Score : ${good} / ${tot}</p>`:""}
-<div class="tbl"><table><thead><tr><th>Mot</th><th>Mon trône</th><th>Mon analyse</th><th>Corrigé</th></tr></thead><tbody>${rows}</tbody></table></div>
+</style></head><body><header><b>Kalima</b><span>كَلِمَة</span><div style="font-size:13px;opacity:.8">${who?esc(who)+" · ":""}Analyse grammaticale · ${date}${r.lv<3?" · "+LV[r.lv].split(" · ")[1]:""}</div></header><main>
+<p class="s">${esc(r.words.map(x=>x.w).join(" ").replace(/ ـ/g,""))}</p><p class="fr">${esc(r.fr)}</p>${r.score?`<p class="sc">Score : ${r.score[0]} / ${r.score[1]}</p>`:""}
+<div class="tbl"><table><thead><tr><th>Mot</th><th>Trône choisi</th><th>Analyse</th><th>Corrigé</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p style="text-align:center;margin-top:16px"><button onclick="print()">Imprimer ou enregistrer en PDF</button></p></main><footer>Kalima — la grammaire arabe simplifiée</footer></body></html>`}
+function summary(){return sumHTML(buildRecord(),ME.nom||"")}
 $("#dl").addEventListener("click",()=>{const html=summary();const d=new Date();const name=`kalima-analyse-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.html`;
 try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download=name;document.body.appendChild(a);a.click();a.remove();$("#msg").textContent="Résumé téléchargé : ouvre-le pour le garder, l'imprimer ou l'enregistrer en PDF."}catch(e){$("#msg").textContent="Le téléchargement n'a pas marché ici : utilise l'adresse de l'appli."}});
 $("#reset").addEventListener("click",()=>{pl={};an={};sel=0;done=false;$("#msg").textContent="";drawEx()});
@@ -562,7 +603,7 @@ $("#rlvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 $("#q").addEventListener("input",drawRoles);
 
 /* ---- Navigation ---- */
-function route(){const h=location.hash.slice(1);const want=h==="professeur";const t=want&&!!store.profOk;if(t){store.prof=true;save()}document.documentElement.classList.toggle("isprof",!!store.prof);const was=T_ON();document.body.classList.toggle("teacher",t);const isR=h.startsWith("role-");if(isR)drawRole(h.slice(5));const v=want&&!t?"gate":t?"exercices":isR?"role":["idee","exercices","roles"].includes(h)?h:"idee";document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===(want?"professeur":v==="role"?"roles":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(was!==t){fresh();fit()}if(v==="gate")setTimeout(()=>$("#gateCode").focus(),50)}
+function route(){const h=location.hash.slice(1);const want=h==="professeur";const t=want&&!!store.profOk;if(t){store.prof=true;save()}document.documentElement.classList.toggle("isprof",!!store.prof);const was=T_ON();document.body.classList.toggle("teacher",t);const isR=h.startsWith("role-");if(isR)drawRole(h.slice(5));const v=want&&!t?"gate":t?"exercices":isR?"role":["idee","exercices","roles","espace"].includes(h)?h:"idee";if(v==="espace")drawEspace();document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===(want?"professeur":v==="role"?"roles":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(was!==t){fresh();fit()}if(v==="gate")setTimeout(()=>$("#gateCode").focus(),50)}
 $("#gateForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("#gateMsg");m.textContent="Vérification…";try{const r=await fetch("/api/prof",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:$("#gateCode").value})});const d=await r.json().catch(()=>({}));if(d.ok){store.profOk=true;store.prof=true;store.pcode=$("#gateCode").value.trim();save();$("#gateCode").value="";m.textContent="";route()}else if(d.error==="no-code"){m.textContent="Aucun code n'est encore réglé dans Cloudflare (TEACHER_CODE)."}else{m.textContent="Code incorrect."}}catch(err){m.textContent="Impossible de vérifier le code ici : ouvre ton adresse Cloudflare."}});
 $("#logout").addEventListener("click",()=>{store.profOk=false;store.prof=false;save();location.hash="idee";route()});
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
@@ -645,6 +686,34 @@ $("#pAI").addEventListener("click",async()=>{const M=$("#aiMsg");if(!draft.lengt
 try{const d=await api("/api/corrige",{words:draft.map(x=>x[0]),fr:$("#pFr").value.trim()});(d.mots||[]).forEach((m,i)=>{if(!draft[i])return;draft[i]=[draft[i][0],m.trone||"",m.explication||"",m.nature||"",m.role==="autre"?"":(m.role||""),m.couronne||"",m.harf||"",m.irab||""]});drawDraft();M.textContent="Corrigé prêt : le trône et l'analyse de chaque mot sont remplis juste au-dessus. Relis-les, puis touche « Afficher la phrase aux élèves »."}
 catch(e){M.textContent=e.message}finally{b.disabled=false}});
 
+/* ---- Espace élève ---- */
+const ME={token:store.etok||"",nom:store.enom||""};
+async function eapi(path,data,prof){let r;try{r=await fetch(path,{method:"POST",headers:{"content-type":"application/json","x-eleve":ME.token,"x-prof-code":prof?(store.pcode||""):""},body:JSON.stringify(data||{})})}catch(e){throw new Error("Pas de connexion au serveur.")}
+const d=await r.json().catch(()=>({}));if(d.error==="no-db")throw new Error("L'espace élève n'est pas encore activé : la base Cloudflare doit d'abord être créée.");
+if(r.status===401&&d.error==="session"){ME.token="";ME.nom="";store.etok="";store.enom="";save();drawEspace();throw new Error("Ta session a expiré : reconnecte-toi.")}
+if(!r.ok||!d.ok){const M={nom:"Le prénom doit faire 2 à 30 caractères (lettres, chiffres, espace, - _ .).",mdp:"Le mot de passe doit faire au moins 4 caractères.",pris:"Ce prénom est déjà pris : choisis-en un autre (ajoute une initiale, par exemple).",identifiants:"Prénom ou mot de passe incorrect.",code:"Retape ton code professeur."};throw new Error(M[d.error]||"Le serveur ne répond pas comme prévu (code "+r.status+"). Utilise l'adresse de l'appli.")}return d}
+const fmtD=d=>{try{return new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})}catch(e){return ""}};
+const item=(x,btns)=>`<li><span class="ph">${esc((x.p||"").replace(/ ـ/g,""))}</span><span class="mt">${fmtD(x.d)}${x.sc?" · "+x.sc[0]+"/"+x.sc[1]:""}</span>${btns}</li>`;
+function showIn(frame,box,html){$(box).hidden=false;$(frame).srcdoc=html;$(box).scrollIntoView({behavior:"smooth",block:"start"})}
+async function drawEspace(){const inn=!!ME.token;$("#eOut").hidden=inn;$("#eIn").hidden=!inn;$("#eView").hidden=true;if(!inn)return;$("#eHello").textContent=ME.nom;$("#eMsg").textContent="Chargement…";
+try{const d=await eapi("/api/eleve/liste");$("#eMsg").textContent=d.items.length?"":"Pas encore d'analyse : fais un exercice et touche « Vérifier », il s'enregistrera ici.";$("#eList").innerHTML=d.items.map(x=>item(x,`<button class="sm" data-open="${esc(x.id)}"><span class="ar">افْتَحْ</span> · Ouvrir</button><button class="sm" data-del="${esc(x.id)}"><span class="ar">احْذِفْ</span> · Supprimer</button>`)).join("")}catch(e){$("#eMsg").textContent=e.message}}
+async function auth(path,nom,mdp,msg){$(msg).textContent="…";try{const d=await eapi(path,{nom,mdp});ME.token=d.token;ME.nom=d.nom;store.etok=d.token;store.enom=d.nom;save();$(msg).textContent="";drawEspace()}catch(e){$(msg).textContent=e.message}}
+$("#fSign").addEventListener("submit",e=>{e.preventDefault();if($("#sMdp").value!==$("#sMdp2").value){$("#sMsg").textContent="Les deux mots de passe ne sont pas pareils.";return}auth("/api/eleve/inscription",$("#sNom").value,$("#sMdp").value,"#sMsg")});
+$("#fLog").addEventListener("submit",e=>{e.preventDefault();auth("/api/eleve/connexion",$("#lNom").value,$("#lMdp").value,"#lMsg")});
+$("#eOutBtn").addEventListener("click",()=>{ME.token="";ME.nom="";store.etok="";store.enom="";save();drawEspace()});
+let curRec=null;
+$("#eList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;try{if(b.dataset.open){const d=await eapi("/api/eleve/ouvrir",{id:b.dataset.open});if(!d.rec)throw new Error("Analyse introuvable.");curRec=d.rec;showIn("#eFrame","#eView",sumHTML(d.rec,ME.nom))}else{await eapi("/api/eleve/supprimer",{id:b.dataset.del});drawEspace()}}catch(err){$("#eMsg").textContent=err.message}});
+$("#ePrint").addEventListener("click",()=>{try{$("#eFrame").contentWindow.print()}catch(e){}});
+$("#eDl").addEventListener("click",()=>{if(!curRec)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([sumHTML(curRec,ME.nom)],{type:"text/html"}));a.download="kalima-analyse-"+curRec.d.slice(0,10)+".html";document.body.appendChild(a);a.click();a.remove()});
+$("#eClose").addEventListener("click",()=>{$("#eView").hidden=true});
+async function saveRec(){try{await eapi("/api/eleve/enregistrer",{rec:buildRecord()});$("#msg").textContent+=" Enregistré dans ton espace ✓"}catch(e){$("#msg").textContent+=" ("+e.message+")"}}
+/* professeur : voir les élèves */
+let tSel="";
+$("#profEl").addEventListener("toggle",async()=>{if(!$("#profEl").open)return;$("#tMsg").textContent="Chargement…";try{const d=await eapi("/api/prof/eleves",{},true);$("#tMsg").textContent=d.eleves.length?"Touche un élève pour voir ses analyses.":"Aucun élève inscrit pour l'instant.";$("#tList").innerHTML=d.eleves.map(x=>`<button class="chip" data-k="${esc(x.k)}" data-n="${esc(x.nom)}">${esc(x.nom)}</button>`).join("")}catch(e){$("#tMsg").textContent=e.message}});
+$("#tList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;tSel=b.dataset.k;$("#tList").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#tMsg").textContent="Chargement…";try{const d=await eapi("/api/prof/analyses",{k:tSel},true);$("#tMsg").textContent=d.items.length?`${b.dataset.n} : ${d.items.length} analyse${d.items.length>1?"s":""}`:`${b.dataset.n} n'a pas encore d'analyse.`;$("#tA").innerHTML=d.items.map(x=>item(x,`<button class="sm" data-id="${esc(x.id)}" data-n="${esc(b.dataset.n)}"><span class="ar">افْتَحْ</span> · Ouvrir</button>`)).join("")}catch(err){$("#tMsg").textContent=err.message}});
+$("#tA").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;try{const d=await eapi("/api/prof/analyse",{k:tSel,id:b.dataset.id},true);if(d.rec)showIn("#tFrame","#tView",sumHTML(d.rec,b.dataset.n))}catch(err){$("#tMsg").textContent=err.message}});
+$("#tPrint").addEventListener("click",()=>{try{$("#tFrame").contentWindow.print()}catch(e){}});
+$("#tClose").addEventListener("click",()=>{$("#tView").hidden=true});
 /* ---- Tableaux au stylet : encre lissée, épaisseur selon la pression ---- */
 function makeBoard(x){const cv=$("#"+x+"cv"),cx=cv.getContext("2d"),lv2=$("#"+x+"cv2"),lx=lv2.getContext("2d");let strokes=[],cur=null,col="#0e1a3a",erase=false;
 function fit(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;[cv,lv2].forEach(c=>{c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)});[cx,lx].forEach(c=>c.setTransform(d,0,0,d,0,0));redraw()}

@@ -3,6 +3,8 @@
 // - /api/corrige  : Claude prépare le corrigé complet d'une phrase (espace professeur).
 // - /api/lire     : Claude lit une phrase écrite au stylet (espace professeur).
 // - /api/tableau  : Claude lit l'écriture au stylet et corrige l'analyse (espace professeur).
+// - /api/eleve/*  : comptes élèves et analyses enregistrées (base KV « DB »).
+// - /api/prof/eleves, /api/prof/analyses, /api/prof/analyse : le professeur voit le travail des élèves.
 // Secrets à régler dans Cloudflare : TEACHER_CODE, ANTHROPIC_API_KEY. Facultatif : CLAUDE_MODEL.
 
 const json = (data, status = 200) =>
@@ -113,6 +115,82 @@ const TABLEAU_TOOL = {
   },
 };
 
+
+// ---------- Espace élève (base Cloudflare KV « DB ») ----------
+const enc = new TextEncoder();
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+const b64u = (str) => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = (str) => decodeURIComponent(escape(atob(str.replace(/-/g, "+").replace(/_/g, "/"))));
+const keyName = (nom) => String(nom || "").trim().replace(/\s+/g, " ").toLowerCase();
+async function secret(env) {
+  let s = await env.DB.get("cfg:secret");
+  if (!s) { s = hex(crypto.getRandomValues(new Uint8Array(32))); await env.DB.put("cfg:secret", s); }
+  return s;
+}
+async function hmac(env, msg) {
+  const k = await crypto.subtle.importKey("raw", enc.encode(await secret(env)), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", k, enc.encode(msg)));
+}
+async function hashPw(pw, salt) {
+  const k = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]);
+  return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: enc.encode(salt), iterations: 100000 }, k, 256));
+}
+async function makeToken(env, k) {
+  const exp = Date.now() + 180 * 864e5;
+  const payload = b64u(k) + "." + exp;
+  return payload + "." + (await hmac(env, payload));
+}
+async function readToken(env, t) {
+  const [a, exp, sig] = String(t || "").split(".");
+  if (!a || !exp || !sig || +exp < Date.now()) return null;
+  if (!(await same(sig, await hmac(env, a + "." + exp)))) return null;
+  try { return unb64u(a); } catch (e) { return null; }
+}
+async function eleveApi(path, body, request, env) {
+  if (!env.DB) return json({ ok: false, error: "no-db" }, 500);
+  if (path === "/api/eleve/inscription" || path === "/api/eleve/connexion") {
+    const nom = String(body.nom || "").trim().replace(/\s+/g, " ");
+    const mdp = String(body.mdp || "");
+    const k = keyName(nom);
+    if (!/^[\p{L}\p{N} _.-]{2,30}$/u.test(nom)) return json({ ok: false, error: "nom" }, 400);
+    if (mdp.length < 4 || mdp.length > 100) return json({ ok: false, error: "mdp" }, 400);
+    const u = await env.DB.get("u:" + k, "json");
+    if (path === "/api/eleve/inscription") {
+      if (u) return json({ ok: false, error: "pris" }, 409);
+      const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+      await env.DB.put("u:" + k, JSON.stringify({ nom, salt, hash: await hashPw(mdp, salt), cree: new Date().toISOString() }), { metadata: { nom, cree: new Date().toISOString() } });
+      return json({ ok: true, nom, token: await makeToken(env, k) });
+    }
+    if (!u || !(await same(u.hash, await hashPw(mdp, u.salt)))) { await new Promise((r) => setTimeout(r, 800)); return json({ ok: false, error: "identifiants" }, 401); }
+    return json({ ok: true, nom: u.nom, token: await makeToken(env, k) });
+  }
+  const k = await readToken(env, request.headers.get("x-eleve"));
+  if (!k) return json({ ok: false, error: "session" }, 401);
+  if (path === "/api/eleve/enregistrer") {
+    const rec = body.rec;
+    const txt = JSON.stringify(rec || null);
+    if (!rec || txt.length > 100000) return json({ ok: false, error: "analyse" }, 400);
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const phrase = String((rec.words || []).map((w) => w.w).join(" ")).slice(0, 120);
+    await env.DB.put("a:" + k + ":" + id, txt, { metadata: { d: rec.d || "", p: phrase, sc: rec.score || null } });
+    return json({ ok: true, id });
+  }
+  if (path === "/api/eleve/liste") return json({ ok: true, items: await listAnalyses(env, k) });
+  if (path === "/api/eleve/ouvrir") return json({ ok: true, rec: await env.DB.get("a:" + k + ":" + String(body.id || ""), "json") });
+  if (path === "/api/eleve/supprimer") { await env.DB.delete("a:" + k + ":" + String(body.id || "")); return json({ ok: true }); }
+  return json({ ok: false }, 404);
+}
+async function listAnalyses(env, k) {
+  const out = [];
+  let cursor;
+  do {
+    const r = await env.DB.list({ prefix: "a:" + k + ":", cursor });
+    r.keys.forEach((x) => out.push({ id: x.name.split(":").pop(), ...(x.metadata || {}) }));
+    cursor = r.list_complete ? null : r.cursor;
+  } while (cursor && out.length < 2000);
+  return out.reverse();
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -127,10 +205,27 @@ export default {
       return json({ ok });
     }
 
+    if (url.pathname.startsWith("/api/eleve/")) return eleveApi(url.pathname, body, request, env);
+
     // Les adresses suivantes sont réservées au professeur.
     if (!(await isProf(request.headers.get("x-prof-code"), env))) {
       await new Promise((r) => setTimeout(r, 800));
       return json({ ok: false, error: "code" }, 401);
+    }
+    if (url.pathname === "/api/prof/eleves") {
+      if (!env.DB) return json({ ok: false, error: "no-db" }, 500);
+      const out = []; let cursor;
+      do { const r = await env.DB.list({ prefix: "u:", cursor }); r.keys.forEach((x) => out.push({ k: x.name.slice(2), nom: (x.metadata && x.metadata.nom) || x.name.slice(2) })); cursor = r.list_complete ? null : r.cursor; } while (cursor);
+      out.sort((a, b) => a.nom.localeCompare(b.nom));
+      return json({ ok: true, eleves: out });
+    }
+    if (url.pathname === "/api/prof/analyses") {
+      if (!env.DB) return json({ ok: false, error: "no-db" }, 500);
+      return json({ ok: true, items: await listAnalyses(env, keyName(body.k)) });
+    }
+    if (url.pathname === "/api/prof/analyse") {
+      if (!env.DB) return json({ ok: false, error: "no-db" }, 500);
+      return json({ ok: true, rec: await env.DB.get("a:" + keyName(body.k) + ":" + String(body.id || ""), "json") });
     }
     if (!env.ANTHROPIC_API_KEY) return json({ ok: false, error: "no-key" }, 500);
 
