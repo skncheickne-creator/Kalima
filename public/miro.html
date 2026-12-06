@@ -5,7 +5,7 @@
 <title>Kalima pour Miro</title>
 <!-- Page de démarrage de l'app Miro « Kalima ».
      Miro la charge en arrière-plan ; quand on clique sur l'icône Kalima
-     dans la barre d'outils, elle ouvre l'application dans le panneau de gauche. -->
+     dans la barre d'outils, elle ouvre l'application dans une grande fenêtre (mode ordinateur). -->
 <script src="https://miro.com/app/static/sdk/v2/miro.js"></script>
 </head>
 <body>
@@ -14,7 +14,8 @@
 async function init() {
   if (!window.miro || !miro.board) return;
   miro.board.ui.on("icon:click", async () => {
-    await miro.board.ui.openPanel({ url: "index.html#exercices" });
+    // Grande fenêtre (mode ordinateur) : le panneau de côté de Miro est fixé à 368 px de large.
+    await miro.board.ui.openModal({ url: "index.html#exercices", width: 1280, height: 860, fullscreen: true });
   });
 }
 init();
