@@ -47,6 +47,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-block:10px}
 .brand{display:flex;align-items:baseline;gap:12px;font-weight:800;font-size:20px}
 .brand .ar{font-size:24px;font-weight:700;color:var(--gold)}
+.top .who{display:flex;align-items:center;gap:10px;font-size:14px;margin-left:auto}.top .who a{color:#c9a45c;font-weight:800;text-decoration:none}.top .who button{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;font:inherit;font-weight:700;font-size:13px;min-height:36px;padding:0 12px;cursor:pointer}.top .who .ar{font-size:15px}
+@media(max-width:760px){.top .wrap{align-items:center}.top .who{order:2;gap:8px;font-size:13px}.top .who .ar{display:none}.top .who button{min-height:32px;padding:0 10px;font-size:12.5px}nav{order:3}}
 nav{display:flex;gap:6px;flex-wrap:wrap}
 nav a .ar{font-size:18px}
 nav a{min-height:44px;display:inline-flex;align-items:center;gap:4px;padding:0 14px;border-radius:999px;text-decoration:none;color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.3)}
@@ -161,6 +163,7 @@ body.welcoming{overflow:hidden}
 </section>
 <header class="top"><div class="wrap">
 <div class="brand"><span>Kalima</span><span class="ar">كَلِمَة</span></div>
+<div class="who" id="who" hidden><a href="#espace" id="whoName"></a><button type="button" id="whoOut"><span class="ar">اخْرُجْ · </span>Se déconnecter</button></div>
 <nav aria-label="Espaces">
 <a href="#idee" data-v="idee"><span class="ar">الفِكْرَة</span><span class="sep"> · </span><span>L'idée</span></a>
 <a href="#exercices" data-v="exercices"><span class="ar">التَّمَارِين</span><span class="sep"> · </span><span>Exercices</span></a>
@@ -803,17 +806,19 @@ catch(e){M.textContent=e.message}finally{b.disabled=false}});
 const ME={token:store.etok||"",nom:store.enom||""};
 async function eapi(path,data,prof){let r;try{r=await fetch(path,{method:"POST",headers:{"content-type":"application/json","x-eleve":ME.token,"x-prof-code":prof?(store.pcode||""):""},body:JSON.stringify(data||{})})}catch(e){throw new Error("Pas de connexion au serveur.")}
 const d=await r.json().catch(()=>({}));if(d.error==="no-db")throw new Error("L'espace élève n'est pas encore activé : la base Cloudflare doit d'abord être créée.");
-if(r.status===401&&d.error==="session"){ME.token="";ME.nom="";store.etok="";store.enom="";save();drawEspace();throw new Error("Ta session a expiré : reconnecte-toi.")}
+if(r.status===401&&d.error==="session"){ME.token="";ME.nom="";store.etok="";store.enom="";save();drawWho();drawEspace();throw new Error("Ta session a expiré : reconnecte-toi.")}
 if(!r.ok||!d.ok){const M={ancien:"Le mot de passe actuel n'est pas bon.",eleve:"Cet élève n'existe plus.",nom:"Le prénom doit faire 2 à 30 caractères (lettres, chiffres, espace, - _ .).",mdp:"Le mot de passe doit faire au moins 4 caractères.",pris:"Ce prénom est déjà pris : choisis-en un autre (ajoute une initiale, par exemple).",identifiants:"Prénom ou mot de passe incorrect.",code:"Retape ton code professeur."};throw new Error(M[d.error]||"Le serveur ne répond pas comme prévu (code "+r.status+"). Utilise l'adresse de l'appli.")}return d}
 const fmtD=d=>{try{return new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})}catch(e){return ""}};
 const item=(x,btns)=>`<li><span class="ph">${esc((x.p||"").replace(/ ـ/g,""))}</span><span class="mt">${fmtD(x.d)}${x.sc?" · "+x.sc[0]+"/"+x.sc[1]:""}</span>${btns}</li>`;
 function showIn(frame,box,html){$(box).hidden=false;$(frame).srcdoc=html;$(box).scrollIntoView({behavior:"smooth",block:"start"})}
 async function drawEspace(){const inn=!!ME.token;$("#eOut").hidden=inn;$("#eIn").hidden=!inn;$("#eView").hidden=true;if(!inn)return;$("#eHello").textContent=ME.nom;$("#eMsg").textContent="Chargement…";
 try{const d=await eapi("/api/eleve/liste");$("#eMsg").textContent=d.items.length?"":"Pas encore d'analyse : fais un exercice et touche « Vérifier », il s'enregistrera ici.";$("#eList").innerHTML=d.items.map(x=>item(x,`<button class="sm" data-open="${esc(x.id)}"><span class="ar">افْتَحْ</span><span class="sep"> · </span><span>Ouvrir</span></button><button class="sm" data-del="${esc(x.id)}"><span class="ar">احْذِفْ</span><span class="sep"> · </span><span>Supprimer</span></button>`)).join("")}catch(e){$("#eMsg").textContent=e.message}}
-async function auth(path,nom,mdp,msg){$(msg).textContent="…";try{const d=await eapi(path,{nom,mdp});ME.token=d.token;ME.nom=d.nom;store.etok=d.token;store.enom=d.nom;save();$(msg).textContent="";drawEspace()}catch(e){$(msg).textContent=e.message}}
+async function auth(path,nom,mdp,msg){$(msg).textContent="…";try{const d=await eapi(path,{nom,mdp});ME.token=d.token;ME.nom=d.nom;store.etok=d.token;store.enom=d.nom;save();$(msg).textContent="";drawWho();drawEspace()}catch(e){$(msg).textContent=e.message}}
 $("#fSign").addEventListener("submit",e=>{e.preventDefault();if($("#sMdp").value!==$("#sMdp2").value){$("#sMsg").textContent="Les deux mots de passe ne sont pas pareils.";return}auth("/api/eleve/inscription",$("#sNom").value,$("#sMdp").value,"#sMsg")});
 $("#fLog").addEventListener("submit",e=>{e.preventDefault();auth("/api/eleve/connexion",$("#lNom").value,$("#lMdp").value,"#lMsg")});
-$("#eOutBtn").addEventListener("click",()=>{ME.token="";ME.nom="";store.etok="";store.enom="";save();drawEspace();try{sessionStorage.removeItem("kalima-visite")}catch(e){}showWelcome()});
+function doLogout(){ME.token="";ME.nom="";store.etok="";store.enom="";save();drawWho();drawEspace();try{sessionStorage.removeItem("kalima-visite")}catch(e){}showWelcome()}
+function drawWho(){const on=!!ME.token;$("#who").hidden=!on;if(on)$("#whoName").textContent=ME.nom}
+$("#eOutBtn").addEventListener("click",doLogout);$("#whoOut").addEventListener("click",doLogout);
 let curRec=null;
 $("#eList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;try{if(b.dataset.open){const d=await eapi("/api/eleve/ouvrir",{id:b.dataset.open});if(!d.rec)throw new Error("Analyse introuvable.");curRec=d.rec;showIn("#eFrame","#eView",sumHTML(d.rec,ME.nom))}else{await eapi("/api/eleve/supprimer",{id:b.dataset.del});drawEspace()}}catch(err){$("#eMsg").textContent=err.message}});
 $("#ePrint").addEventListener("click",()=>{try{$("#eFrame").contentWindow.print()}catch(e){}});
@@ -845,7 +850,7 @@ $("#wBack").addEventListener("click",()=>{$("#wBtns").hidden=false;$("#wForm").h
 $("#wVisit").addEventListener("click",()=>{try{sessionStorage.setItem("kalima-visite","1")}catch(e){}hideWelcome("idee")});
 $("#wProf").addEventListener("click",()=>{try{sessionStorage.setItem("kalima-visite","1")}catch(e){}hideWelcome("professeur")});
 $("#wForm").addEventListener("submit",async e=>{e.preventDefault();const n=wMode==="new";if(n&&$("#wMdp").value!==$("#wMdp2").value){$("#wErr").textContent="Les deux mots de passe ne sont pas pareils.";return}
-$("#wErr").textContent="…";$("#wGo").disabled=true;try{const d=await eapi(n?"/api/eleve/inscription":"/api/eleve/connexion",{nom:$("#wNom").value,mdp:$("#wMdp").value});ME.token=d.token;ME.nom=d.nom;store.etok=d.token;store.enom=d.nom;save();["#wNom","#wMdp","#wMdp2"].forEach(x=>$(x).value="");hideWelcome("exercices")}catch(err){$("#wErr").textContent=err.message}finally{$("#wGo").disabled=false}});
+$("#wErr").textContent="…";$("#wGo").disabled=true;try{const d=await eapi(n?"/api/eleve/inscription":"/api/eleve/connexion",{nom:$("#wNom").value,mdp:$("#wMdp").value});ME.token=d.token;ME.nom=d.nom;store.etok=d.token;store.enom=d.nom;save();drawWho();["#wNom","#wMdp","#wMdp2"].forEach(x=>$(x).value="");hideWelcome("exercices")}catch(err){$("#wErr").textContent=err.message}finally{$("#wGo").disabled=false}});
 const visited=()=>{try{return sessionStorage.getItem("kalima-visite")==="1"}catch(e){return false}};
 /* ---- Tableaux au stylet : encre lissée, épaisseur selon la pression ---- */
 function makeBoard(x){const cv=$("#"+x+"cv"),cx=cv.getContext("2d"),lv2=$("#"+x+"cv2"),lx=lv2.getContext("2d");let strokes=[],cur=null,col="#0e1a3a",erase=false;
@@ -889,6 +894,7 @@ $("#wact").addEventListener("click",async()=>{const out=$("#wres"),b=$("#wact");
 try{const d=await api("/api/lire",{image:WB.image(1568)});$("#pText").value=d.phrase||"";$("#pText").dispatchEvent(new Event("input"));out.textContent=d.remarque?("Claude : "+d.remarque):"Phrase recopiée ci-dessus. Vérifie-la, puis prépare le corrigé."}
 catch(e){out.textContent=e.message}finally{b.disabled=false}});
 drawLesson();fresh();drawRoles();route();
+drawWho();
 if(!ME.token&&!store.profOk&&!visited()&&location.hash!=="#professeur")showWelcome();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
