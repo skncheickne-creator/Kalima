@@ -55,6 +55,8 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 @media(max-width:420px){nav a{font-size:10.5px;letter-spacing:-.01em}nav a .ar{font-size:14px}}
 .view{display:none}.view.on{display:block}
 [hidden]{display:none!important}
+.newpw{background:color-mix(in srgb,var(--gold) 16%,var(--bg));border:2px solid var(--gold);border-radius:14px;padding:12px 16px}.newpw b.pw{font-size:28px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+#fChg .msg:empty{display:none}
 #eOut,#eIn{display:flex;flex-direction:column;gap:24px}
 #v-espace .sec{gap:24px}
 .auth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:8px}
@@ -278,7 +280,9 @@ body.teacher .prof-only{display:block!important}
 <div class="acts"><button class="sm" id="logout" type="button"><span class="ar">اخْرُجْ</span> · Quitter l'espace professeur sur cet appareil</button></div>
 </div></details>
 <details class="prof prof-only" id="profEl"><summary><span><span class="ar">تَلَامِيذِي</span> · Mes élèves et leurs analyses</span></summary><div class="pb">
-<p class="msg" id="tMsg" aria-live="polite"></p><div class="chips" id="tList"></div><ul class="alist" id="tA"></ul>
+<p class="msg" id="tMsg" aria-live="polite"></p><div class="chips" id="tList"></div>
+<div class="acts" id="tActs" hidden><button class="sm" id="tReset" type="button"><span class="ar">أَعِدْ تَعْيِينَ كَلِمَةِ السِّرِّ</span> · Réinitialiser son mot de passe</button></div><div class="newpw" id="tPw" hidden></div>
+<ul class="alist" id="tA"></ul>
 <div class="viewer" id="tView" hidden><div class="acts"><button class="btn main" id="tPrint"><span class="ar">اطْبَعْ</span> · Imprimer ou PDF</button><button class="btn" id="tClose"><span class="ar">أَغْلِقْ</span> · Fermer</button></div><iframe id="tFrame" title="Analyse de l'élève"></iframe></div>
 </div></details>
 <div class="bar"><div class="chips" id="lvl" aria-label="Niveau"></div><p class="muted" id="score"></p></div>
@@ -368,11 +372,16 @@ a.rcard .badge{align-self:flex-start;margin-top:4px}
 <form id="fLog" class="gate"><h3><span class="ar">ادْخُلْ</span> · J'ai déjà un espace</h3>
 <label for="lNom"><span>Ton prénom ou pseudo</span><input id="lNom" autocomplete="username" required maxlength="30"></label>
 <label for="lMdp"><span>Ton mot de passe</span><input id="lMdp" type="password" autocomplete="current-password" required></label>
-<button class="btn main" type="submit"><span class="ar">ادْخُلْ</span> · Entrer</button><p class="msg" id="lMsg" aria-live="polite"></p></form>
+<button class="btn main" type="submit"><span class="ar">ادْخُلْ</span> · Entrer</button><p class="msg" id="lMsg" aria-live="polite"></p><p class="muted" style="font-size:14px;margin:0"><b>Mot de passe oublié ?</b> Demande à ton professeur de le réinitialiser : il te donnera un nouveau mot de passe provisoire.</p></form>
 </div>
 </div>
 <div id="eIn" hidden>
 <div class="bar"><p class="lead"><span class="ar" style="font-size:24px">مَرْحَبًا</span> <b id="eHello"></b></p><button class="sm" id="eOutBtn"><span class="ar">اخْرُجْ</span> · Se déconnecter</button></div>
+<details class="prof" id="eChg"><summary><span><span class="ar">غَيِّرْ كَلِمَةَ السِّرِّ</span> · Changer mon mot de passe</span></summary><form class="pb" id="fChg">
+<label for="cOld"><span>Mot de passe actuel (ou provisoire)</span><input id="cOld" type="password" autocomplete="current-password" required></label>
+<label for="cNew"><span>Nouveau mot de passe (4 caractères minimum)</span><input id="cNew" type="password" autocomplete="new-password" required minlength="4"></label>
+<label for="cNew2"><span>Retape le nouveau mot de passe</span><input id="cNew2" type="password" autocomplete="new-password" required minlength="4"></label>
+<button class="btn main" type="submit"><span class="ar">غَيِّرْ</span> · Changer</button><p class="msg" id="cMsg" aria-live="polite"></p></form></details>
 <h3 class="bi"><span class="ar">تَحْلِيلَاتِي</span>Mes analyses</h3>
 <p class="msg" id="eMsg" aria-live="polite"></p>
 <ul class="alist" id="eList"></ul>
@@ -696,7 +705,7 @@ const ME={token:store.etok||"",nom:store.enom||""};
 async function eapi(path,data,prof){let r;try{r=await fetch(path,{method:"POST",headers:{"content-type":"application/json","x-eleve":ME.token,"x-prof-code":prof?(store.pcode||""):""},body:JSON.stringify(data||{})})}catch(e){throw new Error("Pas de connexion au serveur.")}
 const d=await r.json().catch(()=>({}));if(d.error==="no-db")throw new Error("L'espace élève n'est pas encore activé : la base Cloudflare doit d'abord être créée.");
 if(r.status===401&&d.error==="session"){ME.token="";ME.nom="";store.etok="";store.enom="";save();drawEspace();throw new Error("Ta session a expiré : reconnecte-toi.")}
-if(!r.ok||!d.ok){const M={nom:"Le prénom doit faire 2 à 30 caractères (lettres, chiffres, espace, - _ .).",mdp:"Le mot de passe doit faire au moins 4 caractères.",pris:"Ce prénom est déjà pris : choisis-en un autre (ajoute une initiale, par exemple).",identifiants:"Prénom ou mot de passe incorrect.",code:"Retape ton code professeur."};throw new Error(M[d.error]||"Le serveur ne répond pas comme prévu (code "+r.status+"). Utilise l'adresse de l'appli.")}return d}
+if(!r.ok||!d.ok){const M={ancien:"Le mot de passe actuel n'est pas bon.",eleve:"Cet élève n'existe plus.",nom:"Le prénom doit faire 2 à 30 caractères (lettres, chiffres, espace, - _ .).",mdp:"Le mot de passe doit faire au moins 4 caractères.",pris:"Ce prénom est déjà pris : choisis-en un autre (ajoute une initiale, par exemple).",identifiants:"Prénom ou mot de passe incorrect.",code:"Retape ton code professeur."};throw new Error(M[d.error]||"Le serveur ne répond pas comme prévu (code "+r.status+"). Utilise l'adresse de l'appli.")}return d}
 const fmtD=d=>{try{return new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})}catch(e){return ""}};
 const item=(x,btns)=>`<li><span class="ph">${esc((x.p||"").replace(/ ـ/g,""))}</span><span class="mt">${fmtD(x.d)}${x.sc?" · "+x.sc[0]+"/"+x.sc[1]:""}</span>${btns}</li>`;
 function showIn(frame,box,html){$(box).hidden=false;$(frame).srcdoc=html;$(box).scrollIntoView({behavior:"smooth",block:"start"})}
@@ -712,10 +721,15 @@ $("#ePrint").addEventListener("click",()=>{try{$("#eFrame").contentWindow.print(
 $("#eDl").addEventListener("click",()=>{if(!curRec)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([sumHTML(curRec,ME.nom)],{type:"text/html"}));a.download="kalima-analyse-"+curRec.d.slice(0,10)+".html";document.body.appendChild(a);a.click();a.remove()});
 $("#eClose").addEventListener("click",()=>{$("#eView").hidden=true});
 async function saveRec(){try{await eapi("/api/eleve/enregistrer",{rec:buildRecord()});$("#msg").textContent+=" Enregistré dans ton espace ✓"}catch(e){$("#msg").textContent+=" ("+e.message+")"}}
+$("#fChg").addEventListener("submit",async e=>{e.preventDefault();const m=$("#cMsg");if($("#cNew").value!==$("#cNew2").value){m.textContent="Les deux nouveaux mots de passe ne sont pas pareils.";return}m.textContent="…";
+try{const d=await eapi("/api/eleve/changer",{ancien:$("#cOld").value,nouveau:$("#cNew").value});ME.token=d.token;store.etok=d.token;save();["#cOld","#cNew","#cNew2"].forEach(x=>$(x).value="");m.textContent="Mot de passe changé ✓"}catch(err){m.textContent=err.message}});
 /* professeur : voir les élèves */
-let tSel="";
+let tSel="",tName="",rstep=0;const RLBL='<span class="ar">أَعِدْ تَعْيِينَ كَلِمَةِ السِّرِّ</span> · Réinitialiser son mot de passe';
+$("#tReset").addEventListener("click",async()=>{const b=$("#tReset");if(!tSel)return;if(!rstep){rstep=1;b.textContent=`Confirmer : nouveau mot de passe pour ${tName} ?`;return}rstep=0;b.disabled=true;
+try{const d=await eapi("/api/prof/reinit",{k:tSel},true);$("#tPw").hidden=false;$("#tPw").innerHTML=`Nouveau mot de passe provisoire de <b>${esc(d.nom)}</b> : <b class="pw">${esc(d.mdp)}</b><br><span class="muted">Donne-le à l'élève. Il pourra le changer dans « Mon espace ». Ses anciennes connexions sont fermées.</span>`}
+catch(err){$("#tMsg").textContent=err.message}finally{b.disabled=false;b.innerHTML=RLBL}});
 $("#profEl").addEventListener("toggle",async()=>{if(!$("#profEl").open)return;$("#tMsg").textContent="Chargement…";try{const d=await eapi("/api/prof/eleves",{},true);$("#tMsg").textContent=d.eleves.length?"Touche un élève pour voir ses analyses.":"Aucun élève inscrit pour l'instant.";$("#tList").innerHTML=d.eleves.map(x=>`<button class="chip" data-k="${esc(x.k)}" data-n="${esc(x.nom)}">${esc(x.nom)}</button>`).join("")}catch(e){$("#tMsg").textContent=e.message}});
-$("#tList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;tSel=b.dataset.k;$("#tList").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#tMsg").textContent="Chargement…";try{const d=await eapi("/api/prof/analyses",{k:tSel},true);$("#tMsg").textContent=d.items.length?`${b.dataset.n} : ${d.items.length} analyse${d.items.length>1?"s":""}`:`${b.dataset.n} n'a pas encore d'analyse.`;$("#tA").innerHTML=d.items.map(x=>item(x,`<button class="sm" data-id="${esc(x.id)}" data-n="${esc(b.dataset.n)}"><span class="ar">افْتَحْ</span> · Ouvrir</button>`)).join("")}catch(err){$("#tMsg").textContent=err.message}});
+$("#tList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;tSel=b.dataset.k;tName=b.dataset.n;$("#tActs").hidden=false;$("#tPw").hidden=true;rstep=0;$("#tReset").innerHTML=RLBL;$("#tList").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#tMsg").textContent="Chargement…";try{const d=await eapi("/api/prof/analyses",{k:tSel},true);$("#tMsg").textContent=d.items.length?`${b.dataset.n} : ${d.items.length} analyse${d.items.length>1?"s":""}`:`${b.dataset.n} n'a pas encore d'analyse.`;$("#tA").innerHTML=d.items.map(x=>item(x,`<button class="sm" data-id="${esc(x.id)}" data-n="${esc(b.dataset.n)}"><span class="ar">افْتَحْ</span> · Ouvrir</button>`)).join("")}catch(err){$("#tMsg").textContent=err.message}});
 $("#tA").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;try{const d=await eapi("/api/prof/analyse",{k:tSel,id:b.dataset.id},true);if(d.rec)showIn("#tFrame","#tView",sumHTML(d.rec,b.dataset.n))}catch(err){$("#tMsg").textContent=err.message}});
 $("#tPrint").addEventListener("click",()=>{try{$("#tFrame").contentWindow.print()}catch(e){}});
 $("#tClose").addEventListener("click",()=>{$("#tView").hidden=true});

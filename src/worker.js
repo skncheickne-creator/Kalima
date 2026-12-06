@@ -135,16 +135,28 @@ async function hashPw(pw, salt) {
   const k = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]);
   return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: enc.encode(salt), iterations: 100000 }, k, 256));
 }
-async function makeToken(env, k) {
+// Jeton de session : nom.version-du-mot-de-passe.expiration.signature
+// (changer ou réinitialiser le mot de passe invalide les anciennes sessions).
+async function makeToken(env, k, pv) {
   const exp = Date.now() + 180 * 864e5;
-  const payload = b64u(k) + "." + exp;
+  const payload = b64u(k) + "." + (pv || 0) + "." + exp;
   return payload + "." + (await hmac(env, payload));
 }
 async function readToken(env, t) {
-  const [a, exp, sig] = String(t || "").split(".");
-  if (!a || !exp || !sig || +exp < Date.now()) return null;
-  if (!(await same(sig, await hmac(env, a + "." + exp)))) return null;
-  try { return unb64u(a); } catch (e) { return null; }
+  const [a, pv, exp, sig] = String(t || "").split(".");
+  if (!a || !pv || !exp || !sig || +exp < Date.now()) return null;
+  if (!(await same(sig, await hmac(env, a + "." + pv + "." + exp)))) return null;
+  let k; try { k = unb64u(a); } catch (e) { return null; }
+  const u = await env.DB.get("u:" + k, "json");
+  if (!u || String(u.pv || 0) !== pv) return null;
+  return k;
+}
+async function setPassword(env, k, u, mdp) {
+  u.salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+  u.hash = await hashPw(mdp, u.salt);
+  u.pv = (u.pv || 0) + 1;
+  await env.DB.put("u:" + k, JSON.stringify(u), { metadata: { nom: u.nom, cree: u.cree } });
+  return u;
 }
 async function eleveApi(path, body, request, env) {
   if (!env.DB) return json({ ok: false, error: "no-db" }, 500);
@@ -159,10 +171,10 @@ async function eleveApi(path, body, request, env) {
       if (u) return json({ ok: false, error: "pris" }, 409);
       const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
       await env.DB.put("u:" + k, JSON.stringify({ nom, salt, hash: await hashPw(mdp, salt), cree: new Date().toISOString() }), { metadata: { nom, cree: new Date().toISOString() } });
-      return json({ ok: true, nom, token: await makeToken(env, k) });
+      return json({ ok: true, nom, token: await makeToken(env, k, 0) });
     }
     if (!u || !(await same(u.hash, await hashPw(mdp, u.salt)))) { await new Promise((r) => setTimeout(r, 800)); return json({ ok: false, error: "identifiants" }, 401); }
-    return json({ ok: true, nom: u.nom, token: await makeToken(env, k) });
+    return json({ ok: true, nom: u.nom, token: await makeToken(env, k, u.pv) });
   }
   const k = await readToken(env, request.headers.get("x-eleve"));
   if (!k) return json({ ok: false, error: "session" }, 401);
@@ -174,6 +186,14 @@ async function eleveApi(path, body, request, env) {
     const phrase = String((rec.words || []).map((w) => w.w).join(" ")).slice(0, 120);
     await env.DB.put("a:" + k + ":" + id, txt, { metadata: { d: rec.d || "", p: phrase, sc: rec.score || null } });
     return json({ ok: true, id });
+  }
+  if (path === "/api/eleve/changer") {
+    const u = await env.DB.get("u:" + k, "json");
+    const neu = String(body.nouveau || "");
+    if (neu.length < 4 || neu.length > 100) return json({ ok: false, error: "mdp" }, 400);
+    if (!u || !(await same(u.hash, await hashPw(String(body.ancien || ""), u.salt)))) { await new Promise((r) => setTimeout(r, 800)); return json({ ok: false, error: "ancien" }, 400); }
+    const nu = await setPassword(env, k, u, neu);
+    return json({ ok: true, token: await makeToken(env, k, nu.pv) });
   }
   if (path === "/api/eleve/liste") return json({ ok: true, items: await listAnalyses(env, k) });
   if (path === "/api/eleve/ouvrir") return json({ ok: true, rec: await env.DB.get("a:" + k + ":" + String(body.id || ""), "json") });
@@ -218,6 +238,14 @@ export default {
       do { const r = await env.DB.list({ prefix: "u:", cursor }); r.keys.forEach((x) => out.push({ k: x.name.slice(2), nom: (x.metadata && x.metadata.nom) || x.name.slice(2) })); cursor = r.list_complete ? null : r.cursor; } while (cursor);
       out.sort((a, b) => a.nom.localeCompare(b.nom));
       return json({ ok: true, eleves: out });
+    }
+    if (url.pathname === "/api/prof/reinit") {
+      if (!env.DB) return json({ ok: false, error: "no-db" }, 500);
+      const k = keyName(body.k), u = await env.DB.get("u:" + k, "json");
+      if (!u) return json({ ok: false, error: "eleve" }, 404);
+      const mdp = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+      await setPassword(env, k, u, mdp);
+      return json({ ok: true, mdp, nom: u.nom });
     }
     if (url.pathname === "/api/prof/analyses") {
       if (!env.DB) return json({ ok: false, error: "no-db" }, 500);
