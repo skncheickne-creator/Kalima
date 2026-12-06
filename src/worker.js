@@ -34,6 +34,7 @@ const METHODE = `Tu es un professeur de grammaire arabe (naḥw) très rigoureux
   « فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ»، وَعَلَامَةُ جَزْمِهِ السُّكُونُ »
   « حَرْفُ جَرٍّ، مَبْنِيٌّ عَلَى السُّكُونِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ »
   « اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ، مُبْتَدَأٌ »
+Pour le nom « الله », commence son iʿrāb par « لَفْظُ الجَلَالَةِ » suivi de son cas entre parenthèses, par exemple : « لَفْظُ الجَلَالَةِ (اسْمٌ مَجْرُورٌ)، مُضَافٌ إِلَيْهِ، وَعَلَامَةُ جَرِّهِ الكَسْرَةُ الظَّاهِرَةُ ».
 Sois exact : en cas de doute grammatical réel, choisis l'analyse la plus courante chez les grammairiens et signale-le dans l'explication.`;
 
 async function claude(env, body) {
