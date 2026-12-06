@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Kalima pour Miro</title>
+<!-- Page de démarrage de l'app Miro « Kalima ».
+     Miro la charge en arrière-plan ; quand on clique sur l'icône Kalima
+     dans la barre d'outils, elle ouvre l'application dans le panneau de gauche. -->
+<script src="https://miro.com/app/static/sdk/v2/miro.js"></script>
+</head>
+<body>
+<p>Kalima — app Miro. Cette page est chargée par Miro ; ouvre Kalima depuis l'icône de la barre d'outils de ton tableau.</p>
+<script>
+async function init() {
+  if (!window.miro || !miro.board) return;
+  miro.board.ui.on("icon:click", async () => {
+    await miro.board.ui.openPanel({ url: "index.html#exercices" });
+  });
+}
+init();
+</script>
+</body>
+</html>
