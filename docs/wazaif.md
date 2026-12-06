@@ -777,3 +777,25 @@ Certains outils de condition ne mettent pas au jazm : idhā, law, lawlā, kullam
 **الإِعْرَاب** : لَوْ: حَرْفُ شَرْطٍ غَيْرُ جَازِمٍ، مَبْنِيٌّ عَلَى السُّكُونِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ
 
 _Law : ḥarf de condition non jāzim, figé sur le sukūn ; il n'a pas de place dans l'iʿrāb._
+
+### مَقُولُ القَوْلِ — Le maqūl al-qawl : la parole rapportée
+
+*فِي مَحَلٍّ · Le trône de son rôle, sans couronne*
+
+**القَاعِدَة**
+
+مَقُولُ القَوْلِ هُوَ الكَلَامُ الَّذِي يَأْتِي بَعْدَ فِعْلِ «قَالَ» وَمَا جَاءَ مِنْهُ: قَالَ، يَقُولُ، قُلْ. يَكُونُ جُمْلَةً كَامِلَةً، اسْمِيَّةً أَوْ فِعْلِيَّةً. نُعْرِبُ كَلِمَاتِ الجُمْلَةِ كَالعَادَةِ، ثُمَّ نَقُولُ: وَالجُمْلَةُ فِي مَحَلِّ نَصْبٍ مَقُولُ القَوْلِ. وَبَعْدَ «قَالَ» تُكْسَرُ هَمْزَةُ «إِنَّ»: قَالَ إِنِّي عَبْدُ اللهِ.
+
+**La règle**
+
+Le maqūl al-qawl est la parole rapportée après le verbe « qāla » et ses formes : qāla, yaqūlu, qul. C'est une phrase complète, nominale ou verbale. On analyse chaque mot de la phrase normalement, puis on dit : et la phrase est à la place d'un naṣb, c'est le maqūl al-qawl. Après « qāla », la hamza de inna prend la kasra : qāla innī ʿabdu llāh.
+
+**أَمْثِلَة · Exemples**
+
+- قَالَ المُعَلِّمُ: **الصِّدْقُ نَجَاةٌ** — _Le maître a dit : la sincérité est un salut._
+- قُلْ: **هُوَ اللهُ أَحَدٌ** — _Dis : Il est Allah, Unique._
+- يَقُولُ الطَّالِبُ: **فَهِمْتُ الدَّرْسَ** — _L'élève dit : j'ai compris la leçon._
+
+**الإِعْرَاب** : الجُمْلَةُ الاسْمِيَّةُ «الصِّدْقُ نَجَاةٌ» فِي مَحَلِّ نَصْبٍ مَقُولُ القَوْلِ
+
+_La phrase nominale « aṣ-ṣidqu najāh » est à la place d'un naṣb : c'est le maqūl al-qawl._

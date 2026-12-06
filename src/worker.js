@@ -37,6 +37,7 @@ const METHODE = `Tu es un professeur de grammaire arabe (naḥw) très rigoureux
   « حَرْفُ جَرٍّ، مَبْنِيٌّ عَلَى السُّكُونِ، لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ »
   « اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ، مُبْتَدَأٌ »
 Pour le nom « الله », commence son iʿrāb par « لَفْظُ الجَلَالَةِ » suivi de son cas entre parenthèses, par exemple : « لَفْظُ الجَلَالَةِ (اسْمٌ مَجْرُورٌ)، مُضَافٌ إِلَيْهِ، وَعَلَامَةُ جَرِّهِ الكَسْرَةُ الظَّاهِرَةُ ».
+Après قَالَ / يَقُولُ / قُلْ, la phrase rapportée est « مَقُولُ القَوْلِ » : analyse ses mots normalement, et ajoute à l'iʿrāb du dernier mot « وَالجُمْلَةُ … فِي مَحَلِّ نَصْبٍ مَقُولُ القَوْلِ ».
 Sois exact : en cas de doute grammatical réel, choisis l'analyse la plus courante chez les grammairiens et signale-le dans l'explication.`;
 
 async function claude(env, body) {
