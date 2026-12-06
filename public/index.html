@@ -231,6 +231,8 @@ body.teacher .prof-only{display:block!important}
 .an input{font:inherit;font-size:18px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;font-weight:600}
 .an input[dir=auto]:not(:placeholder-shown){font-family:Amiri,Nunito,serif;font-size:20px}
 .rs.cor{color:var(--goldt);font-weight:700}
+.an.grp{grid-column:1/-1;border-style:dashed}
+.an .anw.ar.grpw{font-size:clamp(30px,6vw,44px)}
 .chk{margin:0;display:flex;flex-wrap:wrap;gap:6px}
 .ck{font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;border:1.5px solid currentColor}
 .ck.ok{color:var(--ok)}.ck.ko{color:var(--ko)}
@@ -521,7 +523,7 @@ const EX=[[
 {fr:"Le garçon s'est beaucoup réjoui.",w:[["فَرِحَ","O","Verbe au passé : figé.","f","non","x"],["الوَلَدُ","R","Celui qui fait l'action.","i","fail","d"],["فَرَحًا","N","Le maṣdar du verbe, pour renforcer l'action.","i","mutl","f"],["شَدِيدًا","N","Il décrit فَرَحًا et le suit.","i","nat","f"]]},
 {fr:"Si tu étudies, tu réussis.",w:[["إِنْ","O","Ḥarf de condition : il met deux verbes au jazm.","h","non","x","حَرْفُ شَرْطٍ جَازِمٌ",""],["تَدْرُسْ","Z","Verbe de la condition, juste après إِنْ.","f","fsh","s","","فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«إِنْ»، فِعْلُ الشَّرْطِ، وَعَلَامَةُ جَزْمِهِ السُّكُونُ"],["تَنْجَحْ","Z","Réponse de la condition : elle aussi au jazm.","f","jsh","s","","فِعْلٌ مُضَارِعٌ مَجْزُومٌ، جَوَابُ الشَّرْطِ، وَعَلَامَةُ جَزْمِهِ السُّكُونُ"]]},
 {fr:"Qui sème récolte.",w:[["مَنْ","R","Nom de condition figé : il occupe le Rafʿ (mubtadaʾ), sans couronne.","i","mub","x","","اسْمُ شَرْطٍ جَازِمٌ، مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ، مُبْتَدَأٌ"],["يَزْرَعْ","Z","Verbe de la condition, juste après مَنْ.","f","fsh","s","","فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«مَنْ»، فِعْلُ الشَّرْطِ، وَعَلَامَةُ جَزْمِهِ السُّكُونُ"],["يَحْصُدْ","Z","Réponse de la condition : elle aussi au jazm.","f","jsh","s","","فِعْلٌ مُضَارِعٌ مَجْزُومٌ، جَوَابُ الشَّرْطِ، وَعَلَامَةُ جَزْمِهِ السُّكُونُ"]]},
-{fr:"Le maître a dit : la sincérité est un salut.",w:[["قَالَ","O","Verbe au passé : figé. Après lui vient la parole rapportée.","f","non","x","",""],["المُعَلِّمُ","R","Celui qui fait l'action.","i","fail","d","",""],["الصِّدْقُ","R","Début de la parole rapportée : mubtadaʾ.","i","mub","d","",""],["نَجَاةٌ","R","Khabar. Toute la phrase « الصِّدْقُ نَجَاةٌ » est maqūl al-qawl, fī maḥalli naṣb.","i","kha","d","","اسْمٌ مَرْفُوعٌ، خَبَرٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ. وَالجُمْلَةُ الاسْمِيَّةُ فِي مَحَلِّ نَصْبٍ مَقُولُ القَوْلِ"]]},
+{fr:"Le maître a dit : la sincérité est un salut.",w:[["قَالَ","O","Verbe au passé : figé. Après lui vient la parole rapportée.","f","non","x","",""],["المُعَلِّمُ","R","Celui qui fait l'action.","i","fail","d","",""],["الصِّدْقُ","R","Début de la parole rapportée : mubtadaʾ.","i","mub","d","",""],["نَجَاةٌ","R","Khabar : ce qu'on dit sur الصِّدْقُ.","i","kha","d","",""]],grp:[{a:2,b:3,m:"الجُمْلَةُ الاسْمِيَّةُ فِي مَحَلِّ نَصْبٍ، مَقُولُ القَوْلِ",x:"La parole rapportée après قَالَ : toute la phrase est maqūl al-qawl, à la place d'un naṣb."}]},
 {fr:"L'homme a pensé que le temps était froid.",w:[["ظَنَّ","O","Verbe au passé : figé.","f","non","x"],["الرَّجُلُ","R","Celui qui fait l'action.","i","fail","d"],["الجَوَّ","N","1er mafʿūl de ẓanna.","i","maf","f"],["بَارِدًا","N","2e mafʿūl de ẓanna.","i","maf","f"]]}
 ]];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -548,8 +550,14 @@ return `<div class="an" style="--c:${k?T[k].c:"var(--line)"};--wc:${k?T[k].c:"va
 <label><span><span class="ar">الإِعْرَاب</span> · Analyse grammaticale</span><textarea dir="rtl" data-a="${i}" placeholder="اسْمٌ مَرْفُوعٌ، فَاعِلٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ…"${done?" readonly":""}>${esc(an[i]||"")}</textarea></label>
 <p class="tr"><span>Placé sur : <b>${k?T[k].ar+" · "+T[k].fr:"pas encore placé"}</b></span>${done&&w[1]?(k===w[1]?`<span class="rs ok">✓ Bon trône</span>`:`<span class="rs ko">✗ Le bon trône : ${T[w[1]].ar} · ${T[w[1]].fr}</span>`):""}</p>
 ${(()=>{const g=done?grade(s,i):null;return g?`<p class="chk">${g.map(([k,ok])=>`<span class="ck ${ok?"ok":"ko"}">${GL[k]} ${ok?"✓":"✗"}</span>`).join("")}</p>`:""})()}
-${m?`<p class="model"><span class="rs cor">Corrigé</span><span class="ar">${esc(m)}</span></p>`:""}</div>`}).join("");
+${m?`<p class="model"><span class="rs cor">Corrigé</span><span class="ar">${esc(m)}</span></p>`:""}</div>`}).join("")+(s.grp||[]).map((g,gi)=>{const key="g"+gi,gr=done?gradeG(g,an[key]):null;
+return `<div class="an grp" style="--c:var(--gold);--wc:var(--ink)"><div class="anw ar grpw">${esc(grpText(s,g))}</div><p class="muted" style="margin:0;font-size:14px"><b><span class="ar" style="font-size:17px">الجُمْلَةُ كُلُّهَا</span> · Toute la phrase</b>${done&&g.x?" — "+esc(g.x):" : quel est le rôle de cette phrase entière ?"}</p>
+<label><span><span class="ar">إِعْرَابُ الجُمْلَةِ</span> · Analyse de la phrase</span><textarea dir="rtl" data-a="${key}" placeholder="الجُمْلَةُ … فِي مَحَلِّ نَصْبٍ، مَقُولُ القَوْلِ"${done?" readonly":""}>${esc(an[key]||"")}</textarea></label>
+${gr?`<p class="chk">${gr.map(([k,ok])=>`<span class="ck ${ok?"ok":"ko"}">${GL[k]} ${ok?"✓":"✗"}</span>`).join("")}</p>`:""}
+${done?`<p class="model"><span class="rs cor">Corrigé</span><span class="ar">${esc(g.m)}</span></p>`:""}</div>`}).join("");
 }
+const grpText=(s,g)=>s.w.slice(g.a,g.b+1).map(w=>w[0]).join(" ").replace(/ ـ/g,"");
+function gradeG(g,v){const t=nz(v||"");return [["t",/محل/.test(t)&&/نصب/.test(t)],["r",/مقول/.test(t)]]}
 /* Corrigé : nature, trône, rôle, couronne en une phrase */
 const CASE={R:["مَرْفُوعٌ","رَفْعِهِ"],N:["مَنْصُوبٌ","نَصْبِهِ"],J:["مَجْرُورٌ","جَرِّهِ"],Z:["مَجْزُومٌ","جَزْمِهِ"]};
 const RN={fail:"فَاعِلٌ",maf:"مَفْعُولٌ بِهِ",mub:"مُبْتَدَأٌ",kha:"خَبَرٌ",mud:"مُضَافٌ إِلَيْهِ",nat:"نَعْتٌ",nf:"نَائِبُ فَاعِلٍ",ik:"اسْمُ كَانَ",kk:"خَبَرُ كَانَ",ii:"اسْمُ إِنَّ",ki:"خَبَرُ إِنَّ",atf:"مَعْطُوفٌ",hal:"حَالٌ",zarf:"ظَرْفُ زَمَانٍ",tam:"تَمْيِيزٌ",bad:"بَدَلٌ",taw:"تَوْكِيدٌ",mutl:"مَفْعُولٌ مُطْلَقٌ",ajl:"مَفْعُولٌ لِأَجْلِهِ",mun:"مُنَادًى",must:"مُسْتَثْنًى",isml:"اسْمُ لَا"};
@@ -567,20 +575,20 @@ if(w[4]==="maj")return `اسْمٌ مَجْرُورٌ بِـ«${p[0]}»، وَع
 if(!CASE[w[1]]||!RN[w[4]]||!MKF[w[5]])return "";
 const nx=s.w[i+1],md=nx&&nx[4]==="mud"?"، وَهُوَ مُضَافٌ":"";
 return `اسْمٌ ${CASE[w[1]][0]}، ${RN[w[4]]}، وَعَلَامَةُ ${CASE[w[1]][1]} ${MKF[w[5]]}${md}`}
-$("#ana").addEventListener("input",e=>{const t=e.target;if(t.dataset.a!==undefined)an[+t.dataset.a]=t.value});
+$("#ana").addEventListener("input",e=>{const t=e.target;if(t.dataset.a!==undefined)an[t.dataset.a]=t.value});
 function pick(i){if(done)return;sel=sel===i&&pl[i]?null:i;$("#msg").textContent="";drawEx()}
 function seatOn(k){if(done)return;if(sel===null){$("#msg").textContent="Choisis d'abord un mot de la phrase.";return}pl[sel]=k;const s=EX[lv][ix];const nx=s.w.findIndex((w,i)=>!pl[i]);sel=nx<0?null:nx;$("#msg").textContent="";drawEx()}
 document.addEventListener("click",e=>{const w=e.target.closest("[data-w]");if(w&&w.closest("#v-exercices")){pick(+w.dataset.w);return}const t=e.target.closest("[data-t]");if(t)seatOn(t.dataset.t)});
 $("#lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lv=+b.dataset.i;store.lv=lv;save();ix=0;fresh()});
 $("#check").addEventListener("click",()=>{const s=EX[lv][ix];
 if(s.w.some((w,i)=>!pl[i])){$("#msg").textContent="Assieds tous les mots sur un trône avant de vérifier.";return}
-done=true;sel=null;let tot=s.w.filter(w=>w[1]).length;let good=s.w.filter((w,i)=>w[1]&&pl[i]===w[1]).length;s.w.forEach((w,i)=>{const g=grade(s,i);if(g)g.forEach(([k,ok])=>{tot++;if(ok)good++})});
+done=true;sel=null;let tot=s.w.filter(w=>w[1]).length;let good=s.w.filter((w,i)=>w[1]&&pl[i]===w[1]).length;s.w.forEach((w,i)=>{const g=grade(s,i);if(g)g.forEach(([k,ok])=>{tot++;if(ok)good++})});(s.grp||[]).forEach((g,gi)=>gradeG(g,an["g"+gi]).forEach(([k,ok])=>{tot++;if(ok)good++}));
 if(!tot){$("#msg").textContent="Phrase libre : corrigez ensemble en direct."}
 else if(good===tot){if(lv<3){const a=store["done"+lv]||[],k=keyOf(s);if(!a.includes(k))a.push(k);store["done"+lv]=a.slice(-500);save()}$("#msg").textContent="مُمْتَاز ! Trônes et analyse : tout est juste."}
 else{$("#msg").textContent=`${good} réponse${good>1?"s":""} juste${good>1?"s":""} sur ${tot} (trônes et analyse). Regarde les ✗ et le corrigé, puis recommence.`}
 if(ME.token&&!T_ON()){saveRec()}else if(!ME.token&&!T_ON()){$("#msg").textContent+=" Crée ton espace (bouton « Mon espace ») pour garder tes analyses."}
 drawLv();drawEx()});
-function buildRecord(){const s=EX[lv][ix];let tot=0,good=0;const words=s.w.map((w,i)=>{const k=pl[i]||"",g=grade(s,i)||[];if(w[1]){tot++;if(k===w[1])good++}g.forEach(([x,ok])=>{tot++;if(ok)good++});return {w:w[0],t:w[1]||"",p:k,a:an[i]||"",m:model(s,i)||"",g}});
+function buildRecord(){const s=EX[lv][ix];let tot=0,good=0;const words=s.w.map((w,i)=>{const k=pl[i]||"",g=grade(s,i)||[];if(w[1]){tot++;if(k===w[1])good++}g.forEach(([x,ok])=>{tot++;if(ok)good++});return {w:w[0],t:w[1]||"",p:k,a:an[i]||"",m:model(s,i)||"",g}});(s.grp||[]).forEach((gp,gi)=>{const g=gradeG(gp,an["g"+gi]);g.forEach(([x,ok])=>{tot++;if(ok)good++});words.push({w:grpText(s,gp),t:"",p:"",a:an["g"+gi]||"",m:gp.m,g,grp:1})});
 return {d:new Date().toISOString(),lv,fr:s.fr||"",words,score:tot?[good,tot]:null}}
 function sumHTML(r,who){const date=new Date(r.d).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
 const rows=r.words.map(x=>{const tOK=x.t?x.p===x.t:null;const ck=(x.g||[]).map(([k,ok])=>`<span class="${ok?"ok":"ko"}">${GL[k]} ${ok?"✓":"✗"}</span>`).join(" ");
@@ -591,7 +599,7 @@ main{padding:16px 20px;max-width:900px;margin:auto}.s{font-family:Amiri,serif;fo
 .tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{border:1px solid #e3ddcf;padding:8px;vertical-align:top;text-align:left}th{background:#f7f4ec;font-size:13px}td.w{font-family:Amiri,serif;font-size:30px;text-align:center;font-weight:700}td.a{font-family:Amiri,serif;font-size:18px;direction:rtl;text-align:right}
 .ok{color:#1e6b52}.ko{color:#b42318}.ck{font-family:Nunito,sans-serif;font-size:12px;direction:ltr;text-align:left;margin-top:4px}small{color:#4f5a73}button{font:inherit;font-weight:800;padding:10px 18px;border-radius:999px;border:2px solid #c9a45c;background:#c9a45c;color:#0e1a3a;cursor:pointer}footer{color:#4f5a73;font-size:12px;padding:12px 20px;text-align:center}@media print{button{display:none}}
 </style></head><body><header><b>Kalima</b><span>كَلِمَة</span><div style="font-size:13px;opacity:.8">${who?esc(who)+" · ":""}Analyse grammaticale · ${date}${r.lv<3?" · "+LV[r.lv].split(" · ")[1]:""}</div></header><main>
-<p class="s">${esc(r.words.map(x=>x.w).join(" ").replace(/ ـ/g,""))}</p><p class="fr">${esc(r.fr)}</p>${r.score?`<p class="sc">Score : ${r.score[0]} / ${r.score[1]}</p>`:""}
+<p class="s">${esc(r.words.filter(x=>!x.grp).map(x=>x.w).join(" ").replace(/ ـ/g,""))}</p><p class="fr">${esc(r.fr)}</p>${r.score?`<p class="sc">Score : ${r.score[0]} / ${r.score[1]}</p>`:""}
 <div class="tbl"><table><thead><tr><th>Mot</th><th>Trône choisi</th><th>Analyse</th><th>Corrigé</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p style="text-align:center;margin-top:16px"><button onclick="print()">Imprimer ou enregistrer en PDF</button></p></main><footer>Kalima — la grammaire arabe simplifiée</footer></body></html>`}
 function summary(){return sumHTML(buildRecord(),ME.nom||"")}
@@ -692,7 +700,7 @@ const GEN_T=[[
 ()=>{const n=pk([["رَجُل","aucun homme"],["طَالِب","aucun élève"],["وَلَد","aucun garçon"]]),l=pk([["البَيْت","dans la maison"],["المَسْجِد","dans la mosquée"],["السُّوق","au marché"]]);return {fr:`Il n'y a ${n[1]} ${l[1]}.`,w:[H("لَا","لَا النَّافِيَةُ لِلْجِنْس","Lā qui nie toute l'espèce : figé."),[ACC(n[0]),"N",EXR.isml,"i","isml","x","","اسْمٌ مَبْنِيٌّ عَلَى الفَتْحِ فِي مَحَلِّ نَصْبٍ، اسْمُ لَا"],H("فِي","حَرْفُ جَرٍّ"),N_(GEN(l[0]),"J","maj","k")]}},
 ()=>{const f=pk(P),x=pk([["الجَوّ","بَارِد","le temps était froid"],["الدَّرْس","سَهْل","la leçon était facile"],["الطَّرِيق","طَوِيل","le chemin était long"]]);return {fr:`${cap(f[1])} a pensé que ${x[2]}.`,w:[VP("ظَنَّ"),N_(NOM(f[0]),"R","fail","d"),N_(ACC(x[0]),"N","maf","f","اسْمٌ مَنْصُوبٌ، مَفْعُولٌ بِهِ أَوَّلُ، وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ"),N_(TA(x[1]),"N","maf","f","اسْمٌ مَنْصُوبٌ، مَفْعُولٌ بِهِ ثَانٍ، وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ الظَّاهِرَةُ")]}},
 ()=>{const x=pk(CP),m=Math.random()<.5;const h=m?"مَنْ":"إِنْ",pf=m?"يَ":"تَ";return {fr:m?x[3]:x[2],w:[m?["مَنْ","R",EXR.mub+" Nom de condition figé, sans couronne.","i","mub","x","","اسْمُ شَرْطٍ جَازِمٌ، مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ، مُبْتَدَأٌ"]:H("إِنْ","حَرْفُ شَرْطٍ جَازِمٌ","Ḥarf de condition : il met deux verbes au jazm."),[pf+x[0]+"ْ","Z","Verbe de la condition, juste après "+h+".","f","fsh","s","",`فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«${h}»، فِعْلُ الشَّرْطِ، وَعَلَامَةُ جَزْمِهِ السُّكُونُ`],[pf+x[1]+"ْ","Z","Réponse de la condition : elle aussi au jazm.","f","jsh","s","","فِعْلٌ مُضَارِعٌ مَجْزُومٌ، جَوَابُ الشَّرْطِ، وَعَلَامَةُ جَزْمِهِ السُّكُونُ"]]}},
-()=>{const f=pk(P),x=pk([["العِلْم","نُور","la science est une lumière"],["الصِّدْق","نَجَاة","la sincérité est un salut"],["الصَّبْر","جَمِيل","la patience est belle"],["الوَقْت","ثَمِين","le temps est précieux"]]);return {fr:`${cap(f[1])} a dit : ${x[2]}.`,w:[VP("قَالَ"),N_(NOM(f[0]),"R","fail","d"),N_(NOM(x[0]),"R","mub","d"),N_(TN(x[1]),"R","kha","d","اسْمٌ مَرْفُوعٌ، خَبَرٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ. وَالجُمْلَةُ الاسْمِيَّةُ فِي مَحَلِّ نَصْبٍ مَقُولُ القَوْلِ")]}}
+()=>{const f=pk(P),x=pk([["العِلْم","نُور","la science est une lumière"],["الصِّدْق","نَجَاة","la sincérité est un salut"],["الصَّبْر","جَمِيل","la patience est belle"],["الوَقْت","ثَمِين","le temps est précieux"]]);return {fr:`${cap(f[1])} a dit : ${x[2]}.`,w:[VP("قَالَ"),N_(NOM(f[0]),"R","fail","d"),N_(NOM(x[0]),"R","mub","d"),N_(TN(x[1]),"R","kha","d")],grp:[{a:2,b:3,m:"الجُمْلَةُ الاسْمِيَّةُ فِي مَحَلِّ نَصْبٍ، مَقُولُ القَوْلِ",x:"La parole rapportée après قَالَ : toute la phrase est maqūl al-qawl, à la place d'un naṣb."}]}}
 ]];
 const keyOf=s=>s.w.map(w=>w[0]).join(" ");
 function genS(l){const seen=new Set(EX[l].map(keyOf));for(let n=0;n<30;n++){const s=pk(GEN_T[l])();if(!seen.has(keyOf(s))){s.auto=true;return s}}const s=pk(GEN_T[l])();s.auto=true;return s}

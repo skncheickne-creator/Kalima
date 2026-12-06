@@ -184,7 +184,7 @@ async function eleveApi(path, body, request, env) {
     const txt = JSON.stringify(rec || null);
     if (!rec || txt.length > 100000) return json({ ok: false, error: "analyse" }, 400);
     const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    const phrase = String((rec.words || []).map((w) => w.w).join(" ")).slice(0, 120);
+    const phrase = String((rec.words || []).filter((w) => !w.grp).map((w) => w.w).join(" ").replace(/ ـ/g, "")).slice(0, 120);
     await env.DB.put("a:" + k + ":" + id, txt, { metadata: { d: rec.d || "", p: phrase, sc: rec.score || null } });
     return json({ ok: true, id });
   }
