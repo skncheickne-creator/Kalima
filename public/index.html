@@ -55,6 +55,21 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 @media(max-width:420px){nav a{font-size:10.5px;letter-spacing:-.01em}nav a .ar{font-size:14px}}
 .view{display:none}.view.on{display:block}
 [hidden]{display:none!important}
+.fs{display:none}
+.row{display:flex;flex-wrap:nowrap;gap:10px}.row .fl{display:none!important}.row .fs{display:inline}
+.hscroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}.hscroll>*{flex:none}
+@media(max-width:760px){
+#board,.wbox{display:none!important}
+.row{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;width:100%}
+.row>.btn,.row>.sm,.row>.chip{min-height:52px;padding:4px 3px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.15;text-align:center;white-space:nowrap;border-width:1.5px}
+.row .ar{font-size:14px;line-height:1.35}
+.row .sep{display:none}.row .fl{display:none}.row .fs{display:inline}
+.bar:has(#lvl){flex-direction:column;align-items:stretch}
+.alist li,.plist li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 8px;align-items:center}
+.alist li .ph,.plist li .ar{grid-column:1/-1}
+.alist li .sm,.plist li .sm{min-height:40px;padding:0 12px;white-space:nowrap}
+.alist li .sm .ar,.alist li .sm .sep,.plist li .sm .ar,.plist li .sm .sep{display:none}
+}
 .newpw{background:color-mix(in srgb,var(--gold) 16%,var(--bg));border:2px solid var(--gold);border-radius:14px;padding:12px 16px}.newpw b.pw{font-size:28px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
 #fChg .msg:empty{display:none}
 #eOut,#eIn{display:flex;flex-direction:column;gap:24px}
@@ -107,7 +122,7 @@ body.teacher .prof-only{display:block!important}
 <h2 class="bi"><span class="ar">كُلُّ كَلِمَةٍ تَجْلِسُ عَلَى عَرْش</span>Chaque mot s'assoit sur un trône</h2>
 <p class="lead">Dans une phrase arabe, chaque mot est un petit prince. Il a un <b>travail</b> à faire, et ce travail le fait s'asseoir sur un <b>trône</b>. La <b>fin du mot</b> est sa couronne : elle montre sur quel trône il est assis. <span class="muted"><span class="ar">اضْغَطْ عَلَى كَلِمَة</span> · Touche un mot pour savoir pourquoi il est là.</span></p>
 <div class="hall">
-<div class="chips" id="lessonPick" aria-label="Choisir une phrase"></div>
+<div class="chips hscroll" id="lessonPick" aria-label="Choisir une phrase"></div>
 <div class="seats" id="lessonSeats"></div>
 <p class="muted" id="lessonFr" style="text-align:center"></p>
 <div class="why" id="lessonWhy" aria-live="polite"></div>
@@ -260,11 +275,11 @@ body.teacher .prof-only{display:block!important}
 <div class="tools2" id="wtools">
 <span class="sw"><button class="dot" data-col="#000000" aria-label="Noir" style="--d:#000000"></button><button class="dot" data-col="#0e1a3a" aria-label="Bleu nuit" aria-pressed="true" style="--d:#0e1a3a"></button><button class="dot" data-col="#c9a45c" aria-label="Or" style="--d:#c9a45c"></button><button class="dot" data-col="#1f4fa3" aria-label="Bleu (Rafʿ)" style="--d:#1f4fa3"></button><button class="dot" data-col="#b4530a" aria-label="Orange (Naṣb)" style="--d:#b4530a"></button><button class="dot" data-col="#1e6b52" aria-label="Vert (Jarr)" style="--d:#1e6b52"></button><button class="dot" data-col="#7a2e8c" aria-label="Violet (Jazm)" style="--d:#7a2e8c"></button><button class="dot" data-col="#b42318" aria-label="Rouge" style="--d:#b42318"></button></span>
 <label class="sz"><span>Épaisseur</span><input type="range" id="wsize" min="1" max="16" value="4"></label>
-<button class="sm" id="werase" aria-pressed="false"><span class="ar">مِمْحَاة</span> · Gomme</button>
-<button class="sm" id="wundo"><span class="ar">تَرَاجُع</span> · Annuler</button>
-<button class="sm" id="wclear"><span class="ar">امْسَحِ الكُلّ</span> · Tout effacer</button>
-<button class="sm" id="wfull"><span class="ar">مِلْءُ الشَّاشَة</span> · Plein écran</button>
-<button class="sm main2" id="wact"><span class="ar">اقْرَأْ جُمْلَتِي</span> · Lire ma phrase</button>
+<button class="sm" id="werase" aria-pressed="false"><span class="ar">مِمْحَاة</span><span class="sep"> · </span><span>Gomme</span></button>
+<button class="sm" id="wundo"><span class="ar">تَرَاجُع</span><span class="sep"> · </span><span>Annuler</span></button>
+<button class="sm" id="wclear"><span class="ar">امْسَحِ الكُلّ</span><span class="sep"> · </span><span>Tout effacer</span></button>
+<button class="sm" id="wfull"><span class="ar">مِلْءُ الشَّاشَة</span><span class="sep"> · </span><span>Plein écran</span></button>
+<button class="sm main2" id="wact"><span class="ar">اقْرَأْ جُمْلَتِي</span><span class="sep"> · </span><span>Lire ma phrase</span></button>
 
 </div>
 <div class="pad" id="wpad"><canvas id="wcv" aria-hidden="true"></canvas><canvas id="wcv2" aria-label="Tableau pour écrire au stylet"></canvas></div>
@@ -272,20 +287,20 @@ body.teacher .prof-only{display:block!important}
 </div>
 <label for="pFr"><span><span class="ar">التَّرْجَمَة</span> · Traduction (facultatif)</span><input id="pFr" type="text" autocomplete="off"></label>
 <div id="pWords" class="fb"></div>
-<div class="acts"><button class="btn" id="pAI" type="button"><span class="ar">أَعِدَّ التَّصْحِيحَ</span> · Préparer le corrigé</button></div>
+<div class="acts row"><button class="btn" id="pAI" type="button"><span class="ar fl">أَعِدَّ التَّصْحِيحَ</span><span class="ar fs">التَّصْحِيح</span><span class="sep"> · </span><span class="fl">Préparer le corrigé</span><span class="fs">Corrigé</span></button>
+<button class="btn main" id="pShow"><span class="ar fl">اعْرِضِ الجُمْلَة</span><span class="ar fs">اعْرِضْ</span><span class="sep"> · </span><span class="fl">Afficher la phrase aux élèves</span><span class="fs">Afficher</span></button></div>
 <p class="msg" id="aiMsg" aria-live="polite"></p>
-<div class="acts"><button class="btn main" id="pShow"><span class="ar">اعْرِضِ الجُمْلَة</span> · Afficher la phrase aux élèves</button></div>
 <p class="msg" id="pMsg" aria-live="polite"></p>
 <h3><span class="ar">جُمَلِي</span> · Mes phrases</h3><ul class="plist" id="pList"></ul>
-<div class="acts"><button class="sm" id="logout" type="button"><span class="ar">اخْرُجْ</span> · Quitter l'espace professeur sur cet appareil</button></div>
+<div class="acts"><button class="sm" id="logout" type="button"><span class="ar">اخْرُجْ</span><span class="sep"> · </span><span>Quitter l'espace professeur sur cet appareil</span></button></div>
 </div></details>
 <details class="prof prof-only" id="profEl"><summary><span><span class="ar">تَلَامِيذِي</span> · Mes élèves et leurs analyses</span></summary><div class="pb">
 <p class="msg" id="tMsg" aria-live="polite"></p><div class="chips" id="tList"></div>
-<div class="acts" id="tActs" hidden><button class="sm" id="tReset" type="button"><span class="ar">أَعِدْ تَعْيِينَ كَلِمَةِ السِّرِّ</span> · Réinitialiser son mot de passe</button></div><div class="newpw" id="tPw" hidden></div>
+<div class="acts" id="tActs" hidden><button class="sm" id="tReset" type="button"><span class="ar">أَعِدْ تَعْيِينَ كَلِمَةِ السِّرِّ</span><span class="sep"> · </span><span>Réinitialiser son mot de passe</span></button></div><div class="newpw" id="tPw" hidden></div>
 <ul class="alist" id="tA"></ul>
-<div class="viewer" id="tView" hidden><div class="acts"><button class="btn main" id="tPrint"><span class="ar">اطْبَعْ</span> · Imprimer ou PDF</button><button class="btn" id="tClose"><span class="ar">أَغْلِقْ</span> · Fermer</button></div><iframe id="tFrame" title="Analyse de l'élève"></iframe></div>
+<div class="viewer" id="tView" hidden><div class="acts row"><button class="btn main" id="tPrint"><span class="ar">اطْبَعْ</span><span class="sep"> · </span><span class="fl">Imprimer ou PDF</span><span class="fs">Imprimer</span></button><button class="btn" id="tClose"><span class="ar">أَغْلِقْ</span><span class="sep"> · </span><span>Fermer</span></button></div><iframe id="tFrame" title="Analyse de l'élève"></iframe></div>
 </div></details>
-<div class="bar"><div class="chips" id="lvl" aria-label="Niveau"></div><p class="muted" id="score"></p></div>
+<div class="bar"><div class="chips row" id="lvl" aria-label="Niveau"></div><p class="muted" id="score"></p></div>
 <div class="bar"><p><b id="count"></b> <span class="muted" id="trad"></span></p></div>
 <div class="sent ar" id="sent" aria-label="La phrase"></div>
 <p class="muted"><span class="ar">اضْغَطْ عَلَى كَلِمَةٍ ثُمَّ عَلَى عَرْشِهَا</span> · Touche un mot, puis touche le trône où il doit s'asseoir.</p>
@@ -294,12 +309,12 @@ body.teacher .prof-only{display:block!important}
 <div class="tools2" id="btools">
 <span class="sw"><button class="dot" data-col="#000000" aria-label="Noir" style="--d:#000000"></button><button class="dot" data-col="#0e1a3a" aria-label="Bleu nuit" aria-pressed="true" style="--d:#0e1a3a"></button><button class="dot" data-col="#c9a45c" aria-label="Or" style="--d:#c9a45c"></button><button class="dot" data-col="#1f4fa3" aria-label="Bleu (Rafʿ)" style="--d:#1f4fa3"></button><button class="dot" data-col="#b4530a" aria-label="Orange (Naṣb)" style="--d:#b4530a"></button><button class="dot" data-col="#1e6b52" aria-label="Vert (Jarr)" style="--d:#1e6b52"></button><button class="dot" data-col="#7a2e8c" aria-label="Violet (Jazm)" style="--d:#7a2e8c"></button><button class="dot" data-col="#b42318" aria-label="Rouge" style="--d:#b42318"></button></span>
 <label class="sz"><span>Épaisseur</span><input type="range" id="bsize" min="1" max="16" value="4"></label>
-<button class="sm" id="berase" aria-pressed="false"><span class="ar">مِمْحَاة</span> · Gomme</button>
-<button class="sm" id="bundo"><span class="ar">تَرَاجُع</span> · Annuler</button>
-<button class="sm" id="bclear"><span class="ar">امْسَحِ الكُلّ</span> · Tout effacer</button>
-<button class="sm" id="bfull"><span class="ar">مِلْءُ الشَّاشَة</span> · Plein écran</button>
-<button class="sm main2" id="bact"><span class="ar">تَحَقَّقْ مِنَ السَّبُّورَة</span> · Vérifier le tableau</button>
-<button class="sm" id="bsave"><span class="ar">احْفَظْ</span> · Enregistrer l'image</button>
+<button class="sm" id="berase" aria-pressed="false"><span class="ar">مِمْحَاة</span><span class="sep"> · </span><span>Gomme</span></button>
+<button class="sm" id="bundo"><span class="ar">تَرَاجُع</span><span class="sep"> · </span><span>Annuler</span></button>
+<button class="sm" id="bclear"><span class="ar">امْسَحِ الكُلّ</span><span class="sep"> · </span><span>Tout effacer</span></button>
+<button class="sm" id="bfull"><span class="ar">مِلْءُ الشَّاشَة</span><span class="sep"> · </span><span>Plein écran</span></button>
+<button class="sm main2" id="bact"><span class="ar">تَحَقَّقْ مِنَ السَّبُّورَة</span><span class="sep"> · </span><span>Vérifier le tableau</span></button>
+<button class="sm" id="bsave"><span class="ar">احْفَظْ</span><span class="sep"> · </span><span>Enregistrer l'image</span></button>
 </div>
 <div class="pad" id="bpad"><canvas id="bcv" aria-hidden="true"></canvas><canvas id="bcv2" aria-label="Tableau pour écrire au stylet"></canvas></div>
 <div class="bres" id="bres" aria-live="polite"></div>
@@ -309,7 +324,7 @@ body.teacher .prof-only{display:block!important}
 <p class="muted">Pour chaque mot, écris son analyse complète en une phrase, dans l'ordre des 4 étapes : <b>nature, trône, rôle, couronne</b>. Par exemple : <span class="ar" style="font-size:19px">اسْمٌ مَرْفُوعٌ، فَاعِلٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ</span>. Après « Vérifier », l'appli corrige chaque élément (nature, trône, rôle, couronne) et affiche le corrigé sous ta réponse.</p>
 <div class="anas" id="ana"></div>
 <p class="msg" id="msg" aria-live="polite"></p>
-<div class="acts"><button class="btn main" id="check"><span class="ar">تَحَقَّقْ</span> · Vérifier</button><button class="btn" id="reset"><span class="ar">امْسَحْ</span> · Effacer</button><button class="btn" id="dl" hidden><span class="ar">حَمِّلِ المُلَخَّص</span> · Télécharger le résumé</button><button class="btn" id="next"><span class="ar">الجُمْلَةُ التَّالِيَة</span> · Phrase suivante</button><button class="btn" id="gen"><span class="ar">جُمْلَةٌ جَدِيدَة</span> · Nouvelle phrase automatique</button></div>
+<div class="acts row"><button class="btn main" id="check"><span class="ar">تَحَقَّقْ</span><span class="sep"> · </span><span>Vérifier</span></button><button class="btn" id="reset"><span class="ar">امْسَحْ</span><span class="sep"> · </span><span>Effacer</span></button><button class="btn" id="dl" hidden><span class="ar fl">حَمِّلِ المُلَخَّص</span><span class="ar fs">المُلَخَّص</span><span class="sep"> · </span><span class="fl">Télécharger le résumé</span><span class="fs">Résumé</span></button><button class="btn" id="next"><span class="ar fl">الجُمْلَةُ التَّالِيَة</span><span class="ar fs">التَّالِيَة</span><span class="sep"> · </span><span class="fl">Phrase suivante</span><span class="fs">Suivante</span></button><button class="btn" id="gen"><span class="ar fl">جُمْلَةٌ جَدِيدَة</span><span class="ar fs">جَدِيدَة</span><span class="sep"> · </span><span class="fl">Nouvelle phrase automatique</span><span class="fs">Nouvelle</span></button></div>
 
 </div>
 </section>
@@ -368,25 +383,25 @@ a.rcard .badge{align-self:flex-start;margin-top:4px}
 <label for="sNom"><span>Ton prénom ou pseudo</span><input id="sNom" autocomplete="username" required maxlength="30"></label>
 <label for="sMdp"><span>Choisis un mot de passe (4 caractères minimum)</span><input id="sMdp" type="password" autocomplete="new-password" required minlength="4"></label>
 <label for="sMdp2"><span>Retape le mot de passe</span><input id="sMdp2" type="password" autocomplete="new-password" required minlength="4"></label>
-<button class="btn main" type="submit"><span class="ar">أَنْشِئْ</span> · Créer</button><p class="msg" id="sMsg" aria-live="polite"></p></form>
+<button class="btn main" type="submit"><span class="ar">أَنْشِئْ</span><span class="sep"> · </span><span>Créer</span></button><p class="msg" id="sMsg" aria-live="polite"></p></form>
 <form id="fLog" class="gate"><h3><span class="ar">ادْخُلْ</span> · J'ai déjà un espace</h3>
 <label for="lNom"><span>Ton prénom ou pseudo</span><input id="lNom" autocomplete="username" required maxlength="30"></label>
 <label for="lMdp"><span>Ton mot de passe</span><input id="lMdp" type="password" autocomplete="current-password" required></label>
-<button class="btn main" type="submit"><span class="ar">ادْخُلْ</span> · Entrer</button><p class="msg" id="lMsg" aria-live="polite"></p><p class="muted" style="font-size:14px;margin:0"><b>Mot de passe oublié ?</b> Demande à ton professeur de le réinitialiser : il te donnera un nouveau mot de passe provisoire.</p></form>
+<button class="btn main" type="submit"><span class="ar">ادْخُلْ</span><span class="sep"> · </span><span>Entrer</span></button><p class="msg" id="lMsg" aria-live="polite"></p><p class="muted" style="font-size:14px;margin:0"><b>Mot de passe oublié ?</b> Demande à ton professeur de le réinitialiser : il te donnera un nouveau mot de passe provisoire.</p></form>
 </div>
 </div>
 <div id="eIn" hidden>
-<div class="bar"><p class="lead"><span class="ar" style="font-size:24px">مَرْحَبًا</span> <b id="eHello"></b></p><button class="sm" id="eOutBtn"><span class="ar">اخْرُجْ</span> · Se déconnecter</button></div>
+<div class="bar"><p class="lead"><span class="ar" style="font-size:24px">مَرْحَبًا</span> <b id="eHello"></b></p><button class="sm" id="eOutBtn"><span class="ar">اخْرُجْ</span><span class="sep"> · </span><span>Se déconnecter</span></button></div>
 <details class="prof" id="eChg"><summary><span><span class="ar">غَيِّرْ كَلِمَةَ السِّرِّ</span> · Changer mon mot de passe</span></summary><form class="pb" id="fChg">
 <label for="cOld"><span>Mot de passe actuel (ou provisoire)</span><input id="cOld" type="password" autocomplete="current-password" required></label>
 <label for="cNew"><span>Nouveau mot de passe (4 caractères minimum)</span><input id="cNew" type="password" autocomplete="new-password" required minlength="4"></label>
 <label for="cNew2"><span>Retape le nouveau mot de passe</span><input id="cNew2" type="password" autocomplete="new-password" required minlength="4"></label>
-<button class="btn main" type="submit"><span class="ar">غَيِّرْ</span> · Changer</button><p class="msg" id="cMsg" aria-live="polite"></p></form></details>
+<button class="btn main" type="submit"><span class="ar">غَيِّرْ</span><span class="sep"> · </span><span>Changer</span></button><p class="msg" id="cMsg" aria-live="polite"></p></form></details>
 <h3 class="bi"><span class="ar">تَحْلِيلَاتِي</span>Mes analyses</h3>
 <p class="msg" id="eMsg" aria-live="polite"></p>
 <ul class="alist" id="eList"></ul>
 </div>
-<div class="viewer" id="eView" hidden><div class="acts"><button class="btn main" id="ePrint"><span class="ar">اطْبَعْ</span> · Imprimer ou PDF</button><button class="btn" id="eDl"><span class="ar">حَمِّلْ</span> · Télécharger</button><button class="btn" id="eClose"><span class="ar">أَغْلِقْ</span> · Fermer</button></div><iframe id="eFrame" title="Analyse enregistrée"></iframe></div>
+<div class="viewer" id="eView" hidden><div class="acts row"><button class="btn main" id="ePrint"><span class="ar">اطْبَعْ</span><span class="sep"> · </span><span class="fl">Imprimer ou PDF</span><span class="fs">Imprimer</span></button><button class="btn" id="eDl"><span class="ar">حَمِّلْ</span><span class="sep"> · </span><span>Télécharger</span></button><button class="btn" id="eClose"><span class="ar">أَغْلِقْ</span><span class="sep"> · </span><span>Fermer</span></button></div><iframe id="eFrame" title="Analyse enregistrée"></iframe></div>
 </div>
 </section>
 <section class="view" id="v-gate">
@@ -394,7 +409,7 @@ a.rcard .badge{align-self:flex-start;margin-top:4px}
 <h2 class="bi"><span class="ar">مَسَاحَةُ الأُسْتَاذ</span>Espace professeur</h2>
 <form id="gateForm" class="gate">
 <label for="gateCode"><span><span class="ar">الرَّمْز</span> · Code professeur</span><input id="gateCode" type="password" autocomplete="current-password" required></label>
-<button class="btn main" type="submit"><span class="ar">ادْخُلْ</span> · Entrer</button>
+<button class="btn main" type="submit"><span class="ar">ادْخُلْ</span><span class="sep"> · </span><span>Entrer</span></button>
 <p class="msg" id="gateMsg" aria-live="polite"></p>
 </form>
 </div>
@@ -403,7 +418,7 @@ a.rcard .badge{align-self:flex-start;margin-top:4px}
 <div class="wrap sec" style="padding-bottom:48px">
 <h2 class="bi"><span class="ar">جَمِيعُ الوَظَائِف</span>Tous les rôles, du plus simple au plus avancé</h2>
 <p class="lead muted">Touche un rôle pour ouvrir sa page : la règle en arabe, sa traduction, ses couronnes, des exemples et son iʿrāb.</p>
-<div class="tools"><div class="chips" id="rlvl" aria-label="Filtrer par niveau"></div><label><span class="muted" style="font-size:14px"><span class="ar">ابْحَثْ</span> · Chercher un rôle</span><br><input id="q" type="search" placeholder="fāʿil, ḥāl, تمييز…" autocomplete="off"></label></div>
+<div class="tools"><div class="chips row" id="rlvl" aria-label="Filtrer par niveau"></div><label><span class="muted" style="font-size:14px"><span class="ar">ابْحَثْ</span> · Chercher un rôle</span><br><input id="q" type="search" placeholder="fāʿil, ḥāl, تمييز…" autocomplete="off"></label></div>
 <div id="rlist"></div>
 </div>
 </section>
@@ -508,11 +523,12 @@ const EX=[[
 ]];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const LVE=[...LV,"جُمَلِي · Mes phrases"];
+const chipL=n=>{const [a,b]=n.split(" · ");return b?`<span class="ar">${a}</span><span class="sep"> · </span><span>${b}</span>`:n};
 const T_ON=()=>document.body.classList.contains("teacher");
 if(!Array.isArray(store.mine))store.mine=[];
 EX[3]=store.mine;
 let lv=Math.min(3,+(store.lv||0)),ix=0,pl={},an={},sel=null,done=false;
-function drawLv(){if(!T_ON()&&lv===3)lv=0;$("#lvl").innerHTML=(T_ON()?LVE:LV).map((n,i)=>`<button class="chip" aria-pressed="${i===lv}" data-i="${i}">${n}</button>`).join("");const ok=(store["done"+lv]||[]).length;$("#score").textContent=lv===3?`${EX[3].length} phrase${EX[3].length>1?"s":""} du professeur`:`النَّجَاح · Phrases réussies : ${ok}`}
+function drawLv(){if(!T_ON()&&lv===3)lv=0;$("#lvl").innerHTML=(T_ON()?LVE:LV).map((n,i)=>`<button class="chip" aria-pressed="${i===lv}" data-i="${i}">${chipL(n)}</button>`).join("");const ok=(store["done"+lv]||[]).length;$("#score").textContent=lv===3?`${EX[3].length} phrase${EX[3].length>1?"s":""} du professeur`:`النَّجَاح · Phrases réussies : ${ok}`}
 function drawEx(){
 const empty=!EX[lv].length;["#check","#reset","#next","#gen"].forEach(b=>$(b).disabled=empty&&!(b==="#gen"&&lv<3));
 if(empty){$("#count").textContent="Aucune phrase pour l'instant.";$("#trad").textContent="Écris-en une dans l'espace professeur ci-dessus.";["#sent","#drops","#ana"].forEach(x=>$(x).innerHTML="");return}
@@ -585,7 +601,7 @@ $("#gen").addEventListener("click",()=>{if(lv>2)return;EX[lv].push(genS(lv));ix=
 /* ---- Espace professeur ---- */
 let draft=[];
 function drawDraft(){$("#pWords").innerHTML=draft.map((d,i)=>`<div class="prow"><span class="ar pw">${esc(d[0])}</span><select data-pi="${i}" data-pk="1" aria-label="Trône du mot ${i+1}">${optsT(d[1]).replace("Choisir…","Trône ?")}</select><input data-pi="${i}" data-pk="7" type="text" dir="rtl" class="ar" placeholder="الإِعْرَاب (facultatif) : اسْمٌ مَرْفُوعٌ، فَاعِلٌ…" value="${esc(d[7])}" aria-label="Analyse du mot ${i+1}"></div>`).join("")}
-function drawMine(){$("#pList").innerHTML=EX[3].length?EX[3].map((s,i)=>`<li><span class="ar">${esc(s.w.map(w=>w[0]).join(" "))}</span><button class="sm" data-show="${i}"><span class="ar">اعْرِضْ</span> · Afficher</button><button class="sm" data-del="${i}"><span class="ar">احْذِفْ</span> · Supprimer</button></li>`).join(""):`<li class="muted">Aucune phrase enregistrée.</li>`}
+function drawMine(){$("#pList").innerHTML=EX[3].length?EX[3].map((s,i)=>`<li><span class="ar">${esc(s.w.map(w=>w[0]).join(" "))}</span><button class="sm" data-show="${i}"><span class="ar">اعْرِضْ</span><span class="sep"> · </span><span>Afficher</span></button><button class="sm" data-del="${i}"><span class="ar">احْذِفْ</span><span class="sep"> · </span><span>Supprimer</span></button></li>`).join(""):`<li class="muted">Aucune phrase enregistrée.</li>`}
 $("#pText").addEventListener("input",()=>{const words=$("#pText").value.trim().split(/\s+/).filter(Boolean);draft=words.map((w,i)=>draft[i]&&draft[i][0]===w?draft[i]:[w,"","","","","","",""]);drawDraft()});
 const upd=e=>{const t=e.target;if(t.dataset.pi!==undefined)draft[+t.dataset.pi][+t.dataset.pk]=t.value};
 $("#pWords").addEventListener("change",upd);$("#pWords").addEventListener("input",upd);
@@ -600,7 +616,7 @@ let rl=-1;
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f\u064B-\u0652\u0670]/g,"").toLowerCase();
 const rcol=t=>({R:"var(--R)",N:"var(--N)",J:"var(--J)",Z:"var(--Z)"})[t]||"var(--O)";
 function drawRoles(){
-$("#rlvl").innerHTML=["الكُلّ · Tous",...LV].map((n,i)=>`<button class="chip" aria-pressed="${i-1===rl}" data-i="${i-1}">${n}</button>`).join("");
+$("#rlvl").innerHTML=["الكُلّ · Tous",...LV].map((n,i)=>`<button class="chip" aria-pressed="${i-1===rl}" data-i="${i-1}">${chipL(n)}</button>`).join("");
 const q=norm($("#q").value.trim());let html="";
 LV.forEach((n,l)=>{if(rl>=0&&rl!==l)return;const items=RO.filter(r=>r.l===l&&(!q||norm(r.ar+" "+r.fr).includes(q)));if(!items.length)return;
 html+=`<h3 class="lvlh">${n} <span>${items.length} rôle${items.length>1?"s":""}</span></h3><div class="roles">`+items.map(r=>`<a class="rcard" href="#role-${r.id}" style="--c:${rcol(r.t)}"><span class="ar">${r.ar}</span><span class="fr">${r.fr}</span><span class="badge">${TNM[r.t][0]} · ${TNM[r.t][1]}</span></a>`).join("")+`</div>`});
@@ -710,7 +726,7 @@ const fmtD=d=>{try{return new Date(d).toLocaleDateString("fr-FR",{day:"numeric",
 const item=(x,btns)=>`<li><span class="ph">${esc((x.p||"").replace(/ ـ/g,""))}</span><span class="mt">${fmtD(x.d)}${x.sc?" · "+x.sc[0]+"/"+x.sc[1]:""}</span>${btns}</li>`;
 function showIn(frame,box,html){$(box).hidden=false;$(frame).srcdoc=html;$(box).scrollIntoView({behavior:"smooth",block:"start"})}
 async function drawEspace(){const inn=!!ME.token;$("#eOut").hidden=inn;$("#eIn").hidden=!inn;$("#eView").hidden=true;if(!inn)return;$("#eHello").textContent=ME.nom;$("#eMsg").textContent="Chargement…";
-try{const d=await eapi("/api/eleve/liste");$("#eMsg").textContent=d.items.length?"":"Pas encore d'analyse : fais un exercice et touche « Vérifier », il s'enregistrera ici.";$("#eList").innerHTML=d.items.map(x=>item(x,`<button class="sm" data-open="${esc(x.id)}"><span class="ar">افْتَحْ</span> · Ouvrir</button><button class="sm" data-del="${esc(x.id)}"><span class="ar">احْذِفْ</span> · Supprimer</button>`)).join("")}catch(e){$("#eMsg").textContent=e.message}}
+try{const d=await eapi("/api/eleve/liste");$("#eMsg").textContent=d.items.length?"":"Pas encore d'analyse : fais un exercice et touche « Vérifier », il s'enregistrera ici.";$("#eList").innerHTML=d.items.map(x=>item(x,`<button class="sm" data-open="${esc(x.id)}"><span class="ar">افْتَحْ</span><span class="sep"> · </span><span>Ouvrir</span></button><button class="sm" data-del="${esc(x.id)}"><span class="ar">احْذِفْ</span><span class="sep"> · </span><span>Supprimer</span></button>`)).join("")}catch(e){$("#eMsg").textContent=e.message}}
 async function auth(path,nom,mdp,msg){$(msg).textContent="…";try{const d=await eapi(path,{nom,mdp});ME.token=d.token;ME.nom=d.nom;store.etok=d.token;store.enom=d.nom;save();$(msg).textContent="";drawEspace()}catch(e){$(msg).textContent=e.message}}
 $("#fSign").addEventListener("submit",e=>{e.preventDefault();if($("#sMdp").value!==$("#sMdp2").value){$("#sMsg").textContent="Les deux mots de passe ne sont pas pareils.";return}auth("/api/eleve/inscription",$("#sNom").value,$("#sMdp").value,"#sMsg")});
 $("#fLog").addEventListener("submit",e=>{e.preventDefault();auth("/api/eleve/connexion",$("#lNom").value,$("#lMdp").value,"#lMsg")});
@@ -729,7 +745,7 @@ $("#tReset").addEventListener("click",async()=>{const b=$("#tReset");if(!tSel)re
 try{const d=await eapi("/api/prof/reinit",{k:tSel},true);$("#tPw").hidden=false;$("#tPw").innerHTML=`Nouveau mot de passe provisoire de <b>${esc(d.nom)}</b> : <b class="pw">${esc(d.mdp)}</b><br><span class="muted">Donne-le à l'élève. Il pourra le changer dans « Mon espace ». Ses anciennes connexions sont fermées.</span>`}
 catch(err){$("#tMsg").textContent=err.message}finally{b.disabled=false;b.innerHTML=RLBL}});
 $("#profEl").addEventListener("toggle",async()=>{if(!$("#profEl").open)return;$("#tMsg").textContent="Chargement…";try{const d=await eapi("/api/prof/eleves",{},true);$("#tMsg").textContent=d.eleves.length?"Touche un élève pour voir ses analyses.":"Aucun élève inscrit pour l'instant.";$("#tList").innerHTML=d.eleves.map(x=>`<button class="chip" data-k="${esc(x.k)}" data-n="${esc(x.nom)}">${esc(x.nom)}</button>`).join("")}catch(e){$("#tMsg").textContent=e.message}});
-$("#tList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;tSel=b.dataset.k;tName=b.dataset.n;$("#tActs").hidden=false;$("#tPw").hidden=true;rstep=0;$("#tReset").innerHTML=RLBL;$("#tList").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#tMsg").textContent="Chargement…";try{const d=await eapi("/api/prof/analyses",{k:tSel},true);$("#tMsg").textContent=d.items.length?`${b.dataset.n} : ${d.items.length} analyse${d.items.length>1?"s":""}`:`${b.dataset.n} n'a pas encore d'analyse.`;$("#tA").innerHTML=d.items.map(x=>item(x,`<button class="sm" data-id="${esc(x.id)}" data-n="${esc(b.dataset.n)}"><span class="ar">افْتَحْ</span> · Ouvrir</button>`)).join("")}catch(err){$("#tMsg").textContent=err.message}});
+$("#tList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;tSel=b.dataset.k;tName=b.dataset.n;$("#tActs").hidden=false;$("#tPw").hidden=true;rstep=0;$("#tReset").innerHTML=RLBL;$("#tList").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#tMsg").textContent="Chargement…";try{const d=await eapi("/api/prof/analyses",{k:tSel},true);$("#tMsg").textContent=d.items.length?`${b.dataset.n} : ${d.items.length} analyse${d.items.length>1?"s":""}`:`${b.dataset.n} n'a pas encore d'analyse.`;$("#tA").innerHTML=d.items.map(x=>item(x,`<button class="sm" data-id="${esc(x.id)}" data-n="${esc(b.dataset.n)}"><span class="ar">افْتَحْ</span><span class="sep"> · </span><span>Ouvrir</span></button>`)).join("")}catch(err){$("#tMsg").textContent=err.message}});
 $("#tA").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;try{const d=await eapi("/api/prof/analyse",{k:tSel,id:b.dataset.id},true);if(d.rec)showIn("#tFrame","#tView",sumHTML(d.rec,b.dataset.n))}catch(err){$("#tMsg").textContent=err.message}});
 $("#tPrint").addEventListener("click",()=>{try{$("#tFrame").contentWindow.print()}catch(e){}});
 $("#tClose").addEventListener("click",()=>{$("#tView").hidden=true});
