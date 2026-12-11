@@ -189,12 +189,15 @@ async function useCode(env, u, code) {
   if (!c || !c.actif) return "acces-code";
   u.codes = u.codes || [];
   if (u.codes.includes(normCode(code))) return "deja";
+  if ((c.n || 0) >= 1) return "utilise"; // un code = un seul élève
   const cur = await effExp(env, u);
   if (cur === null && c.m) return "illimite";
   if (!c.m) { u.exp = null; u.ilc = normCode(code); }
   else { delete u.ilc; u.exp = addMonths(cur && cur > Date.now() ? cur : Date.now(), c.m); }
   u.codes.push(normCode(code));
   c.n = (c.n || 0) + 1;
+  c.par = u.nom;
+  c.le = new Date().toISOString();
   await env.DB.put(key, JSON.stringify(c));
   return "";
 }
@@ -307,11 +310,16 @@ export default {
       if (url.pathname === "/api/prof/codes/creer") {
         const m = +body.m;
         if (!DUREES.includes(m)) return json({ ok: false, error: "duree" }, 400);
-        let code, tries = 0;
-        do { code = newCode(); tries++; } while ((await env.DB.get("c:" + normCode(code))) && tries < 5);
-        const c = { code, m, lab: String(body.lab || "").trim().slice(0, 60), cree: new Date().toISOString(), actif: true, n: 0 };
-        await env.DB.put("c:" + normCode(code), JSON.stringify(c));
-        return json({ ok: true, c });
+        const nb = Math.max(1, Math.min(40, Math.floor(+body.nb || 1)));
+        const lab = String(body.lab || "").trim().slice(0, 60), list = [];
+        for (let i = 0; i < nb; i++) {
+          let code, tries = 0;
+          do { code = newCode(); tries++; } while ((await env.DB.get("c:" + normCode(code))) && tries < 5);
+          const c = { code, m, lab, cree: new Date(Date.now() + i).toISOString(), actif: true, n: 0 };
+          await env.DB.put("c:" + normCode(code), JSON.stringify(c));
+          list.push(c);
+        }
+        return json({ ok: true, c: list[0], list });
       }
       const key = "c:" + normCode(body.code);
       if (url.pathname === "/api/prof/codes/basculer") {
