@@ -5,6 +5,7 @@
 // - /api/tableau  : Claude lit l'écriture au stylet et corrige l'analyse (espace professeur).
 // - /api/eleve/*  : comptes élèves et analyses enregistrées (base KV « DB »).
 // - /api/prof/eleves, /api/prof/analyses, /api/prof/analyse : le professeur voit le travail des élèves.
+// - /api/prof/codes* et /api/prof/acces : codes d'accès à durée limitée (1, 3, 6 ou 12 mois).
 // Secrets à régler dans Cloudflare : TEACHER_CODE, ANTHROPIC_API_KEY. Facultatif : CLAUDE_MODEL.
 
 const json = (data, status = 200) =>
@@ -152,11 +153,43 @@ async function readToken(env, t) {
   if (!u || String(u.pv || 0) !== pv) return null;
   return k;
 }
+// ---------- Codes d'accès à durée limitée ----------
+// Clé « c:XXXXXXXX » : { code, m (mois), lab, cree, actif, n (élèves) }.
+// Chaque élève a « exp » (fin de son accès, en ms). Un compte créé avant les codes n'a pas « exp » : accès sans limite.
+const MOIS = [1, 3, 6, 12];
+const normCode = (c) => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
+const ALPH = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function newCode() {
+  const r = crypto.getRandomValues(new Uint8Array(8));
+  const s = [...r].map((x) => ALPH[x % ALPH.length]).join("");
+  return s.slice(0, 4) + "-" + s.slice(4);
+}
+const addMonths = (from, m) => { const d = new Date(from); d.setUTCMonth(d.getUTCMonth() + m); return d.getTime(); };
+const active = (u) => !("exp" in u) || u.exp === null || u.exp > Date.now();
+const expOf = (u) => ("exp" in u ? u.exp : null);
+async function putUser(env, k, u) {
+  const metadata = { nom: u.nom, cree: u.cree };
+  if ("exp" in u) metadata.exp = u.exp;
+  await env.DB.put("u:" + k, JSON.stringify(u), { metadata });
+}
+async function useCode(env, u, code) {
+  const key = "c:" + normCode(code);
+  const c = normCode(code).length >= 6 ? await env.DB.get(key, "json") : null;
+  if (!c || !c.actif) return "acces-code";
+  u.codes = u.codes || [];
+  if (u.codes.includes(normCode(code))) return "deja";
+  const base = "exp" in u && u.exp && u.exp > Date.now() ? u.exp : Date.now();
+  u.exp = addMonths(base, c.m);
+  u.codes.push(normCode(code));
+  c.n = (c.n || 0) + 1;
+  await env.DB.put(key, JSON.stringify(c));
+  return "";
+}
 async function setPassword(env, k, u, mdp) {
   u.salt = hex(crypto.getRandomValues(new Uint8Array(16)));
   u.hash = await hashPw(mdp, u.salt);
   u.pv = (u.pv || 0) + 1;
-  await env.DB.put("u:" + k, JSON.stringify(u), { metadata: { nom: u.nom, cree: u.cree } });
+  await putUser(env, k, u);
   return u;
 }
 async function eleveApi(path, body, request, env) {
@@ -171,14 +204,27 @@ async function eleveApi(path, body, request, env) {
     if (path === "/api/eleve/inscription") {
       if (u) return json({ ok: false, error: "pris" }, 409);
       const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
-      await env.DB.put("u:" + k, JSON.stringify({ nom, salt, hash: await hashPw(mdp, salt), cree: new Date().toISOString() }), { metadata: { nom, cree: new Date().toISOString() } });
-      return json({ ok: true, nom, token: await makeToken(env, k, 0) });
+      const nu = { nom, salt, hash: await hashPw(mdp, salt), cree: new Date().toISOString(), exp: 0 };
+      const err = await useCode(env, nu, body.code);
+      if (err) { await new Promise((r) => setTimeout(r, 600)); return json({ ok: false, error: err }, 400); }
+      await putUser(env, k, nu);
+      return json({ ok: true, nom, exp: nu.exp, token: await makeToken(env, k, 0) });
     }
     if (!u || !(await same(u.hash, await hashPw(mdp, u.salt)))) { await new Promise((r) => setTimeout(r, 800)); return json({ ok: false, error: "identifiants" }, 401); }
-    return json({ ok: true, nom: u.nom, token: await makeToken(env, k, u.pv) });
+    return json({ ok: true, nom: u.nom, exp: expOf(u), token: await makeToken(env, k, u.pv) });
   }
   const k = await readToken(env, request.headers.get("x-eleve"));
   if (!k) return json({ ok: false, error: "session" }, 401);
+  const me = await env.DB.get("u:" + k, "json");
+  if (!me) return json({ ok: false, error: "session" }, 401);
+  if (path === "/api/eleve/moi") return json({ ok: true, nom: me.nom, exp: expOf(me) });
+  if (path === "/api/eleve/code") {
+    const err = await useCode(env, me, body.code);
+    if (err) { await new Promise((r) => setTimeout(r, 600)); return json({ ok: false, error: err }, 400); }
+    await putUser(env, k, me);
+    return json({ ok: true, exp: me.exp });
+  }
+  if (path !== "/api/eleve/changer" && !active(me)) return json({ ok: false, error: "acces", exp: expOf(me) }, 403);
   if (path === "/api/eleve/enregistrer") {
     const rec = body.rec;
     const txt = JSON.stringify(rec || null);
@@ -236,9 +282,45 @@ export default {
     if (url.pathname === "/api/prof/eleves") {
       if (!env.DB) return json({ ok: false, error: "no-db" }, 500);
       const out = []; let cursor;
-      do { const r = await env.DB.list({ prefix: "u:", cursor }); r.keys.forEach((x) => out.push({ k: x.name.slice(2), nom: (x.metadata && x.metadata.nom) || x.name.slice(2) })); cursor = r.list_complete ? null : r.cursor; } while (cursor);
+      do { const r = await env.DB.list({ prefix: "u:", cursor }); r.keys.forEach((x) => { const md = x.metadata || {}; out.push({ k: x.name.slice(2), nom: md.nom || x.name.slice(2), exp: "exp" in md ? md.exp : null }); }); cursor = r.list_complete ? null : r.cursor; } while (cursor);
       out.sort((a, b) => a.nom.localeCompare(b.nom));
       return json({ ok: true, eleves: out });
+    }
+    if (url.pathname.startsWith("/api/prof/codes")) {
+      if (!env.DB) return json({ ok: false, error: "no-db" }, 500);
+      if (url.pathname === "/api/prof/codes/creer") {
+        const m = +body.m;
+        if (!MOIS.includes(m)) return json({ ok: false, error: "duree" }, 400);
+        let code, tries = 0;
+        do { code = newCode(); tries++; } while ((await env.DB.get("c:" + normCode(code))) && tries < 5);
+        const c = { code, m, lab: String(body.lab || "").trim().slice(0, 60), cree: new Date().toISOString(), actif: true, n: 0 };
+        await env.DB.put("c:" + normCode(code), JSON.stringify(c));
+        return json({ ok: true, c });
+      }
+      const key = "c:" + normCode(body.code);
+      if (url.pathname === "/api/prof/codes/basculer") {
+        const c = await env.DB.get(key, "json");
+        if (!c) return json({ ok: false, error: "inconnu" }, 404);
+        c.actif = !c.actif;
+        await env.DB.put(key, JSON.stringify(c));
+        return json({ ok: true, c });
+      }
+      if (url.pathname === "/api/prof/codes/supprimer") { await env.DB.delete(key); return json({ ok: true }); }
+      const out = []; let cursor;
+      do { const r = await env.DB.list({ prefix: "c:", cursor }); for (const x of r.keys) { const c = await env.DB.get(x.name, "json"); if (c) out.push(c); } cursor = r.list_complete ? null : r.cursor; } while (cursor);
+      out.sort((a, b) => String(b.cree).localeCompare(String(a.cree)));
+      return json({ ok: true, codes: out });
+    }
+    if (url.pathname === "/api/prof/acces") {
+      if (!env.DB) return json({ ok: false, error: "no-db" }, 500);
+      const k = keyName(body.k), u = await env.DB.get("u:" + k, "json");
+      if (!u) return json({ ok: false, error: "eleve" }, 404);
+      const m = +body.m;
+      if (m === 0) u.exp = Date.now();
+      else if (MOIS.includes(m)) u.exp = addMonths(u.exp && u.exp > Date.now() ? u.exp : Date.now(), m);
+      else return json({ ok: false, error: "duree" }, 400);
+      await putUser(env, k, u);
+      return json({ ok: true, exp: u.exp, nom: u.nom });
     }
     if (url.pathname === "/api/prof/reinit") {
       if (!env.DB) return json({ ok: false, error: "no-db" }, 500);

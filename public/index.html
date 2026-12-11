@@ -72,6 +72,15 @@ nav a[aria-current=page]{background:var(--gold);color:var(--navy);border-color:v
 .alist li .sm,.plist li .sm{min-height:40px;padding:0 12px;white-space:nowrap}
 .alist li .sm .ar,.alist li .sm .sep,.plist li .sm .ar,.plist li .sm .sep{display:none}
 }
+.codein{text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+.acc{border-radius:14px;padding:12px 16px;margin:4px 0 12px;background:color-mix(in srgb,var(--gold) 14%,var(--bg));border:2px solid var(--gold)}
+.acc.off{border-color:#c0392b;background:color-mix(in srgb,#c0392b 10%,var(--bg))}
+.codef{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end;margin:0 0 14px}.codef label{flex:1 1 220px}.codef .msg{flex-basis:100%;margin:0}
+.codef label>span{display:block;font-weight:700;margin-bottom:6px}.codef label>span .ar{display:inline}.codef input{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:18px;font-weight:800;padding:0 12px}.codef .btn{min-height:48px}
+.klist li .ph{font-family:inherit;direction:ltr;text-align:left;font-size:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.klist .code{font-size:22px;letter-spacing:.12em;font-variant-numeric:tabular-nums;margin-inline-end:8px}
+.klist li.off{opacity:.6}
+.tlist small{opacity:.75;font-weight:600;margin-inline-start:6px}
 .newpw{background:color-mix(in srgb,var(--gold) 16%,var(--bg));border:2px solid var(--gold);border-radius:14px;padding:12px 16px}.newpw b.pw{font-size:28px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
 #fChg .msg:empty{display:none}
 #eOut,#eIn{display:flex;flex-direction:column;gap:24px}
@@ -144,12 +153,13 @@ body.welcoming{overflow:hidden}
 </figure>
 <p class="w-hook">Ici, chaque mot de la phrase <b>s'assoit sur son trône</b>. Tu apprends la grammaire arabe pas à pas, tu fais tes analyses, et <b>ton espace garde tout</b> : tes exercices, tes scores, tes progrès.</p>
 <div class="w-btns" id="wBtns">
-<button class="w-btn main" type="button" id="wNew">Créer mon espace<small>Gratuit, avec ton prénom et un mot de passe</small></button>
+<button class="w-btn main" type="button" id="wNew">Créer mon espace<small>Avec le code d'accès donné par ton professeur</small></button>
 <button class="w-btn" type="button" id="wHave">J'ai déjà mon espace</button>
 <button class="w-btn ghost" type="button" id="wVisit">Je veux seulement visiter</button>
 </div>
 <form class="w-form" id="wForm" hidden>
 <h3 id="wTitle">Créer mon espace</h3>
+<label for="wCode" id="wCodeL"><span>Code d'accès donné par ton professeur</span><input id="wCode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ABCD-EFGH" class="codein"></label>
 <label for="wNom"><span>Ton prénom ou pseudo</span><input id="wNom" autocomplete="username" required maxlength="30"></label>
 <label for="wMdp"><span id="wMdpL">Choisis un mot de passe (4 caractères minimum)</span><input id="wMdp" type="password" required minlength="4"></label>
 <label for="wMdp2" id="wMdp2L"><span>Retape le mot de passe</span><input id="wMdp2" type="password" minlength="4"></label>
@@ -385,9 +395,19 @@ body.welcoming{overflow:hidden}
 <h3><span class="ar">جُمَلِي</span> · Mes phrases</h3><ul class="plist" id="pList"></ul>
 <div class="acts"><button class="sm" id="logout" type="button"><span class="ar">اخْرُجْ</span><span class="sep"> · </span><span>Quitter l'espace professeur sur cet appareil</span></button></div>
 </div></details>
+<details class="prof prof-only" id="profCodes"><summary><span><span class="ar">رُمُوزُ الدُّخُولِ</span> · Codes d'accès des élèves</span></summary><div class="pb">
+<p class="muted" style="margin-top:0">Un code ouvre les exercices et les rôles pour la durée choisie, comptée à partir du jour où <b>chaque élève</b> l'utilise. Un même code peut servir à toute une classe ; chaque élève ne peut l'utiliser qu'une fois. Pour prolonger, donnez un nouveau code : la durée s'ajoute.</p>
+<p style="margin:0 0 6px;font-weight:800">Durée</p>
+<div class="chips row" id="kDur"></div>
+<label for="kLab"><span>Pour qui ? (facultatif, ex. Classe du samedi)</span><input id="kLab" maxlength="60"></label>
+<button class="btn main" id="kNew" type="button"><span class="ar">أَنْشِئْ رَمْزًا</span><span class="sep"> · </span><span>Créer le code</span></button>
+<p class="msg" id="kMsg" aria-live="polite"></p>
+<ul class="alist klist" id="kList"></ul>
+<p class="muted" style="font-size:14px">Désactiver ou supprimer un code empêche seulement de nouvelles utilisations : les élèves qui l'ont déjà utilisé gardent leur accès jusqu'à leur date de fin. Pour couper l'accès d'un élève, allez dans « Mes élèves ».</p>
+</div></details>
 <details class="prof prof-only" id="profEl"><summary><span><span class="ar">تَلَامِيذِي</span> · Mes élèves et leurs analyses</span></summary><div class="pb">
-<p class="msg" id="tMsg" aria-live="polite"></p><div class="chips" id="tList"></div>
-<div class="acts" id="tActs" hidden><button class="sm" id="tReset" type="button"><span class="ar">أَعِدْ تَعْيِينَ كَلِمَةِ السِّرِّ</span><span class="sep"> · </span><span>Réinitialiser son mot de passe</span></button></div><div class="newpw" id="tPw" hidden></div>
+<p class="msg" id="tMsg" aria-live="polite"></p><div class="chips tlist" id="tList"></div>
+<div class="acts" id="tActs" hidden><p class="msg" id="tAcc" style="flex-basis:100%;margin:0"></p><button class="sm" type="button" data-m="1">+1 mois</button><button class="sm" type="button" data-m="3">+3 mois</button><button class="sm" type="button" data-m="0">Couper l'accès</button><button class="sm" id="tReset" type="button"><span class="ar">أَعِدْ تَعْيِينَ كَلِمَةِ السِّرِّ</span><span class="sep"> · </span><span>Réinitialiser son mot de passe</span></button></div><div class="newpw" id="tPw" hidden></div>
 <ul class="alist" id="tA"></ul>
 <div class="viewer" id="tView" hidden><div class="acts row"><button class="btn main" id="tPrint"><span class="ar">اطْبَعْ</span><span class="sep"> · </span><span class="fl">Imprimer ou PDF</span><span class="fs">Imprimer</span></button><button class="btn" id="tClose"><span class="ar">أَغْلِقْ</span><span class="sep"> · </span><span>Fermer</span></button></div><iframe id="tFrame" title="Analyse de l'élève"></iframe></div>
 </div></details>
@@ -471,9 +491,10 @@ a.rcard .badge{align-self:flex-start;margin-top:4px}
 <div class="wrap sec" style="padding-bottom:48px">
 <h2 class="bi"><span class="ar">مَسَاحَتِي</span>Mon espace</h2>
 <div id="eOut">
-<p class="lead muted">Crée ton espace pour garder toutes tes analyses : après chaque « Vérifier », ton exercice s'enregistre ici, et tu peux le rouvrir ou l'imprimer depuis n'importe quel appareil.</p>
+<p class="lead muted">Pour faire les exercices, crée ton espace avec le <b>code d'accès</b> donné par ton professeur. Ton espace garde aussi toutes tes analyses : après chaque « Vérifier », ton exercice s'enregistre ici, et tu peux le rouvrir ou l'imprimer depuis n'importe quel appareil.</p>
 <div class="auth">
 <form id="fSign" class="gate"><h3><span class="ar">أَنْشِئْ مَسَاحَتِي</span> · Créer mon espace</h3>
+<label for="sCode"><span>Code d'accès donné par ton professeur</span><input id="sCode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ABCD-EFGH" class="codein" required></label>
 <label for="sNom"><span>Ton prénom ou pseudo</span><input id="sNom" autocomplete="username" required maxlength="30"></label>
 <label for="sMdp"><span>Choisis un mot de passe (4 caractères minimum)</span><input id="sMdp" type="password" autocomplete="new-password" required minlength="4"></label>
 <label for="sMdp2"><span>Retape le mot de passe</span><input id="sMdp2" type="password" autocomplete="new-password" required minlength="4"></label>
@@ -486,16 +507,25 @@ a.rcard .badge{align-self:flex-start;margin-top:4px}
 </div>
 <div id="eIn" hidden>
 <div class="bar"><p class="lead"><span class="ar" style="font-size:24px">مَرْحَبًا</span> <b id="eHello"></b></p><button class="sm" id="eOutBtn"><span class="ar">اخْرُجْ</span><span class="sep"> · </span><span>Se déconnecter</span></button></div>
+<div class="acc" id="eAcc"></div>
+<form class="codef" id="fCode"><label for="eCode"><span><span class="ar">رَمْزٌ جَدِيدٌ</span> · Nouveau code d'accès</span><input id="eCode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ABCD-EFGH" class="codein" required></label><button class="btn main" type="submit"><span class="ar">أَدْخِلْ</span><span class="sep"> · </span><span>Valider</span></button><p class="msg" id="eCodeMsg" aria-live="polite"></p></form>
 <details class="prof" id="eChg"><summary><span><span class="ar">غَيِّرْ كَلِمَةَ السِّرِّ</span> · Changer mon mot de passe</span></summary><form class="pb" id="fChg">
 <label for="cOld"><span>Mot de passe actuel (ou provisoire)</span><input id="cOld" type="password" autocomplete="current-password" required></label>
 <label for="cNew"><span>Nouveau mot de passe (4 caractères minimum)</span><input id="cNew" type="password" autocomplete="new-password" required minlength="4"></label>
 <label for="cNew2"><span>Retape le nouveau mot de passe</span><input id="cNew2" type="password" autocomplete="new-password" required minlength="4"></label>
 <button class="btn main" type="submit"><span class="ar">غَيِّرْ</span><span class="sep"> · </span><span>Changer</span></button><p class="msg" id="cMsg" aria-live="polite"></p></form></details>
-<h3 class="bi"><span class="ar">تَحْلِيلَاتِي</span>Mes analyses</h3>
+<div id="eWork"><h3 class="bi"><span class="ar">تَحْلِيلَاتِي</span>Mes analyses</h3>
 <p class="msg" id="eMsg" aria-live="polite"></p>
-<ul class="alist" id="eList"></ul>
+<ul class="alist" id="eList"></ul></div>
 </div>
 <div class="viewer" id="eView" hidden><div class="acts row"><button class="btn main" id="ePrint"><span class="ar">اطْبَعْ</span><span class="sep"> · </span><span class="fl">Imprimer ou PDF</span><span class="fs">Imprimer</span></button><button class="btn" id="eDl"><span class="ar">حَمِّلْ</span><span class="sep"> · </span><span>Télécharger</span></button><button class="btn" id="eClose"><span class="ar">أَغْلِقْ</span><span class="sep"> · </span><span>Fermer</span></button></div><iframe id="eFrame" title="Analyse enregistrée"></iframe></div>
+</div>
+</section>
+<section class="view" id="v-lock">
+<div class="wrap sec" style="padding-block:40px;max-width:640px">
+<h2 class="bi"><span class="ar">الدُّخُولُ بِرَمْزٍ</span>Accès réservé</h2>
+<p class="lead" id="lockTxt"></p>
+<div class="acts row" id="lockBtns"></div>
 </div>
 </section>
 <section class="view" id="v-gate">
@@ -762,7 +792,7 @@ $("#rlvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 $("#q").addEventListener("input",drawRoles);
 
 /* ---- Navigation ---- */
-function route(){const h=location.hash.slice(1);const want=h==="professeur";const t=want&&!!store.profOk;if(t){store.prof=true;save()}document.documentElement.classList.toggle("isprof",!!store.prof);const was=T_ON();document.body.classList.toggle("teacher",t);const isR=h.startsWith("role-");if(isR)drawRole(h.slice(5));const v=want&&!t?"gate":t?"exercices":isR?"role":["idee","exercices","roles","espace"].includes(h)?h:"idee";if(v==="espace")drawEspace();document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===(want?"professeur":v==="role"?"roles":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(was!==t){fresh();fit()}if(v==="gate")setTimeout(()=>$("#gateCode").focus(),50)}
+function route(){const h=location.hash.slice(1);const want=h==="professeur";const t=want&&!!store.profOk;if(t){store.prof=true;save()}document.documentElement.classList.toggle("isprof",!!store.prof);const was=T_ON();document.body.classList.toggle("teacher",t);const isR=h.startsWith("role-");if(isR)drawRole(h.slice(5));let v=want&&!t?"gate":t?"exercices":isR?"role":["idee","exercices","roles","espace"].includes(h)?h:"idee";if(["exercices","roles","role"].includes(v)&&!t&&!hasAccess()){v="lock";drawLock()}if(v==="espace")drawEspace();document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===(want?"professeur":v==="role"?"roles":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(was!==t){fresh();fit()}if(v==="gate")setTimeout(()=>$("#gateCode").focus(),50)}
 $("#gateForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("#gateMsg");m.textContent="Vérification…";try{const r=await fetch("/api/prof",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:$("#gateCode").value})});const d=await r.json().catch(()=>({}));if(d.ok){store.profOk=true;store.prof=true;store.pcode=$("#gateCode").value.trim();save();drawWho();$("#gateCode").value="";m.textContent="";route()}else if(d.error==="no-code"){m.textContent="Aucun code n'est encore réglé dans Cloudflare (TEACHER_CODE)."}else{m.textContent="Code incorrect."}}catch(err){m.textContent="Impossible de vérifier le code ici : ouvre ton adresse Cloudflare."}});
 $("#logout").addEventListener("click",profLogout);
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
@@ -850,17 +880,24 @@ catch(e){M.textContent=e.message}finally{b.disabled=false}});
 const ME={token:store.etok||"",nom:store.enom||""};
 async function eapi(path,data,prof){let r;try{r=await fetch(path,{method:"POST",headers:{"content-type":"application/json","x-eleve":ME.token,"x-prof-code":prof?(store.pcode||""):""},body:JSON.stringify(data||{})})}catch(e){throw new Error("Pas de connexion au serveur.")}
 const d=await r.json().catch(()=>({}));if(d.error==="no-db")throw new Error("L'espace élève n'est pas encore activé : la base Cloudflare doit d'abord être créée.");
-if(r.status===401&&d.error==="session"){ME.token="";ME.nom="";store.etok="";store.enom="";save();drawWho();drawEspace();throw new Error("Ta session a expiré : reconnecte-toi.")}
-if(!r.ok||!d.ok){const M={ancien:"Le mot de passe actuel n'est pas bon.",eleve:"Cet élève n'existe plus.",nom:"Le prénom doit faire 2 à 30 caractères (lettres, chiffres, espace, - _ .).",mdp:"Le mot de passe doit faire au moins 4 caractères.",pris:"Ce prénom est déjà pris : choisis-en un autre (ajoute une initiale, par exemple).",identifiants:"Prénom ou mot de passe incorrect.",code:"Retape ton code professeur."};throw new Error(M[d.error]||"Le serveur ne répond pas comme prévu (code "+r.status+"). Utilise l'adresse de l'appli.")}return d}
+if(r.status===403&&d.error==="acces"){store.eexp=d.exp??Date.now();save();route();throw new Error("Ton accès a pris fin : entre un nouveau code dans « Mon espace ».")}
+if(r.status===401&&d.error==="session"){ME.token="";ME.nom="";store.etok="";store.enom="";delete store.eexp;save();drawWho();drawEspace();throw new Error("Ta session a expiré : reconnecte-toi.")}
+if(!r.ok||!d.ok){const M={ancien:"Le mot de passe actuel n'est pas bon.",eleve:"Cet élève n'existe plus.",nom:"Le prénom doit faire 2 à 30 caractères (lettres, chiffres, espace, - _ .).",mdp:"Le mot de passe doit faire au moins 4 caractères.",pris:"Ce prénom est déjà pris : choisis-en un autre (ajoute une initiale, par exemple).",identifiants:"Prénom ou mot de passe incorrect.","acces-code":"Ce code d'accès n'existe pas ou n'est plus actif. Vérifie-le auprès de ton professeur.",deja:"Tu as déjà utilisé ce code : demande un nouveau code à ton professeur.",duree:"Durée non valable.",code:"Retape ton code professeur."};throw new Error(M[d.error]||"Le serveur ne répond pas comme prévu (code "+r.status+"). Utilise l'adresse de l'appli.")}return d}
 const fmtD=d=>{try{return new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})}catch(e){return ""}};
 const item=(x,btns)=>`<li><span class="ph">${esc((x.p||"").replace(/ ـ/g,""))}</span><span class="mt">${fmtD(x.d)}${x.sc?" · "+x.sc[0]+"/"+x.sc[1]:""}</span>${btns}</li>`;
 function showIn(frame,box,html){$(box).hidden=false;$(frame).srcdoc=html;$(box).scrollIntoView({behavior:"smooth",block:"start"})}
-async function drawEspace(){const inn=!!ME.token;$("#eOut").hidden=inn;$("#eIn").hidden=!inn;$("#eView").hidden=true;if(!inn)return;$("#eHello").textContent=ME.nom;$("#eMsg").textContent="Chargement…";
+async function drawEspace(){const inn=!!ME.token;$("#eOut").hidden=inn;$("#eIn").hidden=!inn;$("#eView").hidden=true;if(!inn)return;$("#eHello").textContent=ME.nom;const a=accLine();$("#eAcc").innerHTML=a.h;$("#eAcc").classList.toggle("off",!a.ok);$("#eCodeMsg").textContent="";$("#eWork").hidden=!a.ok;if(!a.ok)return;$("#eMsg").textContent="Chargement…";
 try{const d=await eapi("/api/eleve/liste");$("#eMsg").textContent=d.items.length?"":"Pas encore d'analyse : fais un exercice et touche « Vérifier », il s'enregistrera ici.";$("#eList").innerHTML=d.items.map(x=>item(x,`<button class="sm" data-open="${esc(x.id)}"><span class="ar">افْتَحْ</span><span class="sep"> · </span><span>Ouvrir</span></button><button class="sm" data-del="${esc(x.id)}"><span class="ar">احْذِفْ</span><span class="sep"> · </span><span>Supprimer</span></button>`)).join("")}catch(e){$("#eMsg").textContent=e.message}}
-async function auth(path,nom,mdp,msg){$(msg).textContent="…";try{const d=await eapi(path,{nom,mdp});ME.token=d.token;ME.nom=d.nom;store.etok=d.token;store.enom=d.nom;save();$(msg).textContent="";drawWho();drawEspace()}catch(e){$(msg).textContent=e.message}}
-$("#fSign").addEventListener("submit",e=>{e.preventDefault();if($("#sMdp").value!==$("#sMdp2").value){$("#sMsg").textContent="Les deux mots de passe ne sont pas pareils.";return}auth("/api/eleve/inscription",$("#sNom").value,$("#sMdp").value,"#sMsg")});
+async function auth(path,nom,mdp,msg,code){$(msg).textContent="…";try{const d=await eapi(path,{nom,mdp,code:code||""});ME.token=d.token;ME.nom=d.nom;store.etok=d.token;store.enom=d.nom;store.eexp=d.exp??null;save();$("#sCode").value="";$(msg).textContent="";drawWho();drawEspace()}catch(e){$(msg).textContent=e.message}}
+$("#fSign").addEventListener("submit",e=>{e.preventDefault();if($("#sMdp").value!==$("#sMdp2").value){$("#sMsg").textContent="Les deux mots de passe ne sont pas pareils.";return}auth("/api/eleve/inscription",$("#sNom").value,$("#sMdp").value,"#sMsg",$("#sCode").value)});
 $("#fLog").addEventListener("submit",e=>{e.preventDefault();auth("/api/eleve/connexion",$("#lNom").value,$("#lMdp").value,"#lMsg")});
-function doLogout(){ME.token="";ME.nom="";store.etok="";store.enom="";save();drawWho();drawEspace();try{sessionStorage.removeItem("kalima-visite")}catch(e){}showWelcome()}
+function doLogout(){ME.token="";ME.nom="";store.etok="";store.enom="";delete store.eexp;save();drawWho();drawEspace();try{sessionStorage.removeItem("kalima-visite")}catch(e){}showWelcome()}
+const hasAccess=()=>!!store.profOk||(!!ME.token&&!(typeof store.eexp==="number"&&store.eexp<=Date.now()));
+const fmtL=t=>new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+function accLine(){const x=store.eexp;if(x===null||x===undefined)return {ok:true,h:"Ton accès n'a pas de date de fin."};const j=Math.ceil((x-Date.now())/864e5);return x>Date.now()?{ok:true,h:`Ton accès est valable jusqu'au <b>${fmtL(x)}</b> (encore ${j} jour${j>1?"s":""}). Pour le prolonger, entre ici le nouveau code de ton professeur.`}:{ok:false,h:`Ton accès a pris fin le <b>${fmtL(x)}</b>. Entre le nouveau code d'accès donné par ton professeur pour retrouver les exercices et tes analyses.`}}
+function drawLock(){const inn=!!ME.token;$("#lockTxt").innerHTML=inn?accLine().h:"Les exercices et les rôles sont réservés aux élèves qui ont un <b>code d'accès</b> donné par leur professeur. « L'idée » reste ouverte à tous.";
+$("#lockBtns").innerHTML=inn?'<a class="btn main" href="#espace"><span class="ar">مَسَاحَتِي</span><span class="sep"> · </span><span>Entrer mon code</span></a><a class="btn" href="#idee"><span class="ar">الفِكْرَة</span><span class="sep"> · </span><span>L\'idée</span></a>':'<a class="btn main" href="#espace"><span class="ar">أَنْشِئْ مَسَاحَتِي</span><span class="sep"> · </span><span>Créer mon espace</span></a><a class="btn" href="#espace"><span class="ar">ادْخُلْ</span><span class="sep"> · </span><span>J\'ai un espace</span></a><a class="btn" href="#idee"><span class="ar">الفِكْرَة</span><span class="sep"> · </span><span>L\'idée</span></a>'}
+$("#fCode").addEventListener("submit",async e=>{e.preventDefault();const m=$("#eCodeMsg");m.textContent="…";try{const d=await eapi("/api/eleve/code",{code:$("#eCode").value});store.eexp=d.exp;save();$("#eCode").value="";drawEspace();$("#eCodeMsg").textContent="Code accepté ✓"}catch(err){m.textContent=err.message}});
 function drawWho(){const st=!!ME.token,pr=!st&&!!store.profOk;$("#who").hidden=!(st||pr);$("#whoName").textContent=st?ME.nom:"الأُسْتَاذ · Professeur";$("#whoName").href=st?"#espace":"#professeur";$("#who").dataset.k=st?"eleve":"prof"}
 function profLogout(){store.profOk=false;store.prof=false;store.pcode="";save();document.documentElement.classList.remove("isprof");drawWho();try{sessionStorage.removeItem("kalima-visite")}catch(e){}location.hash="idee";showWelcome()}
 $("#eOutBtn").addEventListener("click",doLogout);$("#whoOut").addEventListener("click",()=>$("#who").dataset.k==="prof"?profLogout():doLogout());
@@ -877,25 +914,39 @@ let tSel="",tName="",rstep=0;const RLBL='<span class="ar">أَعِدْ تَعْ�
 $("#tReset").addEventListener("click",async()=>{const b=$("#tReset");if(!tSel)return;if(!rstep){rstep=1;b.textContent=`Confirmer : nouveau mot de passe pour ${tName} ?`;return}rstep=0;b.disabled=true;
 try{const d=await eapi("/api/prof/reinit",{k:tSel},true);$("#tPw").hidden=false;$("#tPw").innerHTML=`Nouveau mot de passe provisoire de <b>${esc(d.nom)}</b> : <b class="pw">${esc(d.mdp)}</b><br><span class="muted">Donne-le à l'élève. Il pourra le changer dans « Mon espace ». Ses anciennes connexions sont fermées.</span>`}
 catch(err){$("#tMsg").textContent=err.message}finally{b.disabled=false;b.innerHTML=RLBL}});
-$("#profEl").addEventListener("toggle",async()=>{if(!$("#profEl").open)return;$("#tMsg").textContent="Chargement…";try{const d=await eapi("/api/prof/eleves",{},true);$("#tMsg").textContent=d.eleves.length?"Touche un élève pour voir ses analyses.":"Aucun élève inscrit pour l'instant.";$("#tList").innerHTML=d.eleves.map(x=>`<button class="chip" data-k="${esc(x.k)}" data-n="${esc(x.nom)}">${esc(x.nom)}</button>`).join("")}catch(e){$("#tMsg").textContent=e.message}});
-$("#tList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;tSel=b.dataset.k;tName=b.dataset.n;$("#tActs").hidden=false;$("#tPw").hidden=true;rstep=0;$("#tReset").innerHTML=RLBL;$("#tList").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#tMsg").textContent="Chargement…";try{const d=await eapi("/api/prof/analyses",{k:tSel},true);$("#tMsg").textContent=d.items.length?`${b.dataset.n} : ${d.items.length} analyse${d.items.length>1?"s":""}`:`${b.dataset.n} n'a pas encore d'analyse.`;$("#tA").innerHTML=d.items.map(x=>item(x,`<button class="sm" data-id="${esc(x.id)}" data-n="${esc(b.dataset.n)}"><span class="ar">افْتَحْ</span><span class="sep"> · </span><span>Ouvrir</span></button>`)).join("")}catch(err){$("#tMsg").textContent=err.message}});
+$("#profEl").addEventListener("toggle",async()=>{if(!$("#profEl").open)return;$("#tMsg").textContent="Chargement…";try{const d=await eapi("/api/prof/eleves",{},true);$("#tMsg").textContent=d.eleves.length?"Touche un élève pour voir ses analyses.":"Aucun élève inscrit pour l'instant.";$("#tList").innerHTML=d.eleves.map(x=>`<button class="chip" data-k="${esc(x.k)}" data-n="${esc(x.nom)}" data-e="${x.exp===null?"null":x.exp}">${esc(x.nom)}<small>${accS(x.exp)}</small></button>`).join("")}catch(e){$("#tMsg").textContent=e.message}});
+$("#tList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;tSel=b.dataset.k;tName=b.dataset.n;$("#tActs").hidden=false;$("#tAcc").textContent=`Accès de ${tName} : ${accT(b.dataset.e==="null"?null:+b.dataset.e)}.`;$("#tPw").hidden=true;rstep=0;$("#tReset").innerHTML=RLBL;$("#tList").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#tMsg").textContent="Chargement…";try{const d=await eapi("/api/prof/analyses",{k:tSel},true);$("#tMsg").textContent=d.items.length?`${b.dataset.n} : ${d.items.length} analyse${d.items.length>1?"s":""}`:`${b.dataset.n} n'a pas encore d'analyse.`;$("#tA").innerHTML=d.items.map(x=>item(x,`<button class="sm" data-id="${esc(x.id)}" data-n="${esc(b.dataset.n)}"><span class="ar">افْتَحْ</span><span class="sep"> · </span><span>Ouvrir</span></button>`)).join("")}catch(err){$("#tMsg").textContent=err.message}});
 $("#tA").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;try{const d=await eapi("/api/prof/analyse",{k:tSel,id:b.dataset.id},true);if(d.rec)showIn("#tFrame","#tView",sumHTML(d.rec,b.dataset.n))}catch(err){$("#tMsg").textContent=err.message}});
 $("#tPrint").addEventListener("click",()=>{try{$("#tFrame").contentWindow.print()}catch(e){}});
 $("#tClose").addEventListener("click",()=>{$("#tView").hidden=true});
+/* professeur : codes d'accès */
+const DUR=[[1,"شَهْرٌ · 1 mois"],[3,"٣ أَشْهُرٍ · 3 mois"],[6,"٦ أَشْهُرٍ · 6 mois"],[12,"سَنَةٌ · 1 an"]];let kM=1,kDel="";
+const durL=m=>m===12?"1 an":m+" mois";
+function drawDur(){$("#kDur").innerHTML=DUR.map(([m,n])=>`<button class="chip" type="button" data-m="${m}" aria-pressed="${m===kM}">${chipL(n)}</button>`).join("")}
+$("#kDur").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;kM=+b.dataset.m;drawDur()});
+async function drawCodes(){$("#kMsg").textContent="Chargement…";try{const d=await eapi("/api/prof/codes",{},true);$("#kMsg").textContent=d.codes.length?"":"Aucun code pour l'instant.";
+$("#kList").innerHTML=d.codes.map(c=>`<li class="${c.actif?"":"off"}"><span class="ph"><b class="code">${esc(c.code)}</b>${esc(c.lab||"")}</span><span class="mt">${durL(c.m)} · ${c.n||0} élève${(c.n||0)>1?"s":""} · ${c.actif?"actif":"désactivé"}</span><button class="sm" data-copy="${esc(c.code)}">Copier</button><button class="sm" data-tog="${esc(c.code)}">${c.actif?"Désactiver":"Réactiver"}</button><button class="sm" data-del="${esc(c.code)}">${kDel===c.code?"Confirmer ?":"Supprimer"}</button></li>`).join("")}catch(e){$("#kMsg").textContent=e.message}}
+$("#profCodes").addEventListener("toggle",()=>{if($("#profCodes").open){drawDur();drawCodes()}});
+$("#kNew").addEventListener("click",async()=>{const b=$("#kNew");b.disabled=true;try{const d=await eapi("/api/prof/codes/creer",{m:kM,lab:$("#kLab").value},true);$("#kLab").value="";await drawCodes();$("#kMsg").innerHTML=`Nouveau code : <b class="code" style="font-size:22px;letter-spacing:.12em">${esc(d.c.code)}</b> · ${durL(d.c.m)}`}catch(e){$("#kMsg").textContent=e.message}finally{b.disabled=false}});
+$("#kList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;try{if(b.dataset.copy){try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copié ✓"}catch(err){b.textContent=b.dataset.copy}return}
+if(b.dataset.tog){kDel="";await eapi("/api/prof/codes/basculer",{code:b.dataset.tog},true)}else if(b.dataset.del){if(kDel!==b.dataset.del){kDel=b.dataset.del;b.textContent="Confirmer ?";return}kDel="";await eapi("/api/prof/codes/supprimer",{code:b.dataset.del},true)}drawCodes()}catch(err){$("#kMsg").textContent=err.message}});
+const accT=x=>x===null||x===undefined?"sans date de fin":x>Date.now()?"jusqu'au "+fmtL(x):"terminé le "+fmtL(x);
+$("#tActs").addEventListener("click",async e=>{const b=e.target.closest("button[data-m]");if(!b||!tSel)return;try{const d=await eapi("/api/prof/acces",{k:tSel,m:+b.dataset.m},true);$("#tAcc").textContent=`Accès de ${d.nom} : ${accT(d.exp)}.`;const c=$("#tList").querySelector(`[data-k="${CSS.escape(tSel)}"]`);if(c){c.dataset.e=d.exp;c.querySelector("small").textContent=accS(d.exp)}}catch(err){$("#tMsg").textContent=err.message}});
+const accS=x=>x===null||x===undefined||x==="null"?"∞":+x>Date.now()?"→ "+new Date(+x).toLocaleDateString("fr-FR",{day:"numeric",month:"short"}):"terminé";
 /* ---- Page d'accueil (connexion) ---- */
 let wMode="";
 function showWelcome(){const w=$("#welcome");w.hidden=false;document.body.classList.add("welcoming");$("#wBtns").hidden=false;$("#wForm").hidden=true;w.classList.remove("play");void w.offsetWidth;w.classList.add("play")}
 function hideWelcome(to){$("#welcome").hidden=true;document.body.classList.remove("welcoming");if(to&&location.hash!=="#"+to)location.hash=to;else route()}
 function wOpen(mode){wMode=mode;$("#welcome").classList.remove("play");$("#wBtns").hidden=true;$("#wForm").hidden=false;const n=mode==="new";
 $("#wTitle").textContent=n?"Créer mon espace":"J'ai déjà mon espace";$("#wGo").textContent=n?"Créer":"Entrer";$("#wMdpL").textContent=n?"Choisis un mot de passe (4 caractères minimum)":"Ton mot de passe";
-$("#wMdp2L").hidden=!n;$("#wMdp2").required=n;$("#wForgot").hidden=n;$("#wMdp").autocomplete=n?"new-password":"current-password";$("#wErr").textContent="";setTimeout(()=>$("#wNom").focus(),50)}
+$("#wMdp2L").hidden=!n;$("#wMdp2").required=n;$("#wCodeL").hidden=!n;$("#wCode").required=n;$("#wForgot").hidden=n;$("#wMdp").autocomplete=n?"new-password":"current-password";$("#wErr").textContent="";setTimeout(()=>$("#wNom").focus(),50)}
 $("#wNew").addEventListener("click",()=>wOpen("new"));
 $("#wHave").addEventListener("click",()=>wOpen("have"));
 $("#wBack").addEventListener("click",()=>{$("#wBtns").hidden=false;$("#wForm").hidden=true});
 $("#wVisit").addEventListener("click",()=>{try{sessionStorage.setItem("kalima-visite","1")}catch(e){}hideWelcome("idee")});
 $("#wProf").addEventListener("click",()=>{try{sessionStorage.setItem("kalima-visite","1")}catch(e){}hideWelcome("professeur")});
 $("#wForm").addEventListener("submit",async e=>{e.preventDefault();const n=wMode==="new";if(n&&$("#wMdp").value!==$("#wMdp2").value){$("#wErr").textContent="Les deux mots de passe ne sont pas pareils.";return}
-$("#wErr").textContent="…";$("#wGo").disabled=true;try{const d=await eapi(n?"/api/eleve/inscription":"/api/eleve/connexion",{nom:$("#wNom").value,mdp:$("#wMdp").value});ME.token=d.token;ME.nom=d.nom;store.etok=d.token;store.enom=d.nom;save();drawWho();["#wNom","#wMdp","#wMdp2"].forEach(x=>$(x).value="");hideWelcome("exercices")}catch(err){$("#wErr").textContent=err.message}finally{$("#wGo").disabled=false}});
+$("#wErr").textContent="…";$("#wGo").disabled=true;try{const d=await eapi(n?"/api/eleve/inscription":"/api/eleve/connexion",{nom:$("#wNom").value,mdp:$("#wMdp").value,code:n?$("#wCode").value:""});ME.token=d.token;ME.nom=d.nom;store.etok=d.token;store.enom=d.nom;store.eexp=d.exp??null;save();drawWho();["#wNom","#wMdp","#wMdp2","#wCode"].forEach(x=>$(x).value="");hideWelcome(hasAccess()?"exercices":"espace")}catch(err){$("#wErr").textContent=err.message}finally{$("#wGo").disabled=false}});
 const visited=()=>{try{return sessionStorage.getItem("kalima-visite")==="1"}catch(e){return false}};
 /* ---- Tableaux au stylet : encre lissée, épaisseur selon la pression ---- */
 function makeBoard(x){const cv=$("#"+x+"cv"),cx=cv.getContext("2d"),lv2=$("#"+x+"cv2"),lx=lv2.getContext("2d");let strokes=[],cur=null,col="#0e1a3a",erase=false;
@@ -940,6 +991,7 @@ try{const d=await api("/api/lire",{image:WB.image(1568)});$("#pText").value=d.ph
 catch(e){out.textContent=e.message}finally{b.disabled=false}});
 drawLesson();fresh();drawRoles();route();
 drawWho();
+if(ME.token)eapi("/api/eleve/moi").then(d=>{store.eexp=d.exp;save();route();if($("#v-espace").classList.contains("on"))drawEspace()}).catch(()=>{});
 if(!ME.token&&!store.profOk&&!visited()&&location.hash!=="#professeur")showWelcome();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
