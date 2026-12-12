@@ -212,7 +212,7 @@ body.welcoming{overflow:hidden}
 <div class="fbar" id="fbar" hidden><div class="wrap"><button type="button" id="fOut">← <span id="fBack">Retour</span></button><span class="fbt" id="fTitle"></span><span class="fbb">Kalima <span class="ar">كَلِمَة</span></span></div></div>
 <main>
 <section class="view" id="v-idee">
-<div class="wrap sec">
+<div data-ip="1" class="wrap sec">
 <h2 class="bi"><span class="ar">كُلُّ كَلِمَةٍ تَجْلِسُ عَلَى عَرْش</span>Chaque mot s'assoit sur un trône</h2>
 <p class="lead">Dans une phrase arabe, chaque mot est un petit prince. Il a un <b>travail</b> à faire, et ce travail le fait s'asseoir sur un <b>trône</b>. La <b>fin du mot</b> est sa couronne : elle montre sur quel trône il est assis. <span class="muted"><span class="ar">اضْغَطْ عَلَى كَلِمَة</span> · Touche un mot pour savoir pourquoi il est là.</span></p>
 <div class="hall">
@@ -233,7 +233,7 @@ body.welcoming{overflow:hidden}
 @media(max-width:800px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="wrap sec">
+<div data-ip="2" class="wrap sec">
 <h2 class="bi"><span class="ar">كَيْفَ يَعْمَلُ؟</span>Comment ça marche ?</h2>
 <div class="video" role="img" aria-label="Emplacement de la vidéo de présentation"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><p class="muted"><span class="ar">فِيدْيُو الأُسْتَاذ</span><br>La vidéo de présentation du professeur se placera ici.</p></div></div>
 <p class="lead"><span class="ar">أَرْبَعَةُ أَسْئِلَة</span> · Pour justifier pourquoi un mot va sur son trône, on fait son <b>analyse grammaticale</b> en <b>4 étapes</b>, toujours dans cet ordre :</p>
@@ -258,7 +258,7 @@ body.welcoming{overflow:hidden}
 @media(max-width:1000px){.thrones{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.thrones{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="wrap sec">
+<div data-ip="3" class="wrap sec">
 <h2 class="bi"><span class="ar">العُرُوشُ الخَمْسَةُ وَعَلَامَاتُهَا</span>Les 5 trônes et leurs couronnes</h2>
 <div class="thrones" id="thrones"></div>
 </div>
@@ -269,7 +269,7 @@ body.welcoming{overflow:hidden}
 .king .ar.ex{font-size:24px}
 @media(max-width:700px){.king{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="wrap sec" style="padding-bottom:48px">
+<div data-ip="4" class="wrap sec" style="padding-bottom:48px">
 <h2 class="bi"><span class="ar">مُلُوكٌ بِلَا تَاج</span>Les rois sans couronne</h2>
 <p class="lead">Certains mots sont <b>figés</b> (mabnī) : leur fin ne change jamais. Il y en a de deux sortes.</p>
 <div class="king">
@@ -341,16 +341,20 @@ body.focus header.top,body.focus .fh{display:none!important}
 .fbt{flex:1;min-width:0;font-weight:700;font-size:14px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fbb{font-weight:800;flex:none}.fbb .ar{color:var(--gold);font-size:20px}
 @media(max-width:420px){.fbb{display:none}}
-.steps{list-style:none;display:flex;gap:6px;padding:0;margin:4px 0 12px;counter-reset:st}
-.steps li{flex:1;min-width:0}
-.steps button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--mute);font:inherit;font-weight:800;font-size:14px;padding:4px 8px;cursor:pointer}
-.steps button:disabled{cursor:default;opacity:.55}
-.steps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink);font-size:13px;flex:none}
-.steps .on button{border-color:var(--gold);color:var(--ink);background:color-mix(in srgb,var(--gold) 16%,var(--bg))}.steps .on b{background:var(--gold);color:#0e1a3a}
-.steps .ok b{background:#1e6b52;color:#fff}
-.steps .ar{font-size:17px}
-.steps .lb{display:flex;flex-direction:column;line-height:1.1;align-items:flex-start}.steps small{font-size:11px;font-weight:800}
+.esteps{list-style:none;display:flex;gap:6px;padding:0;margin:4px 0 12px;counter-reset:st}
+.esteps li{flex:1;min-width:0}
+.esteps button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--mute);font:inherit;font-weight:800;font-size:14px;padding:4px 8px;cursor:pointer}
+.esteps button:disabled{cursor:default;opacity:.55}
+.esteps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink);font-size:13px;flex:none}
+.esteps .on button{border-color:var(--gold);color:var(--ink);background:color-mix(in srgb,var(--gold) 16%,var(--bg))}.esteps .on b{background:var(--gold);color:#0e1a3a}
+.esteps .ok b{background:#1e6b52;color:#fff}
+.esteps .ar{font-size:17px}
+.esteps .lb{display:flex;flex-direction:column;line-height:1.1;align-items:flex-start}.esteps small{font-size:11px;font-weight:800}
 .hint{margin:10px 0}
+#v-idee [data-ip].hid{display:none}
+#v-idee [data-ip].rv{animation:rise .35s ease}
+.inext{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:4px 16px 40px}
+.iprog{display:flex;gap:6px;max-width:420px;margin:0 auto 10px}.iprog i{flex:1;height:6px;border-radius:999px;background:var(--line)}.iprog i.on{background:var(--gold)}
 #st1,#st2{animation:rise .35s ease}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .st2h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-top:6px}
@@ -471,7 +475,7 @@ body.focus header.top,body.focus .fh{display:none!important}
 <div class="bar srcbar fh" id="srcbar" hidden><div class="chips row" id="src" aria-label="Source des phrases"></div><select id="srcTx" aria-label="Choisir un texte" hidden></select></div>
 <div class="bar"><p><b id="count"></b> <span class="muted" id="trad"></span></p></div>
 <div class="txt" id="txt" hidden></div>
-<ol class="steps" id="steps" aria-label="Étapes"></ol>
+<ol class="esteps" id="steps" aria-label="Étapes"></ol>
 <div class="sent ar" id="sent" aria-label="La phrase"></div>
 <div id="st1">
 <p class="muted hint"><span class="ar">اضْغَطْ عَلَى كَلِمَةٍ ثُمَّ عَلَى عَرْشِهَا</span> · Touche un mot, puis le trône où il doit s'asseoir.</p>
@@ -918,7 +922,13 @@ function setFocus(v){const on=v==="role"||(v==="exercices"&&exFocus);document.bo
 if(v==="role"){$("#fBack").textContent="Tous les rôles";$("#fTitle").textContent="الوَظَائِف · Les rôles"}else{$("#fBack").textContent="Quitter";$("#fTitle").textContent=(T_ON()?LVE:LV)[lv]||""}}
 function startFocus(){if(exFocus)return;exFocus=true;setFocus("exercices");window.scrollTo({top:0})}
 $("#fOut").addEventListener("click",()=>{if(location.hash.startsWith("#role-")){location.hash="roles";return}exFocus=false;setFocus("");window.scrollTo({top:0,behavior:"smooth"})});
-function route(){const h=location.hash.slice(1);const want=h==="professeur";const t=want&&!!store.profOk;if(t){store.prof=true;save()}document.documentElement.classList.toggle("isprof",!!store.prof);const was=T_ON();document.body.classList.toggle("teacher",t);const isR=h.startsWith("role-");if(isR)drawRole(h.slice(5));let v=want&&!t?"gate":t?"exercices":isR?"role":["idee","exercices","roles","espace"].includes(h)?h:"idee";if(["exercices","roles","role"].includes(v)&&!t&&!hasAccess()){v="lock";drawLock()}if(v==="espace")drawEspace();if(v!=="exercices")exFocus=false;setFocus(v);document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===(want?"professeur":v==="role"?"roles":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(was!==t){fresh();fit()}if(v==="gate")setTimeout(()=>$("#gateCode").focus(),50)}
+/* L'idée : une partie à la fois */
+const IP=[["كَيْفَ يَعْمَلُ","Comment ça marche"],["العُرُوشُ الخَمْسَة","Les 5 trônes"],["مُلُوكٌ بِلَا تَاج","Les rois sans couronne"]];let ipn=1;
+function drawIdee(anim){const P=[...document.querySelectorAll("#v-idee [data-ip]")];P.forEach((x,j)=>{x.classList.toggle("hid",j>=ipn);x.classList.toggle("rv",!!anim&&j===ipn-1)});
+let nb=$("#inext");if(!nb){nb=document.createElement("div");nb.id="inext";nb.className="inext";$("#v-idee").appendChild(nb)}
+nb.innerHTML=`<div style="width:100%"><div class="iprog">${P.map((x,j)=>`<i class="${j<ipn?"on":""}"></i>`).join("")}</div></div>`+(ipn<P.length?`<button class="btn main" type="button" id="iNext"><span class="ar">${IP[ipn-1][0]}</span><span class="sep"> · </span><span>Suite : ${IP[ipn-1][1]}</span> ↓</button>`:`<a class="btn main" href="#exercices"><span class="ar">تَمَرَّنْ</span><span class="sep"> · </span><span>Commencer les exercices</span></a><a class="btn" href="#roles"><span class="ar">الوَظَائِف</span><span class="sep"> · </span><span>Voir les rôles</span></a>`)}
+document.addEventListener("click",e=>{if(!e.target.closest("#iNext"))return;ipn++;drawIdee(true);const el=document.querySelectorAll("#v-idee [data-ip]")[ipn-1];if(el)el.scrollIntoView({behavior:"smooth",block:"start"})});
+function route(){const h=location.hash.slice(1);const want=h==="professeur";const t=want&&!!store.profOk;if(t){store.prof=true;save()}document.documentElement.classList.toggle("isprof",!!store.prof);const was=T_ON();document.body.classList.toggle("teacher",t);const isR=h.startsWith("role-");if(isR)drawRole(h.slice(5));let v=want&&!t?"gate":t?"exercices":isR?"role":["idee","exercices","roles","espace"].includes(h)?h:"idee";if(["exercices","roles","role"].includes(v)&&!t&&!hasAccess()){v="lock";drawLock()}if(v==="espace")drawEspace();if(v!=="exercices")exFocus=false;setFocus(v);if(v==="idee")drawIdee();document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===(want?"professeur":v==="role"?"roles":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(was!==t){fresh();fit()}if(v==="gate")setTimeout(()=>$("#gateCode").focus(),50)}
 $("#gateForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("#gateMsg");m.textContent="Vérification…";try{const r=await fetch("/api/prof",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:$("#gateCode").value})});const d=await r.json().catch(()=>({}));if(d.ok){store.profOk=true;store.prof=true;store.pcode=$("#gateCode").value.trim();save();drawWho();$("#gateCode").value="";m.textContent="";route()}else if(d.error==="no-code"){m.textContent="Aucun code n'est encore réglé dans Cloudflare (TEACHER_CODE)."}else{m.textContent="Code incorrect."}}catch(err){m.textContent="Impossible de vérifier le code ici : ouvre ton adresse Cloudflare."}});
 $("#logout").addEventListener("click",profLogout);
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
