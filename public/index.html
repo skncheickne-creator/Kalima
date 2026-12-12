@@ -332,6 +332,44 @@ body.welcoming{overflow:hidden}
 .sm{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700}
 @media(max-width:700px){.prow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.prow .pw,.prow input{grid-column:1/-1}}
 .anas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.anas.one{grid-template-columns:minmax(0,560px);justify-content:center}
+.steps{list-style:none;display:flex;gap:6px;padding:0;margin:4px 0 12px;counter-reset:st}
+.steps li{flex:1;min-width:0}
+.steps button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--mute);font:inherit;font-weight:800;font-size:14px;padding:4px 8px;cursor:pointer}
+.steps button:disabled{cursor:default;opacity:.55}
+.steps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink);font-size:13px;flex:none}
+.steps .on button{border-color:var(--gold);color:var(--ink);background:color-mix(in srgb,var(--gold) 16%,var(--bg))}.steps .on b{background:var(--gold);color:#0e1a3a}
+.steps .ok b{background:#1e6b52;color:#fff}
+.steps .ar{font-size:17px}
+.steps .lb{display:flex;flex-direction:column;line-height:1.1;align-items:flex-start}.steps small{font-size:11px;font-weight:800}
+.hint{margin:10px 0}
+#st1,#st2{animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.st2h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-top:6px}
+.st2h h3{margin:8px 0}
+.how{font-size:14px;color:var(--mute)}.how summary{cursor:pointer;font-weight:800;color:var(--ink)}.how p{max-width:640px}
+.wdots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:rtl;margin:4px 0 10px}
+.wdots button{font-family:Amiri,serif;font-size:20px;font-weight:700;min-height:40px;min-width:40px;padding:0 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.wdots .fill{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--bg))}
+.wdots .cur{outline:3px solid var(--gold);outline-offset:2px}
+.wdots .ok{border-color:#1e6b52;background:color-mix(in srgb,#1e6b52 14%,var(--bg))}.wdots .ko{border-color:#b42318;background:color-mix(in srgb,#b42318 12%,var(--bg))}
+.wnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px auto 0;max-width:560px}
+.wnav .btn{min-width:0}
+.lnk{display:block;margin:10px auto 0;background:none;border:0;color:var(--mute);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px}
+#aEnd .lnk{margin:0;align-self:center}
+.aidet{align-self:flex-start;background:none;border:1.5px dashed var(--gold);border-radius:999px;color:var(--ink);font:inherit;font-size:14px;font-weight:800;padding:6px 14px;cursor:pointer}
+.aide{display:flex;flex-direction:column;gap:6px;border-radius:12px;background:var(--card);padding:8px}
+.aide .ar{font-size:inherit}
+.aide div{display:flex;flex-wrap:wrap;gap:5px;direction:rtl;align-items:center}
+.aide small{font-family:Nunito,sans-serif;direction:ltr;font-size:11px;font-weight:800;color:var(--mute);width:100%;text-align:left}
+.aide button{font-family:Amiri,serif;font-size:18px;line-height:1.2;min-height:36px;padding:2px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.aide button.bk{font-family:Nunito,sans-serif;font-size:14px;font-weight:800}
+.txt .more{font-family:Nunito,sans-serif;direction:ltr;background:none;border:0;color:var(--goldt,var(--gold));font:inherit;font-weight:800;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px 0 0}
+.rsteps{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 14px}
+.rsteps li{flex:1;height:6px;border-radius:999px;background:var(--line)}.rsteps li.on{background:var(--gold)}
+.rnext{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 18px}
+.blk.rv{animation:rise .35s ease}
+.rpos{font-size:14px;color:var(--mute);font-weight:700;margin:0 0 6px}
 .an{--c:var(--line);border:2px solid var(--c);border-radius:16px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
 .an .anw.ar{font-size:clamp(44px,9vw,60px);font-weight:700;text-align:center;color:var(--wc,var(--ink));line-height:1.3}
 .an label,.an .tr{display:flex;flex-direction:column;gap:3px;font-size:14px;font-weight:700}
@@ -425,9 +463,14 @@ body.welcoming{overflow:hidden}
 <div class="bar srcbar" id="srcbar" hidden><div class="chips row" id="src" aria-label="Source des phrases"></div><select id="srcTx" aria-label="Choisir un texte" hidden></select></div>
 <div class="bar"><p><b id="count"></b> <span class="muted" id="trad"></span></p></div>
 <div class="txt" id="txt" hidden></div>
+<ol class="steps" id="steps" aria-label="Étapes"></ol>
 <div class="sent ar" id="sent" aria-label="La phrase"></div>
-<p class="muted"><span class="ar">اضْغَطْ عَلَى كَلِمَةٍ ثُمَّ عَلَى عَرْشِهَا</span> · Touche un mot, puis touche le trône où il doit s'asseoir.</p>
+<div id="st1">
+<p class="muted hint"><span class="ar">اضْغَطْ عَلَى كَلِمَةٍ ثُمَّ عَلَى عَرْشِهَا</span> · Touche un mot, puis le trône où il doit s'asseoir.</p>
 <div class="grid5" id="drops"></div>
+<p class="msg" id="msg1" aria-live="polite"></p>
+<div class="acts row" id="a1"><button class="btn main" id="chk1" type="button" hidden><span class="ar">تَحَقَّقْ مِنَ العُرُوشِ</span><span class="sep"> · </span><span>Vérifier mes trônes</span></button><button class="btn" id="go2" type="button" hidden><span class="ar">التَّحْلِيل</span><span class="sep"> · </span><span>Continuer vers l'analyse →</span></button></div>
+</div>
 <details class="prof board prof-only" id="board" open><summary><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21l3-1 11-11-2-2L4 18z"/><path d="M14 5l2-2 5 5-2 2"/></svg><span><span class="ar">السَّبُّورَة</span> · Tableau au stylet (tablette Wacom)</span></summary><div class="pb">
 <div class="tools2" id="btools">
 <span class="sw"><button class="dot" data-col="#000000" aria-label="Noir" style="--d:#000000"></button><button class="dot" data-col="#0e1a3a" aria-label="Bleu nuit" aria-pressed="true" style="--d:#0e1a3a"></button><button class="dot" data-col="#c9a45c" aria-label="Or" style="--d:#c9a45c"></button><button class="dot" data-col="#1f4fa3" aria-label="Bleu (Rafʿ)" style="--d:#1f4fa3"></button><button class="dot" data-col="#b4530a" aria-label="Orange (Naṣb)" style="--d:#b4530a"></button><button class="dot" data-col="#1e6b52" aria-label="Vert (Jarr)" style="--d:#1e6b52"></button><button class="dot" data-col="#7a2e8c" aria-label="Violet (Jazm)" style="--d:#7a2e8c"></button><button class="dot" data-col="#b42318" aria-label="Rouge" style="--d:#b42318"></button></span>
@@ -443,11 +486,16 @@ body.welcoming{overflow:hidden}
 <div class="bres" id="bres" aria-live="polite"></div>
 <p class="muted" style="font-size:14px">Écris directement avec le stylet de ta tablette Wacom (ou la souris, ou le doigt). La pression du stylet change l'épaisseur du trait.</p>
 </div></details>
-<h3 class="bi" style="margin-top:8px"><span class="ar">التَّحْلِيلُ النَّحْوِيّ</span>L'analyse grammaticale de chaque mot</h3>
-<p class="muted">Pour chaque mot, écris son analyse complète en une phrase, dans l'ordre des 4 étapes : <b>nature, cas, rôle, couronne</b>. Par exemple : <span class="ar" style="font-size:19px">اسْمٌ مَرْفُوعٌ، فَاعِلٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ</span>. Après « Vérifier », l'appli corrige chaque élément (nature, trône, rôle, couronne) et affiche le corrigé sous ta réponse.</p>
+<div id="st2" hidden>
+<div class="st2h"><h3 class="bi"><span class="ar">التَّحْلِيلُ النَّحْوِيّ</span>L'analyse, mot par mot</h3>
+<details class="how"><summary>Comment écrire l'analyse ?</summary><p>Écris en une phrase, dans l'ordre : <b>nature, cas, rôle, couronne</b>. Par exemple : <span class="ar" style="font-size:19px">اسْمٌ مَرْفُوعٌ، فَاعِلٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ</span>. Le bouton <b>✎ Aide</b> propose les mots à toucher au lieu de tout taper.</p></details></div>
+<div class="wdots" id="wdots"></div>
 <div class="anas" id="ana"></div>
+<div class="wnav" id="wnav"><button class="btn" id="prevW" type="button">→ <span class="ar">السَّابِقَة</span><span class="sep"> · </span><span>Précédent</span></button><span class="muted" id="wpos"></span><button class="btn main" id="nextW" type="button"><span class="ar">التَّالِيَة</span><span class="sep"> · </span><span>Mot suivant</span> ←</button></div>
+<button class="lnk" id="allv" type="button"></button>
+</div>
 <p class="msg" id="msg" aria-live="polite"></p>
-<div class="acts row"><button class="btn main" id="check"><span class="ar">تَحَقَّقْ</span><span class="sep"> · </span><span>Vérifier</span></button><button class="btn" id="reset"><span class="ar">امْسَحْ</span><span class="sep"> · </span><span>Effacer</span></button><button class="btn" id="dl" hidden><span class="ar fl">حَمِّلِ المُلَخَّص</span><span class="ar fs">المُلَخَّص</span><span class="sep"> · </span><span class="fl">Télécharger le résumé</span><span class="fs">Résumé</span></button><button class="btn" id="next"><span class="ar fl">الجُمْلَةُ التَّالِيَة</span><span class="ar fs">التَّالِيَة</span><span class="sep"> · </span><span class="fl">Phrase suivante</span><span class="fs">Suivante</span></button><button class="btn" id="gen"><span class="ar fl">جُمْلَةٌ جَدِيدَة</span><span class="ar fs">جَدِيدَة</span><span class="sep"> · </span><span class="fl">Nouvelle phrase automatique</span><span class="fs">Nouvelle</span></button></div>
+<div class="acts row" id="aEnd"><button class="btn main" id="check"><span class="ar">تَحَقَّقْ</span><span class="sep"> · </span><span>Vérifier</span></button><button class="btn" id="reset"><span class="ar">امْسَحْ</span><span class="sep"> · </span><span>Effacer</span></button><button class="btn" id="dl" hidden><span class="ar fl">حَمِّلِ المُلَخَّص</span><span class="ar fs">المُلَخَّص</span><span class="sep"> · </span><span class="fl">Télécharger le résumé</span><span class="fs">Résumé</span></button><button class="btn" id="next"><span class="ar fl">الجُمْلَةُ التَّالِيَة</span><span class="ar fs">التَّالِيَة</span><span class="sep"> · </span><span class="fl">Phrase suivante</span><span class="fs">Suivante</span></button><button class="btn" id="gen"><span class="ar fl">جُمْلَةٌ جَدِيدَة</span><span class="ar fs">جَدِيدَة</span><span class="sep"> · </span><span class="fl">Nouvelle phrase automatique</span><span class="fs">Nouvelle</span></button><button class="lnk" id="skip" type="button">↻ Changer de phrase</button></div>
 
 </div>
 </section>
@@ -666,7 +714,7 @@ const chipL=n=>{const [a,b]=n.split(" · ");return b?`<span class="ar">${a}</spa
 const T_ON=()=>document.body.classList.contains("teacher");
 if(!Array.isArray(store.mine))store.mine=[];
 EX[3]=store.mine;
-let lv=Math.min(3,+(store.lv||0)),ix=0,pl={},an={},sel=null,done=false;
+let lv=Math.min(3,+(store.lv||0)),ix=0,pl={},an={},sel=null,done=false,stp=1,cur=0,tchk=false,txOpen=false;
 /* ---- Tirage des phrases : au hasard, sans répéter celles déjà vues ---- */
 const SRC=[null,[["mix","الكُلّ · Mélange"],["phr","جُمَل · Phrases"],["actu","صَحَافَة · Actualité"]],[["mix","الكُلّ · Mélange"],["phr","جُمَل · Phrases"],["poesie","شِعْر جَاهِلِيّ · Poésie"],["coran","قُرْآن · Coran"]]];
 const KN={actu:"خَبَر · Actualité",poesie:"شِعْر جَاهِلِيّ · Poésie antéislamique",coran:"قُرْآن · Coran"};
@@ -685,33 +733,82 @@ function drawSrc(){const o=lv<3?SRC[lv]:null;$("#srcbar").hidden=!o;if(!o)return
 $("#src").innerHTML=o.map(([k,n])=>`<button class="chip" aria-pressed="${k===v}" data-s="${k}">${chipL(n)}</button>`).join("");
 const sel=$("#srcTx"),list=Object.keys(TX).filter(id=>TX[id].k===v);sel.hidden=v==="mix"||v==="phr";
 if(!sel.hidden)sel.innerHTML=`<option value="">Au hasard · ${list.length} ${({actu:"textes",poesie:"poèmes",coran:"passages"})[v]}</option>`+list.map(id=>{const t=TX[id];const lab=t.k==="coran"?t.ref.replace(/^Coran /,"")+" · "+t.tf.replace(/^Sourate /,""):t.k==="poesie"?t.ref.split(" · ")[0]+" · "+t.t:t.tf;return `<option value="${id}"${store.stx[lv]===id?" selected":""}>${esc(lab)}</option>`}).join("")}
+document.addEventListener("click",e=>{if(e.target.closest("#txMore")){txOpen=true;drawTxt(EX[lv][ix])}});
 function drawTxt(s){const b=$("#txt");const t=s&&s.tx&&TX[s.tx];b.hidden=!t;if(!t)return;const hl=new Set(s.p||[]);
 const body=t.lay==="bayt"?t.p.map((x,i)=>{const [a,c]=x.split(" ⁂ ");return `<div class="bayt${hl.has(i)?" hl":""}"><span>${esc(a)}</span><span>${esc(c||"")}</span></div>`}).join("")
-:t.p.map((x,i)=>hl.has(i)&&t.lay!=="ayat"?`<mark>${esc(x)}</mark>`:esc(x)).join(" ");
+:t.lay==="prose"&&!txOpen&&t.p.length>1?t.p.map((x,i)=>hl.has(i)?`<mark>${esc(x)}</mark>`:"").filter(Boolean).join(" … ")+`<br><button class="more" type="button" id="txMore">Lire tout le texte (${t.p.length} phrases)</button>`:t.p.map((x,i)=>hl.has(i)&&t.lay!=="ayat"?`<mark>${esc(x)}</mark>`:esc(x)).join(" ");
 b.innerHTML=`<div class="th"><span class="tb">${KN[t.k]}</span><span class="tt ar">${esc(t.t)}</span><span class="tf">${esc(t.tf)}${t.ref?" · "+esc(t.ref):""}</span></div><div class="tbody${t.lay==="ayat"?" ayat":""}">${body}</div>${t.sm?`<p class="tsm">${esc(t.sm)}</p>`:""}${t.k==="coran"?`<p class="tsm">Texte du Coran en écriture uthmānī (lecture de Ḥafṣ), avec des signes simplifiés pour bien s'afficher sur tous les appareils. Les tuiles ci-dessous l'écrivent en écriture courante.</p>`:""}`}
 function drawLv(){if(!T_ON()&&lv===3)lv=0;$("#lvl").innerHTML=(T_ON()?LVE:LV).map((n,i)=>`<button class="chip" aria-pressed="${i===lv}" data-i="${i}">${chipL(n)}</button>`).join("");const ok=(store["done"+lv]||[]).length;$("#score").textContent=lv===3?`${EX[3].length} phrase${EX[3].length>1?"s":""} du professeur`:`النَّجَاح · Phrases réussies : ${ok}`}
 function drawEx(){
 const empty=!EX[lv].length;["#check","#reset","#next","#gen"].forEach(b=>$(b).disabled=empty&&!(b==="#gen"&&lv<3));
-if(empty){drawTxt(null);$("#count").textContent="Aucune phrase pour l'instant.";$("#trad").textContent="Écris-en une dans l'espace professeur ci-dessus.";["#sent","#drops","#ana"].forEach(x=>$(x).innerHTML="");return}
+if(empty){drawTxt(null);$("#count").textContent="Aucune phrase pour l'instant.";$("#trad").textContent="Écris-en une dans l'espace professeur ci-dessus.";["#sent","#drops","#ana","#steps","#wdots"].forEach(x=>$(x).innerHTML="");$("#st1").hidden=true;$("#st2").hidden=true;return}
 if(ix>=EX[lv].length)ix=0;
-$("#dl").hidden=!done;
 const s=EX[lv][ix];drawTxt(s);
 $("#count").textContent=lv<3?`الجُمْلَة ${ix+1} · Phrase ${ix+1}`:`الجُمْلَة ${ix+1} / ${EX[lv].length} · Phrase ${ix+1} / ${EX[lv].length}`;
 $("#trad").textContent=(s.fr?"· "+(s.src==="coran"?"Sens : ":"")+s.fr:"")+(s.auto?"  (phrase automatique)":"");
-const chip=(w,i)=>{const k=pl[i];const cls=["wb",w[0].startsWith("ـ")||w[0].endsWith("ـ")?"att":"",k?"set":"",sel===i?"sel":"",done&&w[1]?(k===w[1]?"ok":"ko"):""].join(" ");return `<button class="${cls}" style="--c:${k?T[k].c:"var(--line)"}" data-w="${i}" aria-pressed="${sel===i}">${esc(w[0])}</button>`};
+const allP=s.w.every((w,i)=>pl[i]);
+if(stp===2&&!allP&&!T_ON())stp=1;
+const mk=(w,i)=>(done||tchk)&&w[1]&&pl[i]?(pl[i]===w[1]?"ok":"ko"):"";
+const chip=(w,i)=>{const k=pl[i];const cls=["wb",w[0].startsWith("ـ")||w[0].endsWith("ـ")?"att":"",k?"set":"",sel===i&&stp===1?"sel":"",mk(w,i)].join(" ");return `<button class="${cls}" style="--c:${k?T[k].c:"var(--line)"}" data-w="${i}" aria-pressed="${sel===i}">${esc(w[0])}</button>`};
 $("#sent").innerHTML=s.w.map(chip).join("");
 $("#drops").innerHTML=ORDER.map(k=>`<div class="drop" style="--c:${T[k].c}"><button class="thb" data-t="${k}"><svg aria-hidden="true"><use href="#th"/></svg><span class="ar">${T[k].ar}</span><span>${T[k].fr}</span></button><div class="in">${s.w.map((w,i)=>pl[i]===k?chip(w,i):"").join("")}</div></div>`).join("");
-$("#ana").innerHTML=s.w.map((w,i)=>{const k=pl[i];const m=done?model(s,i):"";
+const can2=allP||T_ON();
+const SN=[["العُرُوش","Trônes"],["التَّحْلِيل","Analyse"],["التَّصْحِيح","Correction"]];
+$("#steps").innerHTML=SN.map((n,j)=>{const st=j+1,on=done?st===3:st===stp,ok=done?st<3:st<stp,dis=st===3?true:st===2?!can2:false;return `<li class="${on?"on":""} ${ok?"ok":""}"><button type="button" data-st="${st}"${dis?" disabled":""}${on?' aria-current="step"':""}><b>${ok?"✓":st}</b><span class="lb"><span class="ar">${n[0]}</span><small>${n[1]}</small></span></button></li>`}).join("");
+$("#st1").hidden=stp!==1||done;$("#st2").hidden=stp!==2&&!done;
+$("#chk1").hidden=!allP||done;$("#go2").hidden=!(T_ON()||(tchk&&allP));
+$("#check").hidden=done||stp!==2;$("#reset").hidden=!done&&stp!==2;$("#next").hidden=!done&&lv<3;$("#gen").hidden=true;$("#dl").hidden=!done;$("#skip").hidden=done||lv===3;
+$("#next").classList.toggle("main",done);
+if(stp===2||done)drawCards(s);
+}
+const items=s=>[...s.w.map((w,i)=>i),...(s.grp||[]).map((g,gi)=>"g"+gi)];
+const AIDE={nat:["اسْمٌ","فِعْلٌ مَاضٍ","فِعْلٌ مُضَارِعٌ","فِعْلُ أَمْرٍ","حَرْفُ جَرٍّ","حَرْفُ عَطْفٍ","حَرْفُ نَصْبٍ","حَرْفُ جَزْمٍ","ضَمِيرٌ مُتَّصِلٌ","ضَمِيرٌ مُنْفَصِلٌ","اسْمٌ مَوْصُولٌ","اسْمُ إِشَارَةٍ","لَفْظُ الجَلَالَةِ"],
+cas:{R:["مَرْفُوعٌ","فِي مَحَلِّ رَفْعٍ"],N:["مَنْصُوبٌ","فِي مَحَلِّ نَصْبٍ"],J:["مَجْرُورٌ","فِي مَحَلِّ جَرٍّ"],Z:["مَجْزُومٌ"],O:["لَا مَحَلَّ لَهُ مِنَ الإِعْرَابِ"]},
+fig:["مَبْنِيٌّ عَلَى الفَتْحِ","مَبْنِيٌّ عَلَى السُّكُونِ","مَبْنِيٌّ عَلَى الضَّمِّ","مَبْنِيٌّ عَلَى الكَسْرِ"],
+role:{R:["فَاعِلٌ","نَائِبُ فَاعِلٍ","مُبْتَدَأٌ","خَبَرٌ","اسْمُ كَانَ","خَبَرُ إِنَّ","نَعْتٌ","مَعْطُوفٌ","بَدَلٌ","تَوْكِيدٌ","وَهُوَ مُضَافٌ"],N:["مَفْعُولٌ بِهِ","خَبَرُ كَانَ","اسْمُ إِنَّ","حَالٌ","تَمْيِيزٌ","ظَرْفُ زَمَانٍ","ظَرْفُ مَكَانٍ","مَفْعُولٌ مُطْلَقٌ","مَفْعُولٌ لِأَجْلِهِ","مُنَادًى","اسْمُ لَا","نَعْتٌ","مَعْطُوفٌ","وَهُوَ مُضَافٌ"],J:["مُضَافٌ إِلَيْهِ","نَعْتٌ","مَعْطُوفٌ","بَدَلٌ","وَهُوَ مُضَافٌ"],Z:["فِعْلُ الشَّرْطِ","جَوَابُ الشَّرْطِ"],O:[]},
+mark:{R:["وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ","وَعَلَامَةُ رَفْعِهِ الوَاوُ","وَعَلَامَةُ رَفْعِهِ الأَلِفُ","وَعَلَامَةُ رَفْعِهِ ثُبُوتُ النُّونِ"],N:["وَعَلَامَةُ نَصْبِهِ الفَتْحَةُ","وَعَلَامَةُ نَصْبِهِ اليَاءُ","وَعَلَامَةُ نَصْبِهِ الكَسْرَةُ","وَعَلَامَةُ نَصْبِهِ الأَلِفُ","وَعَلَامَةُ نَصْبِهِ حَذْفُ النُّونِ"],J:["وَعَلَامَةُ جَرِّهِ الكَسْرَةُ","وَعَلَامَةُ جَرِّهِ اليَاءُ","وَعَلَامَةُ جَرِّهِ الفَتْحَةُ"],Z:["وَعَلَامَةُ جَزْمِهِ السُّكُونُ","وَعَلَامَةُ جَزْمِهِ حَذْفُ حَرْفِ العِلَّةِ","وَعَلَامَةُ جَزْمِهِ حَذْفُ النُّونِ"],O:[]},
+sp:["الظَّاهِرَةُ","المُقَدَّرَةُ"],
+grp:["الجُمْلَةُ الفِعْلِيَّةُ","الجُمْلَةُ الاسْمِيَّةُ","فِي مَحَلِّ رَفْعٍ","فِي مَحَلِّ نَصْبٍ","فِي مَحَلِّ جَرٍّ","خَبَرٌ","خَبَرُ إِنَّ","حَالٌ","نَعْتٌ","مُضَافٌ إِلَيْهِ","مَقُولُ القَوْلِ"]};
+function aideHTML(key,k){const B=(a,sp)=>a.map(x=>`<button type="button" data-ins="${esc(x)}"${sp?' data-sp="1"':""}>${x}</button>`).join("");
+const row=(t,a,sp)=>a&&a.length?`<div><small>${t}</small>${B(a,sp)}</div>`:"";
+if(typeof key==="string")return `<div class="aide" data-k="${key}">${row("Toute la phrase",AIDE.grp)}<div><button type="button" class="bk" data-bk="1">⌫ Effacer le dernier</button></div></div>`;
+return `<div class="aide" data-k="${key}">${row("1 · Nature",AIDE.nat)}${row("2 · Cas",[...(AIDE.cas[k]||[]),...AIDE.fig])}${row("3 · Rôle",AIDE.role[k])}${row("4 · Couronne",AIDE.mark[k])}${AIDE.mark[k]&&AIDE.mark[k].length?row("",AIDE.sp,1):""}<div><button type="button" class="bk" data-bk="1">⌫ Effacer le dernier</button></div></div>`}
+function wordCard(s,i){const w=s.w[i],k=pl[i];const m=done?model(s,i):"";const g=done?grade(s,i):null;
 return `<div class="an" style="--c:${k?T[k].c:"var(--line)"};--wc:${k?T[k].c:"var(--ink)"}"><div class="anw ar">${esc(w[0])}</div>
+<p class="tr"><span>Sur le trône : <b>${k?T[k].ar+" · "+T[k].fr:"pas encore placé"}</b></span>${done&&w[1]?(k===w[1]?`<span class="rs ok">✓ Bon trône</span>`:`<span class="rs ko">✗ Le bon trône : ${T[w[1]].ar} · ${T[w[1]].fr}</span>`):""}</p>
 <label><span><span class="ar">الإِعْرَاب</span> · Analyse grammaticale</span><textarea dir="rtl" data-a="${i}" placeholder="اسْمٌ مَرْفُوعٌ، فَاعِلٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ…"${done?" readonly":""}>${esc(an[i]||"")}</textarea></label>
-<p class="tr"><span>Placé sur : <b>${k?T[k].ar+" · "+T[k].fr:"pas encore placé"}</b></span>${done&&w[1]?(k===w[1]?`<span class="rs ok">✓ Bon trône</span>`:`<span class="rs ko">✗ Le bon trône : ${T[w[1]].ar} · ${T[w[1]].fr}</span>`):""}</p>
-${(()=>{const g=done?grade(s,i):null;return g?`<p class="chk">${g.map(([k,ok])=>`<span class="ck ${ok?"ok":"ko"}">${GL[k]} ${ok?"✓":"✗"}</span>`).join("")}</p>`:""})()}
-${m?`<p class="model"><span class="rs cor">Corrigé</span><span class="ar">${esc(m)}</span></p>`:""}</div>`}).join("")+(s.grp||[]).map((g,gi)=>{const key="g"+gi,gr=done?gradeG(g,an[key]):null;
+${done?"":`<button type="button" class="aidet" data-aide="1" aria-expanded="${!!store.aide}">✎ Aide${store.aide?" ▴":" : toucher les mots au lieu de tout taper ▾"}</button>${store.aide?aideHTML(i,k||"O"):""}`}
+${g?`<p class="chk">${g.map(([x,ok])=>`<span class="ck ${ok?"ok":"ko"}">${GL[x]} ${ok?"✓":"✗"}</span>`).join("")}</p>`:""}
+${m?`<p class="model"><span class="rs cor">Corrigé</span><span class="ar">${esc(m)}</span></p>`:""}</div>`}
+function grpCard(s,gi){const g=s.grp[gi],key="g"+gi,gr=done?gradeG(g,an[key]):null;
 return `<div class="an grp" style="--c:var(--gold);--wc:var(--ink)"><div class="anw ar grpw">${esc(grpText(s,g))}</div><p class="muted" style="margin:0;font-size:14px"><b><span class="ar" style="font-size:17px">الجُمْلَةُ كُلُّهَا</span> · Toute la phrase</b>${done&&g.x?" — "+esc(g.x):" : quel est le rôle de cette phrase entière ?"}</p>
 <label><span><span class="ar">إِعْرَابُ الجُمْلَةِ</span> · Analyse de la phrase</span><textarea dir="rtl" data-a="${key}" placeholder="الجُمْلَةُ … فِي مَحَلِّ …، …"${done?" readonly":""}>${esc(an[key]||"")}</textarea></label>
-${gr?`<p class="chk">${gr.map(([k,ok])=>`<span class="ck ${ok?"ok":"ko"}">${GL[k]} ${ok?"✓":"✗"}</span>`).join("")}</p>`:""}
-${done?`<p class="model"><span class="rs cor">Corrigé</span><span class="ar">${esc(g.m)}</span></p>`:""}</div>`}).join("");
-}
+${done?"":`<button type="button" class="aidet" data-aide="1" aria-expanded="${!!store.aide}">✎ Aide${store.aide?" ▴":" ▾"}</button>${store.aide?aideHTML(key):""}`}
+${gr?`<p class="chk">${gr.map(([x,ok])=>`<span class="ck ${ok?"ok":"ko"}">${GL[x]} ${ok?"✓":"✗"}</span>`).join("")}</p>`:""}
+${done?`<p class="model"><span class="rs cor">Corrigé</span><span class="ar">${esc(g.m)}</span></p>`:""}</div>`}
+function itemOK(s,it){if(typeof it==="string"){return gradeG(s.grp[+it.slice(1)],an[it]).every(x=>x[1])}const w=s.w[it];const g=grade(s,it)||[];return (!w[1]||pl[it]===w[1])&&g.every(x=>x[1])}
+function drawCards(s){const L=items(s);if(cur>=L.length)cur=L.length-1;if(cur<0)cur=0;const all=!!store.allv;
+$("#ana").classList.toggle("one",!all);
+$("#ana").innerHTML=(all?L:[L[cur]]).map(it=>typeof it==="string"?grpCard(s,+it.slice(1)):wordCard(s,it)).join("");
+$("#wdots").innerHTML=L.map((it,n)=>{const lab=typeof it==="string"?"الجُمْلَة":s.w[it][0];const st=done?(itemOK(s,it)?"ok":"ko"):String(an[it]||"").trim()?"fill":"";return `<button type="button" data-n="${n}" class="${st} ${n===cur&&!all?"cur":""}" aria-label="Mot ${n+1}">${esc(lab)}</button>`}).join("");
+$("#wnav").hidden=all;$("#wpos").textContent=`${cur+1} / ${L.length}`;$("#prevW").disabled=cur===0;$("#nextW").hidden=cur>=L.length-1;
+$("#allv").textContent=all?"Afficher un mot à la fois":"Afficher tous les mots d'un coup"}
+function goStep(n){stp=n;if(n===2)cur=0;drawEx();setTimeout(()=>($(n===2?"#st2":"#steps")).scrollIntoView({behavior:"smooth",block:"start"}),60)}
+$("#steps").addEventListener("click",e=>{const b=e.target.closest("button[data-st]");if(!b||b.disabled||done)return;goStep(+b.dataset.st)});
+$("#chk1").addEventListener("click",()=>{const s=EX[lv][ix];tchk=true;const bad=s.w.filter((w,i)=>w[1]&&pl[i]!==w[1]).length;
+if(!bad){$("#msg1").textContent="✓ Tous les trônes sont justes ! Place à l'analyse.";drawEx();setTimeout(()=>{if(stp===1&&!done)goStep(2)},800)}
+else{$("#msg1").textContent=`${bad} trône${bad>1?"s":""} à revoir (en rouge) : touche le mot, puis le bon trône. Tu peux aussi continuer quand même.`;drawEx()}});
+$("#go2").addEventListener("click",()=>goStep(2));
+$("#prevW").addEventListener("click",()=>{cur--;drawEx()});
+$("#nextW").addEventListener("click",()=>{cur++;drawEx();const t=$("#ana textarea");if(t&&!done)t.focus({preventScroll:true})});
+$("#wdots").addEventListener("click",e=>{const b=e.target.closest("button[data-n]");if(!b)return;cur=+b.dataset.n;if(store.allv){const el=$("#ana").children[cur];if(el)el.scrollIntoView({behavior:"smooth",block:"center"})}else drawEx()});
+$("#allv").addEventListener("click",()=>{store.allv=!store.allv;save();drawEx()});
+$("#skip").addEventListener("click",()=>$("#next").click());
+$("#ana").addEventListener("click",e=>{const a=e.target.closest("[data-aide]");if(a){store.aide=!store.aide;save();drawEx();return}
+const b=e.target.closest("[data-ins],[data-bk]");if(!b)return;const box=b.closest(".aide"),key=box.dataset.k,ta=$("#ana").querySelector(`textarea[data-a="${key}"]`);if(!ta)return;let v=ta.value.trim();
+if(b.dataset.bk){const i=Math.max(v.lastIndexOf("،"),v.lastIndexOf(" "));v=i>0?v.slice(0,i).trim():"";}
+else{const x=b.dataset.ins;v=!v?x:b.dataset.sp?v+" "+x:v+"، "+x}
+ta.value=v;an[key]=v;const d=$("#wdots").children[items(EX[lv][ix]).indexOf(isNaN(+key)?key:+key)];if(d)d.classList.toggle("fill",!!v)});
 const grpText=(s,g)=>s.w.slice(g.a,g.b+1).map(w=>w[0]).join(" ").replace(/ ـ/g,"");
 function gradeG(g,v){const t=nz(v||""),c=g.t||"N",rr=g.r&&RR[g.r]?RR[g.r]:/مقول/;return [["t",/محل/.test(t)&&({R:/رفع/,N:/نصب/,J:/جر/})[c].test(t)],["r",rr.test(t)]]}
 /* Corrigé : nature, trône, rôle, couronne en une phrase */
@@ -731,21 +828,23 @@ if(w[4]==="maj")return `اسْمٌ مَجْرُورٌ بِـ«${p[0]}»، وَع
 if(!CASE[w[1]]||!RN[w[4]]||!MKF[w[5]])return "";
 const nx=s.w[i+1],md=nx&&nx[4]==="mud"?"، وَهُوَ مُضَافٌ":"";
 return `اسْمٌ ${CASE[w[1]][0]}، ${RN[w[4]]}، وَعَلَامَةُ ${CASE[w[1]][1]} ${MKF[w[5]]}${md}`}
-$("#ana").addEventListener("input",e=>{const t=e.target;if(t.dataset.a!==undefined)an[t.dataset.a]=t.value});
-function pick(i){if(done)return;sel=sel===i&&pl[i]?null:i;$("#msg").textContent="";drawEx()}
-function seatOn(k){if(done)return;if(sel===null){$("#msg").textContent="Choisis d'abord un mot de la phrase.";return}pl[sel]=k;const s=EX[lv][ix];const nx=s.w.findIndex((w,i)=>!pl[i]);sel=nx<0?null:nx;$("#msg").textContent="";drawEx()}
+$("#ana").addEventListener("input",e=>{const t=e.target;if(t.dataset.a===undefined)return;an[t.dataset.a]=t.value;const k=t.dataset.a,d=$("#wdots").children[items(EX[lv][ix]).indexOf(isNaN(+k)?k:+k)];if(d)d.classList.toggle("fill",!!t.value.trim())});
+function pick(i){if(done)return;if(stp!==1){stp=1}sel=sel===i&&pl[i]?null:i;$("#msg1").textContent="";drawEx()}
+function seatOn(k){if(done)return;if(sel===null){$("#msg1").textContent="Choisis d'abord un mot de la phrase.";return}pl[sel]=k;const s=EX[lv][ix];const nx=s.w.findIndex((w,i)=>!pl[i]);sel=nx<0?null:nx;$("#msg1").textContent=nx<0&&!tchk?"Tous les mots sont assis : vérifie tes trônes.":"";drawEx();if(tchk&&s.w.every((w,i)=>!w[1]||pl[i]===w[1])){$("#msg1").textContent="✓ Tous les trônes sont justes ! Place à l'analyse.";setTimeout(()=>{if(stp===1&&!done)goStep(2)},800)}}
 document.addEventListener("click",e=>{const w=e.target.closest("[data-w]");if(w&&w.closest("#v-exercices")){pick(+w.dataset.w);return}const t=e.target.closest("[data-t]");if(t)seatOn(t.dataset.t)});
 $("#lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lv=+b.dataset.i;store.lv=lv;save();ix=Math.max(0,EX[lv].length-1);fresh()});
 $("#src").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||lv>2)return;store.src[lv]=b.dataset.s;store.stx[lv]="";save();EX[lv].push(pickNext(lv));ix=EX[lv].length-1;fresh()});
 $("#srcTx").addEventListener("change",e=>{if(lv>2)return;store.stx[lv]=e.target.value;save();EX[lv].push(pickNext(lv));ix=EX[lv].length-1;fresh()});
 $("#check").addEventListener("click",()=>{const s=EX[lv][ix];
 if(s.w.some((w,i)=>!pl[i])){$("#msg").textContent="Assieds tous les mots sur un trône avant de vérifier.";return}
+const vide=items(s).filter(it=>!String(an[it]||"").trim()).length;if(vide&&!$("#check").dataset.sure&&!T_ON()){$("#check").dataset.sure="1";$("#msg").textContent=`Il reste ${vide} analyse${vide>1?"s":""} vide${vide>1?"s":""}. Touche encore « Vérifier » pour corriger quand même.`;return}delete $("#check").dataset.sure;
 done=true;sel=null;let tot=s.w.filter(w=>w[1]).length;let good=s.w.filter((w,i)=>w[1]&&pl[i]===w[1]).length;s.w.forEach((w,i)=>{const g=grade(s,i);if(g)g.forEach(([k,ok])=>{tot++;if(ok)good++})});(s.grp||[]).forEach((g,gi)=>gradeG(g,an["g"+gi]).forEach(([k,ok])=>{tot++;if(ok)good++}));
 if(!tot){$("#msg").textContent="Phrase libre : corrigez ensemble en direct."}
 else if(good===tot){if(lv<3){const a=store["done"+lv]||[],k=keyOf(s);if(!a.includes(k))a.push(k);store["done"+lv]=a.slice(-500);save()}$("#msg").textContent="مُمْتَاز ! Trônes et analyse : tout est juste."}
 else{$("#msg").textContent=`${good} réponse${good>1?"s":""} juste${good>1?"s":""} sur ${tot} (trônes et analyse). Regarde les ✗ et le corrigé, puis recommence.`}
 if(ME.token&&!T_ON()){saveRec()}else if(!ME.token&&!T_ON()){$("#msg").textContent+=" Crée ton espace (bouton « Mon espace ») pour garder tes analyses."}
-drawLv();drawEx()});
+{const L=items(s),f=L.findIndex(it=>!itemOK(s,it));cur=f<0?0:f}
+drawLv();drawEx();setTimeout(()=>$("#msg").scrollIntoView({behavior:"smooth",block:"center"}),60)});
 function buildRecord(){const s=EX[lv][ix];let tot=0,good=0;const words=s.w.map((w,i)=>{const k=pl[i]||"",g=grade(s,i)||[];if(w[1]){tot++;if(k===w[1])good++}g.forEach(([x,ok])=>{tot++;if(ok)good++});return {w:w[0],t:w[1]||"",p:k,a:an[i]||"",m:model(s,i)||"",g}});(s.grp||[]).forEach((gp,gi)=>{const g=gradeG(gp,an["g"+gi]);g.forEach(([x,ok])=>{tot++;if(ok)good++});words.push({w:grpText(s,gp),t:"",p:"",a:an["g"+gi]||"",m:gp.m,g,grp:1})});
 return {d:new Date().toISOString(),lv,fr:(s.fr||"")+(s.tx&&TX[s.tx]?" — "+(TX[s.tx].k==="coran"?TX[s.tx].ref:TX[s.tx].tf+" ("+TX[s.tx].ref+")"):""),words,score:tot?[good,tot]:null}}
 function sumHTML(r,who){const date=new Date(r.d).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
@@ -763,11 +862,11 @@ main{padding:16px 20px;max-width:900px;margin:auto}.s{font-family:Amiri,serif;fo
 function summary(){return sumHTML(buildRecord(),ME.nom||"")}
 $("#dl").addEventListener("click",()=>{const html=summary();const d=new Date();const name=`kalima-analyse-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.html`;
 try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download=name;document.body.appendChild(a);a.click();a.remove();$("#msg").textContent="Résumé téléchargé : ouvre-le pour le garder, l'imprimer ou l'enregistrer en PDF."}catch(e){$("#msg").textContent="Le téléchargement n'a pas marché ici : utilise l'adresse de l'appli."}});
-$("#reset").addEventListener("click",()=>{pl={};an={};sel=0;done=false;$("#msg").textContent="";drawEx()});
-function fresh(){ensure();pl={};an={};sel=0;done=false;$("#msg").textContent="";drawLv();drawSrc();drawEx()}
+$("#reset").addEventListener("click",()=>{pl={};an={};sel=0;done=false;stp=1;cur=0;tchk=false;$("#msg").textContent="";$("#msg1").textContent="";drawEx()});
+function fresh(){ensure();delete $("#check").dataset.sure;pl={};an={};sel=0;done=false;stp=1;cur=0;tchk=false;txOpen=false;$("#msg1").textContent="";$("#msg").textContent="";drawLv();drawSrc();drawEx()}
 $("#next").addEventListener("click",()=>{if(!EX[lv].length)return;if(lv<3&&ix+1>=EX[lv].length)EX[lv].push(pickNext(lv));ix=lv<3?ix+1:(ix+1)%EX[lv].length;fresh()});
 $("#gen").addEventListener("click",()=>{if(lv>2)return;EX[lv].push(pickNext(lv));ix=EX[lv].length-1;fresh();$("#sent").scrollIntoView({behavior:"smooth",block:"center"})});
-window.KALIMA_TEST=()=>{const bad=[];const all=[...BASE[0],...BASE[1],...BASE[2],...AU];for(let l=0;l<3;l++)for(let n=0;n<60;n++)all.push(genS(l));all.forEach(s=>{const keep=an;an={};s.w.forEach((w,i)=>an[i]=model(s,i));s.w.forEach((w,i)=>{if(w[1]&&!w[3])return;const g=grade(s,i)||[];g.forEach(([k,ok])=>{if(!ok)bad.push(keyOf(s)+" | "+w[0]+" | "+k+" | "+model(s,i))})});(s.grp||[]).forEach(g=>gradeG(g,g.m).forEach(([k,ok])=>{if(!ok)bad.push(keyOf(s)+" | groupe | "+k)}));an=keep});return {n:all.length,bad}};
+window.KALIMA_CUR=()=>EX[lv][ix];window.KALIMA_TEST=()=>{const bad=[];const all=[...BASE[0],...BASE[1],...BASE[2],...AU];for(let l=0;l<3;l++)for(let n=0;n<60;n++)all.push(genS(l));all.forEach(s=>{const keep=an;an={};s.w.forEach((w,i)=>an[i]=model(s,i));s.w.forEach((w,i)=>{if(w[1]&&!w[3])return;const g=grade(s,i)||[];g.forEach(([k,ok])=>{if(!ok)bad.push(keyOf(s)+" | "+w[0]+" | "+k+" | "+model(s,i))})});(s.grp||[]).forEach(g=>gradeG(g,g.m).forEach(([k,ok])=>{if(!ok)bad.push(keyOf(s)+" | groupe | "+k)}));an=keep});return {n:all.length,bad}};
 /* ---- Espace professeur ---- */
 let draft=[];
 function drawDraft(){$("#pWords").innerHTML=draft.map((d,i)=>`<div class="prow"><span class="ar pw">${esc(d[0])}</span><select data-pi="${i}" data-pk="1" aria-label="Trône du mot ${i+1}">${optsT(d[1]).replace("Choisir…","Trône ?")}</select><input data-pi="${i}" data-pk="7" type="text" dir="rtl" class="ar" placeholder="الإِعْرَاب (facultatif) : اسْمٌ مَرْفُوعٌ، فَاعِلٌ…" value="${esc(d[7])}" aria-label="Analyse du mot ${i+1}"></div>`).join("")}
@@ -791,14 +890,21 @@ const q=norm($("#q").value.trim());let html="";
 LV.forEach((n,l)=>{if(rl>=0&&rl!==l)return;const items=RO.filter(r=>r.l===l&&(!q||norm(r.ar+" "+r.fr).includes(q)));if(!items.length)return;
 html+=`<h3 class="lvlh">${n} <span>${items.length} rôle${items.length>1?"s":""}</span></h3><div class="roles">`+items.map(r=>`<a class="rcard" href="#role-${r.id}" style="--c:${rcol(r.t)}"><span class="ar">${r.ar}</span><span class="fr">${r.fr}</span><span class="badge">${TNM[r.t][0]} · ${TNM[r.t][1]}</span></a>`).join("")+`</div>`});
 $("#rlist").innerHTML=html||`<p class="muted"><span class="ar">لَا نَتَائِج</span> · Aucun rôle ne correspond à cette recherche.</p>`}
-function drawRole(id){const i=RO.findIndex(r=>r.id===id);const r=RO[i];if(!r){location.hash="roles";return}const c=rcol(r.t),mk=r.mk||MKS[r.t]||[];const pv=RO[i-1],nx=RO[i+1];
+let rst={id:"",n:1};
+function drawRole(id,keep){const i=RO.findIndex(r=>r.id===id);const r=RO[i];if(!r){location.hash="roles";return}if(rst.id!==id)rst={id,n:1};const c=rcol(r.t),mk=r.mk||MKS[r.t]||[];const pv=RO[i-1],nx=RO[i+1];
+const B=[
+["القَاعِدَة","La règle",`<p class="rule ar">${r.rule.map(x=>x[0]).join(" ")}</p><p class="rulefr">${r.rule.map(x=>x[1]).join(" ")}</p>`,["أَمْثِلَة","Voir les exemples"]],
+["أَمْثِلَة","Exemples",`<div class="exs">${r.ex.map(x=>`<div><p class="ar" style="margin:0">${x[0]}</p><span class="tr">${x[1]}</span></div>`).join("")}</div>`,["الإِعْرَاب","Voir l'analyse grammaticale"]],
+["الإِعْرَاب","L'analyse du mot souligné (1er exemple)",`<div class="irb"><p class="ar" style="margin:0">${r.ir[0]}</p><span class="tr">${r.ir[1]}</span></div>`,["العَلَامَات","Voir ses couronnes"]],
+["العَلَامَات","Ses couronnes",`<div class="mk">${mk.map(m=>`<div><span class="ar">${m[0]}</span><br><span class="tr">${m[1]}</span></div>`).join("")}</div>`,null]];
+const n=Math.min(rst.n,B.length);
 $("#rpage").innerHTML=`<a class="back" href="#roles">← <span class="ar" style="font-size:18px">&nbsp;الوَظَائِف&nbsp;</span> · Tous les rôles</a>
 <div class="rh" style="--c:${c}"><span class="ar">${r.ar}</span><span class="fr">${r.fr}</span><div class="chips"><span class="badge" style="--c:${c}">${TNM[r.t][0]} · ${TNM[r.t][1]}</span><span class="badge" style="--c:var(--goldt)">${LV[r.l]}</span></div></div>
-<div class="blk"><h3 class="bi"><span class="ar">القَاعِدَة</span>La règle</h3><p class="rule ar">${r.rule.map(x=>x[0]).join(" ")}</p><p class="rulefr">${r.rule.map(x=>x[1]).join(" ")}</p></div>
-<div class="blk"><h3 class="bi"><span class="ar">العَلَامَات</span>Ses couronnes</h3><div class="mk">${mk.map(m=>`<div><span class="ar">${m[0]}</span><br><span class="tr">${m[1]}</span></div>`).join("")}</div></div>
-<div class="blk" style="--c:${c}"><h3 class="bi"><span class="ar">أَمْثِلَة</span>Exemples</h3><div class="exs">${r.ex.map(x=>`<div><p class="ar" style="margin:0">${x[0]}</p><span class="tr">${x[1]}</span></div>`).join("")}</div></div>
-<div class="blk"><h3 class="bi"><span class="ar">الإِعْرَاب</span>L'analyse du mot souligné (1er exemple)</h3><div class="irb"><p class="ar" style="margin:0">${r.ir[0]}</p><span class="tr">${r.ir[1]}</span></div></div>
+<p class="rpos">Étape ${n} sur ${B.length}${n<B.length?` · <button class="lnk" style="display:inline;margin:0;padding:0" type="button" data-rall="1">tout afficher</button>`:""}</p><ol class="rsteps" aria-hidden="true">${B.map((x,j)=>`<li class="${j<n?"on":""}"></li>`).join("")}</ol>
+${B.slice(0,n).map((x,j)=>`<div class="blk${j===n-1&&keep?" rv":""}" id="rb${j}"${j===1?` style="--c:${c}"`:""}><h3 class="bi"><span class="ar">${x[0]}</span>${x[1]}</h3>${x[2]}</div>`).join("")}
+<div class="rnext">${n<B.length?`<button class="btn main" type="button" data-rs="1"><span class="ar">${B[n-1][3][0]}</span><span class="sep"> · </span><span>${B[n-1][3][1]}</span> ↓</button>`:`<a class="btn main" href="#exercices"><span class="ar">تَمَرَّنْ</span><span class="sep"> · </span><span>M'exercer</span></a>${nx?`<a class="btn" href="#role-${nx.id}"><span>Rôle suivant : ${nx.fr.split(" :")[0]}</span> →</a>`:""}`}</div>
 <nav class="nav2" aria-label="Rôles voisins">${pv?`<a href="#role-${pv.id}">← ${pv.fr.split(" :")[0]}</a>`:"<span></span>"}${nx?`<a href="#role-${nx.id}">${nx.fr.split(" :")[0]} →</a>`:""}</nav>`}
+$("#rpage").addEventListener("click",e=>{const b=e.target.closest("[data-rs],[data-rall]");if(!b)return;rst.n=b.dataset.rall?9:rst.n+1;drawRole(rst.id,true);const el=$("#rb"+(Math.min(rst.n,4)-1));if(el&&!b.dataset.rall)el.scrollIntoView({behavior:"smooth",block:"start"})});
 $("#rlvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;rl=+b.dataset.i;drawRoles()});
 $("#q").addEventListener("input",drawRoles);
 
