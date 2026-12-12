@@ -209,6 +209,7 @@ body.welcoming{overflow:hidden}
 .chip.ar{font-size:19px}
 @media(max-width:700px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<div class="fbar" id="fbar" hidden><div class="wrap"><button type="button" id="fOut">← <span id="fBack">Retour</span></button><span class="fbt" id="fTitle"></span><span class="fbb">Kalima <span class="ar">كَلِمَة</span></span></div></div>
 <main>
 <section class="view" id="v-idee">
 <div class="wrap sec">
@@ -333,6 +334,13 @@ body.welcoming{overflow:hidden}
 @media(max-width:700px){.prow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.prow .pw,.prow input{grid-column:1/-1}}
 .anas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .anas.one{grid-template-columns:minmax(0,560px);justify-content:center}
+body.focus header.top,body.focus .fh{display:none!important}
+.fbar{position:sticky;top:0;z-index:30;background:var(--navy,#0e1a3a);color:#fff;border-bottom:3px solid var(--gold)}
+.fbar .wrap{display:flex;align-items:center;gap:10px;min-height:52px}
+.fbar button{font:inherit;font-weight:800;font-size:15px;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;flex:none}
+.fbt{flex:1;min-width:0;font-weight:700;font-size:14px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbb{font-weight:800;flex:none}.fbb .ar{color:var(--gold);font-size:20px}
+@media(max-width:420px){.fbb{display:none}}
 .steps{list-style:none;display:flex;gap:6px;padding:0;margin:4px 0 12px;counter-reset:st}
 .steps li{flex:1;min-width:0}
 .steps button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--mute);font:inherit;font-weight:800;font-size:14px;padding:4px 8px;cursor:pointer}
@@ -415,8 +423,8 @@ body.welcoming{overflow:hidden}
 </style>
 <section class="view" id="v-exercices">
 <div class="wrap sec" style="padding-bottom:48px">
-<h2 class="bi"><span class="ar">أَجْلِسْ كُلَّ كَلِمَةٍ عَلَى عَرْشِهَا</span>Assieds chaque mot sur son trône</h2>
-<details class="prof prof-only" id="prof"><summary><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span><span class="ar">مَسَاحَةُ الأُسْتَاذ</span> · Espace professeur : écrire mes phrases</span></summary><div class="pb">
+<h2 class="bi fh"><span class="ar">أَجْلِسْ كُلَّ كَلِمَةٍ عَلَى عَرْشِهَا</span>Assieds chaque mot sur son trône</h2>
+<details class="prof prof-only fh" id="prof"><summary><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span><span class="ar">مَسَاحَةُ الأُسْتَاذ</span> · Espace professeur : écrire mes phrases</span></summary><div class="pb">
 <p class="muted">Écris une phrase en séparant les mots par des espaces, puis touche « Préparer le corrigé » : le trône et l'analyse (الإِعْرَاب) de chaque mot se remplissent, et l'appli pourra corriger les élèves. Tu peux tout modifier à la main. Ce que tu laisses vide, vous le corrigez ensemble en direct. Les phrases restent enregistrées sur cet appareil.</p>
 <label for="pText"><span><span class="ar">الجُمْلَة</span> · Phrase en arabe</span><textarea id="pText" dir="rtl" placeholder="ذَهَبَ الوَلَدُ إِلَى المَدْرَسَةِ"></textarea></label>
 <div class="wbox"><b><span class="ar">أَوِ اكْتُبْهَا بِالقَلَم</span> · Ou écris ta phrase au stylet</b>
@@ -442,7 +450,7 @@ body.welcoming{overflow:hidden}
 <h3><span class="ar">جُمَلِي</span> · Mes phrases</h3><ul class="plist" id="pList"></ul>
 <div class="acts"><button class="sm" id="logout" type="button"><span class="ar">اخْرُجْ</span><span class="sep"> · </span><span>Quitter l'espace professeur sur cet appareil</span></button></div>
 </div></details>
-<details class="prof prof-only" id="profCodes"><summary><span><span class="ar">رُمُوزُ الدُّخُولِ</span> · Codes d'accès des élèves</span></summary><div class="pb">
+<details class="prof prof-only fh" id="profCodes"><summary><span><span class="ar">رُمُوزُ الدُّخُولِ</span> · Codes d'accès des élèves</span></summary><div class="pb">
 <p class="muted" style="margin-top:0">Un code ouvre les exercices et les rôles pour la durée choisie, comptée à partir du jour où l'élève l'utilise. <b>Chaque code ne sert qu'à un seul élève</b> : une fois utilisé, personne d'autre ne peut s'en servir. Pour une classe, créez autant de codes que d'élèves. Pour prolonger un élève, donnez-lui un nouveau code : la durée s'ajoute.</p>
 <p style="margin:0 0 6px;font-weight:800">Durée</p>
 <div class="chips row" id="kDur"></div>
@@ -453,14 +461,14 @@ body.welcoming{overflow:hidden}
 <ul class="alist klist" id="kList"></ul>
 <p class="muted" style="font-size:14px">Désactiver ou supprimer un code <b>libre</b> l'empêche de servir. Pour un code <b>à durée</b> déjà utilisé, l'élève garde son accès jusqu'à sa date de fin. Désactiver ou supprimer un code <b>illimité</b> déjà utilisé coupe aussi l'accès de l'élève ; si vous le réactivez, il le retrouve. Pour couper l'accès d'un élève, allez dans « Mes élèves ».</p>
 </div></details>
-<details class="prof prof-only" id="profEl"><summary><span><span class="ar">تَلَامِيذِي</span> · Mes élèves et leurs analyses</span></summary><div class="pb">
+<details class="prof prof-only fh" id="profEl"><summary><span><span class="ar">تَلَامِيذِي</span> · Mes élèves et leurs analyses</span></summary><div class="pb">
 <p class="msg" id="tMsg" aria-live="polite"></p><div class="chips tlist" id="tList"></div>
 <div class="acts" id="tActs" hidden><p class="msg" id="tAcc" style="flex-basis:100%;margin:0"></p><button class="sm" type="button" data-m="1">+1 mois</button><button class="sm" type="button" data-m="3">+3 mois</button><button class="sm" type="button" data-m="-1">Illimité</button><button class="sm" type="button" data-m="0">Couper l'accès</button><button class="sm" id="tReset" type="button"><span class="ar">أَعِدْ تَعْيِينَ كَلِمَةِ السِّرِّ</span><span class="sep"> · </span><span>Réinitialiser son mot de passe</span></button></div><div class="newpw" id="tPw" hidden></div>
 <ul class="alist" id="tA"></ul>
 <div class="viewer" id="tView" hidden><div class="acts row"><button class="btn main" id="tPrint"><span class="ar">اطْبَعْ</span><span class="sep"> · </span><span class="fl">Imprimer ou PDF</span><span class="fs">Imprimer</span></button><button class="btn" id="tClose"><span class="ar">أَغْلِقْ</span><span class="sep"> · </span><span>Fermer</span></button></div><iframe id="tFrame" title="Analyse de l'élève"></iframe></div>
 </div></details>
-<div class="bar"><div class="chips row" id="lvl" aria-label="Niveau"></div><p class="muted" id="score"></p></div>
-<div class="bar srcbar" id="srcbar" hidden><div class="chips row" id="src" aria-label="Source des phrases"></div><select id="srcTx" aria-label="Choisir un texte" hidden></select></div>
+<div class="bar fh"><div class="chips row" id="lvl" aria-label="Niveau"></div><p class="muted" id="score"></p></div>
+<div class="bar srcbar fh" id="srcbar" hidden><div class="chips row" id="src" aria-label="Source des phrases"></div><select id="srcTx" aria-label="Choisir un texte" hidden></select></div>
 <div class="bar"><p><b id="count"></b> <span class="muted" id="trad"></span></p></div>
 <div class="txt" id="txt" hidden></div>
 <ol class="steps" id="steps" aria-label="Étapes"></ol>
@@ -488,11 +496,10 @@ body.welcoming{overflow:hidden}
 </div></details>
 <div id="st2" hidden>
 <div class="st2h"><h3 class="bi"><span class="ar">التَّحْلِيلُ النَّحْوِيّ</span>L'analyse, mot par mot</h3>
-<details class="how"><summary>Comment écrire l'analyse ?</summary><p>Écris en une phrase, dans l'ordre : <b>nature, cas, rôle, couronne</b>. Par exemple : <span class="ar" style="font-size:19px">اسْمٌ مَرْفُوعٌ، فَاعِلٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ</span>. Le bouton <b>✎ Aide</b> propose les mots à toucher au lieu de tout taper.</p></details></div>
+<details class="how"><summary>Comment écrire l'analyse ?</summary><p>Écris en une phrase, dans l'ordre : <b>nature, cas, rôle, couronne</b>. Par exemple : <span class="ar" style="font-size:19px">اسْمٌ مَرْفُوعٌ، فَاعِلٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ</span>. Au niveau avancé, le bouton <b>✎ Aide</b> propose les mots à toucher au lieu de tout taper.</p></details></div>
 <div class="wdots" id="wdots"></div>
 <div class="anas" id="ana"></div>
 <div class="wnav" id="wnav"><button class="btn" id="prevW" type="button">→ <span class="ar">السَّابِقَة</span><span class="sep"> · </span><span>Précédent</span></button><span class="muted" id="wpos"></span><button class="btn main" id="nextW" type="button"><span class="ar">التَّالِيَة</span><span class="sep"> · </span><span>Mot suivant</span> ←</button></div>
-<button class="lnk" id="allv" type="button"></button>
 </div>
 <p class="msg" id="msg" aria-live="polite"></p>
 <div class="acts row" id="aEnd"><button class="btn main" id="check"><span class="ar">تَحَقَّقْ</span><span class="sep"> · </span><span>Vérifier</span></button><button class="btn" id="reset"><span class="ar">امْسَحْ</span><span class="sep"> · </span><span>Effacer</span></button><button class="btn" id="dl" hidden><span class="ar fl">حَمِّلِ المُلَخَّص</span><span class="ar fs">المُلَخَّص</span><span class="sep"> · </span><span class="fl">Télécharger le résumé</span><span class="fs">Résumé</span></button><button class="btn" id="next"><span class="ar fl">الجُمْلَةُ التَّالِيَة</span><span class="ar fs">التَّالِيَة</span><span class="sep"> · </span><span class="fl">Phrase suivante</span><span class="fs">Suivante</span></button><button class="btn" id="gen"><span class="ar fl">جُمْلَةٌ جَدِيدَة</span><span class="ar fs">جَدِيدَة</span><span class="sep"> · </span><span class="fl">Nouvelle phrase automatique</span><span class="fs">Nouvelle</span></button><button class="lnk" id="skip" type="button">↻ Changer de phrase</button></div>
@@ -743,7 +750,7 @@ function drawEx(){
 const empty=!EX[lv].length;["#check","#reset","#next","#gen"].forEach(b=>$(b).disabled=empty&&!(b==="#gen"&&lv<3));
 if(empty){drawTxt(null);$("#count").textContent="Aucune phrase pour l'instant.";$("#trad").textContent="Écris-en une dans l'espace professeur ci-dessus.";["#sent","#drops","#ana","#steps","#wdots"].forEach(x=>$(x).innerHTML="");$("#st1").hidden=true;$("#st2").hidden=true;return}
 if(ix>=EX[lv].length)ix=0;
-const s=EX[lv][ix];drawTxt(s);
+const s=EX[lv][ix];drawTxt(s);if(exFocus)setFocus("exercices");
 $("#count").textContent=lv<3?`الجُمْلَة ${ix+1} · Phrase ${ix+1}`:`الجُمْلَة ${ix+1} / ${EX[lv].length} · Phrase ${ix+1} / ${EX[lv].length}`;
 $("#trad").textContent=(s.fr?"· "+(s.src==="coran"?"Sens : ":"")+s.fr:"")+(s.auto?"  (phrase automatique)":"");
 const allP=s.w.every((w,i)=>pl[i]);
@@ -777,22 +784,21 @@ function wordCard(s,i){const w=s.w[i],k=pl[i];const m=done?model(s,i):"";const g
 return `<div class="an" style="--c:${k?T[k].c:"var(--line)"};--wc:${k?T[k].c:"var(--ink)"}"><div class="anw ar">${esc(w[0])}</div>
 <p class="tr"><span>Sur le trône : <b>${k?T[k].ar+" · "+T[k].fr:"pas encore placé"}</b></span>${done&&w[1]?(k===w[1]?`<span class="rs ok">✓ Bon trône</span>`:`<span class="rs ko">✗ Le bon trône : ${T[w[1]].ar} · ${T[w[1]].fr}</span>`):""}</p>
 <label><span><span class="ar">الإِعْرَاب</span> · Analyse grammaticale</span><textarea dir="rtl" data-a="${i}" placeholder="اسْمٌ مَرْفُوعٌ، فَاعِلٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ…"${done?" readonly":""}>${esc(an[i]||"")}</textarea></label>
-${done?"":`<button type="button" class="aidet" data-aide="1" aria-expanded="${!!store.aide}">✎ Aide${store.aide?" ▴":" : toucher les mots au lieu de tout taper ▾"}</button>${store.aide?aideHTML(i,k||"O"):""}`}
+${done||lv!==2?"":`<button type="button" class="aidet" data-aide="1" aria-expanded="${!!store.aide}">✎ Aide${store.aide?" ▴":" : toucher les mots au lieu de tout taper ▾"}</button>${store.aide?aideHTML(i,k||"O"):""}`}
 ${g?`<p class="chk">${g.map(([x,ok])=>`<span class="ck ${ok?"ok":"ko"}">${GL[x]} ${ok?"✓":"✗"}</span>`).join("")}</p>`:""}
 ${m?`<p class="model"><span class="rs cor">Corrigé</span><span class="ar">${esc(m)}</span></p>`:""}</div>`}
 function grpCard(s,gi){const g=s.grp[gi],key="g"+gi,gr=done?gradeG(g,an[key]):null;
 return `<div class="an grp" style="--c:var(--gold);--wc:var(--ink)"><div class="anw ar grpw">${esc(grpText(s,g))}</div><p class="muted" style="margin:0;font-size:14px"><b><span class="ar" style="font-size:17px">الجُمْلَةُ كُلُّهَا</span> · Toute la phrase</b>${done&&g.x?" — "+esc(g.x):" : quel est le rôle de cette phrase entière ?"}</p>
 <label><span><span class="ar">إِعْرَابُ الجُمْلَةِ</span> · Analyse de la phrase</span><textarea dir="rtl" data-a="${key}" placeholder="الجُمْلَةُ … فِي مَحَلِّ …، …"${done?" readonly":""}>${esc(an[key]||"")}</textarea></label>
-${done?"":`<button type="button" class="aidet" data-aide="1" aria-expanded="${!!store.aide}">✎ Aide${store.aide?" ▴":" ▾"}</button>${store.aide?aideHTML(key):""}`}
+${done||lv!==2?"":`<button type="button" class="aidet" data-aide="1" aria-expanded="${!!store.aide}">✎ Aide${store.aide?" ▴":" ▾"}</button>${store.aide?aideHTML(key):""}`}
 ${gr?`<p class="chk">${gr.map(([x,ok])=>`<span class="ck ${ok?"ok":"ko"}">${GL[x]} ${ok?"✓":"✗"}</span>`).join("")}</p>`:""}
 ${done?`<p class="model"><span class="rs cor">Corrigé</span><span class="ar">${esc(g.m)}</span></p>`:""}</div>`}
 function itemOK(s,it){if(typeof it==="string"){return gradeG(s.grp[+it.slice(1)],an[it]).every(x=>x[1])}const w=s.w[it];const g=grade(s,it)||[];return (!w[1]||pl[it]===w[1])&&g.every(x=>x[1])}
-function drawCards(s){const L=items(s);if(cur>=L.length)cur=L.length-1;if(cur<0)cur=0;const all=!!store.allv;
+function drawCards(s){const L=items(s);if(cur>=L.length)cur=L.length-1;if(cur<0)cur=0;const all=false;
 $("#ana").classList.toggle("one",!all);
 $("#ana").innerHTML=(all?L:[L[cur]]).map(it=>typeof it==="string"?grpCard(s,+it.slice(1)):wordCard(s,it)).join("");
 $("#wdots").innerHTML=L.map((it,n)=>{const lab=typeof it==="string"?"الجُمْلَة":s.w[it][0];const st=done?(itemOK(s,it)?"ok":"ko"):String(an[it]||"").trim()?"fill":"";return `<button type="button" data-n="${n}" class="${st} ${n===cur&&!all?"cur":""}" aria-label="Mot ${n+1}">${esc(lab)}</button>`}).join("");
-$("#wnav").hidden=all;$("#wpos").textContent=`${cur+1} / ${L.length}`;$("#prevW").disabled=cur===0;$("#nextW").hidden=cur>=L.length-1;
-$("#allv").textContent=all?"Afficher un mot à la fois":"Afficher tous les mots d'un coup"}
+$("#wnav").hidden=all;$("#wpos").textContent=`${cur+1} / ${L.length}`;$("#prevW").disabled=cur===0;$("#nextW").hidden=cur>=L.length-1;}
 function goStep(n){stp=n;if(n===2)cur=0;drawEx();setTimeout(()=>($(n===2?"#st2":"#steps")).scrollIntoView({behavior:"smooth",block:"start"}),60)}
 $("#steps").addEventListener("click",e=>{const b=e.target.closest("button[data-st]");if(!b||b.disabled||done)return;goStep(+b.dataset.st)});
 $("#chk1").addEventListener("click",()=>{const s=EX[lv][ix];tchk=true;const bad=s.w.filter((w,i)=>w[1]&&pl[i]!==w[1]).length;
@@ -801,8 +807,7 @@ else{$("#msg1").textContent=`${bad} trône${bad>1?"s":""} à revoir (en rouge) :
 $("#go2").addEventListener("click",()=>goStep(2));
 $("#prevW").addEventListener("click",()=>{cur--;drawEx()});
 $("#nextW").addEventListener("click",()=>{cur++;drawEx();const t=$("#ana textarea");if(t&&!done)t.focus({preventScroll:true})});
-$("#wdots").addEventListener("click",e=>{const b=e.target.closest("button[data-n]");if(!b)return;cur=+b.dataset.n;if(store.allv){const el=$("#ana").children[cur];if(el)el.scrollIntoView({behavior:"smooth",block:"center"})}else drawEx()});
-$("#allv").addEventListener("click",()=>{store.allv=!store.allv;save();drawEx()});
+$("#wdots").addEventListener("click",e=>{const b=e.target.closest("button[data-n]");if(!b)return;cur=+b.dataset.n;drawEx()});
 $("#skip").addEventListener("click",()=>$("#next").click());
 $("#ana").addEventListener("click",e=>{const a=e.target.closest("[data-aide]");if(a){store.aide=!store.aide;save();drawEx();return}
 const b=e.target.closest("[data-ins],[data-bk]");if(!b)return;const box=b.closest(".aide"),key=box.dataset.k,ta=$("#ana").querySelector(`textarea[data-a="${key}"]`);if(!ta)return;let v=ta.value.trim();
@@ -829,7 +834,7 @@ if(!CASE[w[1]]||!RN[w[4]]||!MKF[w[5]])return "";
 const nx=s.w[i+1],md=nx&&nx[4]==="mud"?"، وَهُوَ مُضَافٌ":"";
 return `اسْمٌ ${CASE[w[1]][0]}، ${RN[w[4]]}، وَعَلَامَةُ ${CASE[w[1]][1]} ${MKF[w[5]]}${md}`}
 $("#ana").addEventListener("input",e=>{const t=e.target;if(t.dataset.a===undefined)return;an[t.dataset.a]=t.value;const k=t.dataset.a,d=$("#wdots").children[items(EX[lv][ix]).indexOf(isNaN(+k)?k:+k)];if(d)d.classList.toggle("fill",!!t.value.trim())});
-function pick(i){if(done)return;if(stp!==1){stp=1}sel=sel===i&&pl[i]?null:i;$("#msg1").textContent="";drawEx()}
+function pick(i){startFocus();if(done)return;if(stp!==1){stp=1}sel=sel===i&&pl[i]?null:i;$("#msg1").textContent="";drawEx()}
 function seatOn(k){if(done)return;if(sel===null){$("#msg1").textContent="Choisis d'abord un mot de la phrase.";return}pl[sel]=k;const s=EX[lv][ix];const nx=s.w.findIndex((w,i)=>!pl[i]);sel=nx<0?null:nx;$("#msg1").textContent=nx<0&&!tchk?"Tous les mots sont assis : vérifie tes trônes.":"";drawEx();if(tchk&&s.w.every((w,i)=>!w[1]||pl[i]===w[1])){$("#msg1").textContent="✓ Tous les trônes sont justes ! Place à l'analyse.";setTimeout(()=>{if(stp===1&&!done)goStep(2)},800)}}
 document.addEventListener("click",e=>{const w=e.target.closest("[data-w]");if(w&&w.closest("#v-exercices")){pick(+w.dataset.w);return}const t=e.target.closest("[data-t]");if(t)seatOn(t.dataset.t)});
 $("#lvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lv=+b.dataset.i;store.lv=lv;save();ix=Math.max(0,EX[lv].length-1);fresh()});
@@ -898,8 +903,7 @@ const B=[
 ["الإِعْرَاب","L'analyse du mot souligné (1er exemple)",`<div class="irb"><p class="ar" style="margin:0">${r.ir[0]}</p><span class="tr">${r.ir[1]}</span></div>`,["العَلَامَات","Voir ses couronnes"]],
 ["العَلَامَات","Ses couronnes",`<div class="mk">${mk.map(m=>`<div><span class="ar">${m[0]}</span><br><span class="tr">${m[1]}</span></div>`).join("")}</div>`,null]];
 const n=Math.min(rst.n,B.length);
-$("#rpage").innerHTML=`<a class="back" href="#roles">← <span class="ar" style="font-size:18px">&nbsp;الوَظَائِف&nbsp;</span> · Tous les rôles</a>
-<div class="rh" style="--c:${c}"><span class="ar">${r.ar}</span><span class="fr">${r.fr}</span><div class="chips"><span class="badge" style="--c:${c}">${TNM[r.t][0]} · ${TNM[r.t][1]}</span><span class="badge" style="--c:var(--goldt)">${LV[r.l]}</span></div></div>
+$("#rpage").innerHTML=`<div class="rh" style="--c:${c}"><span class="ar">${r.ar}</span><span class="fr">${r.fr}</span><div class="chips"><span class="badge" style="--c:${c}">${TNM[r.t][0]} · ${TNM[r.t][1]}</span><span class="badge" style="--c:var(--goldt)">${LV[r.l]}</span></div></div>
 <p class="rpos">Étape ${n} sur ${B.length}${n<B.length?` · <button class="lnk" style="display:inline;margin:0;padding:0" type="button" data-rall="1">tout afficher</button>`:""}</p><ol class="rsteps" aria-hidden="true">${B.map((x,j)=>`<li class="${j<n?"on":""}"></li>`).join("")}</ol>
 ${B.slice(0,n).map((x,j)=>`<div class="blk${j===n-1&&keep?" rv":""}" id="rb${j}"${j===1?` style="--c:${c}"`:""}><h3 class="bi"><span class="ar">${x[0]}</span>${x[1]}</h3>${x[2]}</div>`).join("")}
 <div class="rnext">${n<B.length?`<button class="btn main" type="button" data-rs="1"><span class="ar">${B[n-1][3][0]}</span><span class="sep"> · </span><span>${B[n-1][3][1]}</span> ↓</button>`:`<a class="btn main" href="#exercices"><span class="ar">تَمَرَّنْ</span><span class="sep"> · </span><span>M'exercer</span></a>${nx?`<a class="btn" href="#role-${nx.id}"><span>Rôle suivant : ${nx.fr.split(" :")[0]}</span> →</a>`:""}`}</div>
@@ -909,7 +913,12 @@ $("#rlvl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 $("#q").addEventListener("input",drawRoles);
 
 /* ---- Navigation ---- */
-function route(){const h=location.hash.slice(1);const want=h==="professeur";const t=want&&!!store.profOk;if(t){store.prof=true;save()}document.documentElement.classList.toggle("isprof",!!store.prof);const was=T_ON();document.body.classList.toggle("teacher",t);const isR=h.startsWith("role-");if(isR)drawRole(h.slice(5));let v=want&&!t?"gate":t?"exercices":isR?"role":["idee","exercices","roles","espace"].includes(h)?h:"idee";if(["exercices","roles","role"].includes(v)&&!t&&!hasAccess()){v="lock";drawLock()}if(v==="espace")drawEspace();document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===(want?"professeur":v==="role"?"roles":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(was!==t){fresh();fit()}if(v==="gate")setTimeout(()=>$("#gateCode").focus(),50)}
+let exFocus=false;
+function setFocus(v){const on=v==="role"||(v==="exercices"&&exFocus);document.body.classList.toggle("focus",on);$("#fbar").hidden=!on;if(!on)return;
+if(v==="role"){$("#fBack").textContent="Tous les rôles";$("#fTitle").textContent="الوَظَائِف · Les rôles"}else{$("#fBack").textContent="Quitter";$("#fTitle").textContent=(T_ON()?LVE:LV)[lv]||""}}
+function startFocus(){if(exFocus)return;exFocus=true;setFocus("exercices");window.scrollTo({top:0})}
+$("#fOut").addEventListener("click",()=>{if(location.hash.startsWith("#role-")){location.hash="roles";return}exFocus=false;setFocus("");window.scrollTo({top:0,behavior:"smooth"})});
+function route(){const h=location.hash.slice(1);const want=h==="professeur";const t=want&&!!store.profOk;if(t){store.prof=true;save()}document.documentElement.classList.toggle("isprof",!!store.prof);const was=T_ON();document.body.classList.toggle("teacher",t);const isR=h.startsWith("role-");if(isR)drawRole(h.slice(5));let v=want&&!t?"gate":t?"exercices":isR?"role":["idee","exercices","roles","espace"].includes(h)?h:"idee";if(["exercices","roles","role"].includes(v)&&!t&&!hasAccess()){v="lock";drawLock()}if(v==="espace")drawEspace();if(v!=="exercices")exFocus=false;setFocus(v);document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===(want?"professeur":v==="role"?"roles":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(was!==t){fresh();fit()}if(v==="gate")setTimeout(()=>$("#gateCode").focus(),50)}
 $("#gateForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("#gateMsg");m.textContent="Vérification…";try{const r=await fetch("/api/prof",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code:$("#gateCode").value})});const d=await r.json().catch(()=>({}));if(d.ok){store.profOk=true;store.prof=true;store.pcode=$("#gateCode").value.trim();save();drawWho();$("#gateCode").value="";m.textContent="";route()}else if(d.error==="no-code"){m.textContent="Aucun code n'est encore réglé dans Cloudflare (TEACHER_CODE)."}else{m.textContent="Code incorrect."}}catch(err){m.textContent="Impossible de vérifier le code ici : ouvre ton adresse Cloudflare."}});
 $("#logout").addEventListener("click",profLogout);
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
