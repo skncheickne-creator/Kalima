@@ -1,4 +1,4 @@
-# Kalima — كَلِمَة
+# Bayān — بَيَان (anciennement Kalima)
 
 La grammaire arabe simplifiée : chaque mot de la phrase s'assoit sur un trône (Rafʿ, Naṣb, Jarr, Jazm ou neutre), et la fin du mot est sa couronne.
 

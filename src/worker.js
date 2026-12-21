@@ -1,4 +1,4 @@
-// Serveur de Kalima.
+// Serveur de Bayān (anciennement Kalima).
 // - /api/prof     : vérifie le code professeur (secret TEACHER_CODE).
 // - /api/corrige  : Claude prépare le corrigé complet d'une phrase (espace professeur).
 // - /api/lire     : Claude lit une phrase écrite au stylet (espace professeur).
@@ -23,7 +23,7 @@ const isProf = async (code, env) => !!env.TEACHER_CODE && String(code || "").tri
 
 const ROLES = "fail (فاعل), maf (مفعول به), mub (مبتدأ), kha (خبر), maj (اسم مجرور بحرف جر), mud (مضاف إليه), nat (نعت), nf (نائب فاعل), ik (اسم كان), kk (خبر كان), ii (اسم إنّ), ki (خبر إنّ), atf (معطوف), hal (حال), zarf (ظرف / مفعول فيه), tam (تمييز), bad (بدل), taw (توكيد), mutl (مفعول مطلق), ajl (مفعول لأجله), mun (منادى), must (مستثنى), isml (اسم لا النافية للجنس), fsh (فعل الشرط, verbe), jsh (جواب الشرط, verbe), autre (autre rôle), non (aucun rôle : verbe ou ḥarf)";
 
-const METHODE = `Tu es un professeur de grammaire arabe (naḥw) très rigoureux. Tu travailles pour l'application Kalima, qui enseigne l'iʿrāb avec l'image des trônes :
+const METHODE = `Tu es un professeur de grammaire arabe (naḥw) très rigoureux. Tu travailles pour l'application Bayān, qui enseigne l'iʿrāb avec l'image des trônes :
 - Trône R = Rafʿ (marfūʿ), N = Naṣb (manṣūb), J = Jarr (majrūr), Z = Jazm (majzūm), O = trône neutre.
 - Sur le trône neutre (O) : les ḥurūf et les verbes qui n'ont pas de place dans l'iʿrāb (verbe au passé, verbe à l'impératif). Ils sont mabnī.
 - Un nom mabnī qui a une fonction (démonstratif, pronom, relatif, ism lā…) s'assoit sur le trône de sa place (fī maḥalli rafʿ → R, fī maḥalli naṣb → N, fī maḥalli jarr → J) ; sa couronne est « x » (aucune : mot figé).
