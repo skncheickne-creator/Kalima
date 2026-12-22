@@ -652,11 +652,11 @@ _Ism lā figé sur la fatḥa, à la place d'un naṣb._
 
 **القَاعِدَة**
 
-«ظَنَّ» وَأَخَوَاتُهَا تَدْخُلُ عَلَى المُبْتَدَإِ وَالخَبَرِ، فَتَنْصِبُهُمَا مَعًا. يُسَمَّى الأَوَّلُ مَفْعُولًا بِهِ أَوَّلَ، وَالثَّانِي مَفْعُولًا بِهِ ثَانِيًا. أَخَوَاتُهَا: حَسِبَ، خَالَ، زَعَمَ، رَأَى، عَلِمَ، وَجَدَ، اتَّخَذَ، جَعَلَ.
+«ظَنَّ» وَأَخَوَاتُهَا تَدْخُلُ عَلَى المُبْتَدَإِ وَالخَبَرِ، فَتَنْصِبُهُمَا مَعًا. يُسَمَّى الأَوَّلُ مَفْعُولًا بِهِ أَوَّلَ، وَالثَّانِي مَفْعُولًا بِهِ ثَانِيًا. أَخَوَاتُهَا: حَسِبَ، خَالَ، زَعَمَ، رَأَى، عَلِمَ، وَجَدَ. وَيَعْمَلُ عَمَلَهَا «جَعَلَ» وَأَخَوَاتُهَا، وَلَهَا صَفْحَةٌ خَاصَّةٌ.
 
 **La règle**
 
-Ẓanna et ses sœurs entrent sur le mubtadaʾ et le khabar, et les mettent tous les deux au naṣb. Le premier s'appelle 1er mafʿūl bih, le second 2e mafʿūl bih. Ses sœurs : ḥasiba, khāla, zaʿama, raʾā, ʿalima, wajada, ittakhadha, jaʿala.
+Ẓanna et ses sœurs entrent sur le mubtadaʾ et le khabar, et les mettent tous les deux au naṣb. Le premier s'appelle 1er mafʿūl bih, le second 2e mafʿūl bih. Ses sœurs : ḥasiba, khāla, zaʿama, raʾā, ʿalima, wajada. Jaʿala et ses sœurs agissent de la même façon ; elles ont leur propre page.
 
 **أَمْثِلَة · Exemples**
 
@@ -667,6 +667,28 @@ _Ism lā figé sur la fatḥa, à la place d'un naṣb._
 **الإِعْرَاب** : مَفْعُولٌ بِهِ أَوَّلُ مَنْصُوبٌ · مَفْعُولٌ بِهِ ثَانٍ مَنْصُوبٌ
 
 _1er mafʿūl bih manṣūb · 2e mafʿūl bih manṣūb._
+
+### جَعَلَ وَأَخَوَاتُهَا (أَفْعَالُ التَّحْوِيلِ) — Jaʿala et ses sœurs : les verbes de transformation
+
+*عَرْشُ النَّصْبِ · Trône du Naṣb*
+
+**القَاعِدَة**
+
+«جَعَلَ» وَأَخَوَاتُهَا أَفْعَالُ التَّحْوِيلِ: تَدُلُّ عَلَى أَنَّ الشَّيْءَ تَحَوَّلَ مِنْ حَالٍ إِلَى حَالٍ. تَدْخُلُ عَلَى المُبْتَدَإِ وَالخَبَرِ فَتَنْصِبُهُمَا: الأَوَّلُ مَفْعُولٌ بِهِ أَوَّلُ، وَالثَّانِي مَفْعُولٌ بِهِ ثَانٍ. أَخَوَاتُهَا: صَيَّرَ، اتَّخَذَ، تَخِذَ، تَرَكَ، رَدَّ، وَهَبَ (بِمَعْنَى صَيَّرَ). وَمِنْ أَمْثِلَتِهَا فِي القُرْآنِ: ﴿وَجَعَلْنَا اللَّيْلَ لِبَاسًا﴾، ﴿وَاتَّخَذَ اللَّهُ إِبْرَاهِيمَ خَلِيلًا﴾. إِذَا كَانَ «جَعَلَ» بِمَعْنَى «خَلَقَ» نَصَبَ مَفْعُولًا وَاحِدًا: ﴿وَجَعَلَ الظُّلُمَاتِ وَالنُّورَ﴾. وَإِذَا جَاءَ بَعْدَهُ فِعْلٌ مُضَارِعٌ، مِثْلَ: جَعَلَ الطِّفْلُ يَبْكِي، فَمَعْنَاهُ «بَدَأَ»، وَيَعْمَلُ عَمَلَ «كَانَ»: الاسْمُ مَرْفُوعٌ، وَجُمْلَةُ «يَبْكِي» فِي مَحَلِّ نَصْبٍ خَبَرُهُ.
+
+**La règle**
+
+Jaʿala et ses sœurs sont les verbes de transformation : ils disent qu'une chose passe d'un état à un autre. Ils entrent sur le mubtadaʾ et le khabar et les mettent au naṣb : le premier est le 1er mafʿūl bih, le second le 2e mafʿūl bih. Ses sœurs : ṣayyara, ittakhadha, takhidha, taraka, radda, wahaba (au sens de « rendre »). Dans le Coran : « Et Nous avons fait de la nuit un vêtement », « Et Allah a pris Ibrāhīm pour ami intime ». Quand jaʿala veut dire « créer », il n'a qu'un seul mafʿūl : « et Il a fait les ténèbres et la lumière ». Quand il est suivi d'un verbe au présent, comme « jaʿala ṭ-ṭiflu yabkī », il veut dire « se mettre à » et agit comme kāna : le nom est marfūʿ et la phrase « yabkī » est à la place d'un naṣb, c'est son khabar.
+
+**أَمْثِلَة · Exemples**
+
+- جَعَلَ النَّجَّارُ **الخَشَبَ** **بَابًا** — _Le menuisier a fait du bois une porte._
+- صَيَّرَ البَرْدُ **المَاءَ** **ثَلْجًا** — _Le froid a changé l'eau en glace._
+- اتَّخَذْتُ **الكِتَابَ** **صَدِيقًا** — _J'ai pris le livre pour ami._
+
+**الإِعْرَاب** : الخَشَبَ: مَفْعُولٌ بِهِ أَوَّلُ مَنْصُوبٌ · بَابًا: مَفْعُولٌ بِهِ ثَانٍ مَنْصُوبٌ، وَعَلَامَةُ نَصْبِهِمَا الفَتْحَةُ الظَّاهِرَةُ
+
+_Al-khashaba : 1er mafʿūl bih manṣūb · bāban : 2e mafʿūl bih manṣūb ; leur marque est la fatḥa visible._
 
 ### الجُمْلَةُ الَّتِي لَهَا مَحَلٌّ — La phrase qui occupe un trône
 
