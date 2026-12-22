@@ -663,21 +663,21 @@ _Ism lā figé sur la fatḥa, à la place d'un naṣb._
 تَدُلُّ عَلَى أَنَّ المُتَكَلِّمَ مُتَأَكِّدٌ مِنَ الخَبَرِ. _Le locuteur est sûr de l'information._
 
 - عَلِمَ، رَأَى، وَجَدَ، دَرَى، أَلْفَى، تَعَلَّمْ (بِمَعْنَى اعْلَمْ)
-- وَجَدْتُ **العِلْمَ** **نَافِعًا** — _J'ai trouvé la science utile._
+- العِلْمُ نَافِعٌ — _La science est utile._ → وَجَدْتُ العِلْمَ نَافِعًا — _J'ai trouvé la science utile._
 
 **٢ · أَفْعَالُ الرُّجْحَانِ — 2 · Les verbes du jugement probable**
 
 تَدُلُّ عَلَى أَنَّ الخَبَرَ رَاجِحٌ فِي ذِهْنِ المُتَكَلِّمِ، وَلَيْسَ يَقِينًا. _L'information est probable pour le locuteur, sans être certaine._
 
 - ظَنَّ، حَسِبَ، خَالَ، زَعَمَ، عَدَّ، حَجَا، جَعَلَ (بِمَعْنَى اعْتَقَدَ)، هَبْ (بِمَعْنَى ظُنَّ)
-- حَسِبْتُ **الدَّرْسَ** **سَهْلًا** — _J'ai cru la leçon facile._
+- الدَّرْسُ سَهْلٌ — _La leçon est facile._ → حَسِبْتُ الدَّرْسَ سَهْلًا — _J'ai cru la leçon facile._
 
 **٣ · أَفْعَالُ التَّحْوِيلِ — 3 · Les verbes de la transformation**
 
 تَدُلُّ عَلَى أَنَّ الشَّيْءَ انْتَقَلَ مِنْ حَالٍ إِلَى حَالٍ. _Une chose passe d'un état à un autre._
 
 - صَيَّرَ، جَعَلَ، اتَّخَذَ، تَخِذَ، تَرَكَ، رَدَّ، وَهَبَ (بِمَعْنَى صَيَّرَ)
-- ﴿وَجَعَلْنَا **اللَّيْلَ** **لِبَاسًا**﴾ — _« Et Nous avons fait de la nuit un vêtement. » (an-Nabaʾ 10)_
+- اللَّيْلُ لِبَاسٌ — _La nuit est un vêtement._ → ﴿وَجَعَلْنَا اللَّيْلَ لِبَاسًا﴾ — _« Et Nous avons fait de la nuit un vêtement. » (an-Nabaʾ 10)_
 
 **تَنْبِيهٌ · Attention**
 
